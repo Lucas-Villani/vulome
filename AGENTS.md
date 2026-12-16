@@ -20,3 +20,9 @@ Consult these guides before working on related tasks:
 - [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+
+## Hosting and content
+
+- Hosted on **Cloudflare Pages** (project `vulome`), auto-deployed from `main` on GitHub. Domains: `vulome.com.ar`, `www.vulome.com.ar`. Build settings live in the Cloudflare dashboard, not in the repo. Netlify is not used.
+- Catalog content is edited through **Pages CMS** (`.pages.yml`), which commits directly to `main`. Run `git pull` before working and before pushing, since the remote usually has new CMS commits.
+- See `README.md` for details.

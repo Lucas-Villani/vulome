@@ -1,43 +1,59 @@
-# Astro Starter Kit: Minimal
+# VULOME
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Catálogo online de VULOME Home, hecho con [Astro](https://astro.build) como sitio 100% estático.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Sitio en vivo: https://vulome.com.ar
 
-## 🚀 Project Structure
+## Cómo se publica
 
-Inside of your Astro project, you'll see the following folders and files:
+El sitio está hospedado en **Cloudflare Pages** (proyecto `vulome` en *Workers & Pages*), conectado a este repositorio de GitHub.
+
+- Cada commit que llega a `main` dispara un deploy automático. El estado se ve en la pestaña **Deployments** del proyecto en Cloudflare.
+- Dominios: `vulome.com.ar` y `www.vulome.com.ar`, con SSL de Cloudflare. También responde en `vulome.pages.dev`.
+- La configuración del build vive en el panel de Cloudflare, no en el repo:
+  - Comando de build: `npm run build`
+  - Carpeta de salida: `dist`
+  - Versión de Node: la toma de [.nvmrc](.nvmrc) (Node 22)
+
+No se usa Netlify ni ningún otro hosting.
+
+## Cómo se editan los productos
+
+El contenido del catálogo se carga desde **[Pages CMS](https://pagescms.org)**, un panel visual que guarda cada cambio como un commit directo en `main` de GitHub. Al llegar el commit, Cloudflare publica el sitio actualizado solo.
+
+- Configuración del panel: [.pages.yml](.pages.yml)
+- Productos: `src/content/productos/*.json`
+- Categorías: `src/content/categorias/*.json`
+- Imágenes de productos: `public/images/productos/`
+- Datos generales del sitio (contacto, redes): `src/data/sitio.json`
+
+**Importante:** como Pages CMS sube cambios a GitHub sin pasar por tu computadora, antes de tocar código hay que correr `git pull`. Si no, el `git push` va a ser rechazado por tener commits nuevos en GitHub.
+
+## Estructura
 
 ```text
 /
 ├── public/
+│   └── images/productos/   # fotos de productos (las sube Pages CMS)
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── components/         # Header, Footer, Catalogo, ProductoCard, etc.
+│   ├── content/            # productos y categorías (JSON)
+│   ├── data/sitio.json     # datos de contacto del sitio
+│   ├── layouts/
+│   ├── lib/                # helpers para productos y categorías
+│   ├── pages/              # inicio, /categoria/..., /producto/...
+│   └── styles/
+├── .pages.yml              # configuración de Pages CMS
+└── .nvmrc                  # versión de Node (22)
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Comandos
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Desde la raíz del proyecto:
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+| Comando           | Qué hace                                        |
+| :---------------- | :---------------------------------------------- |
+| `npm install`     | Instala las dependencias                        |
+| `npm run dev`     | Levanta el servidor local en `localhost:4321`   |
+| `npm run build`   | Genera el sitio final en `./dist/`              |
+| `npm run preview` | Muestra localmente el sitio generado            |
