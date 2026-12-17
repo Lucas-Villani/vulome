@@ -1,0 +1,27 @@
+{
+  "nombre": "WDT Rotativo",
+  "categoria": "Barista",
+  "medidas": [
+    {
+      "medida": "51mm",
+      "precio": 33999
+    },
+    {
+      "medida": "58mm"
+    }
+  ],
+  "material": "ABS + Aluminio + Acero Inoxidable",
+  "incluye": "1 WDT Rotativo",
+  "imagenes": [
+    "/images/productos/WDT Giratorio 51mm - 01.png",
+    "/images/productos/WDT Giratorio 51mm - 02.png",
+    "/images/productos/WDT Giratorio 51mm - 03.png",
+    "/images/productos/WDT Giratorio 51mm - 04.png",
+    "/images/productos/WDT Giratorio 51mm - 05.png",
+    "/images/productos/WDT Giratorio 51mm - 06.png",
+    "/images/productos/WDT Giratorio 51mm - 07.png"
+  ],
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
+}
