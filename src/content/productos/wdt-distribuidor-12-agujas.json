@@ -1,0 +1,18 @@
+{
+  "nombre": "WDT Distribuidor 12 Agujas",
+  "categoria": "Barista",
+  "precio": 12999,
+  "material": "ABS + Acero inoxidable",
+  "incluye": "1 WDT",
+  "imagenes": [
+    "/images/productos/wdt-01.png",
+    "/images/productos/wdt-02.png",
+    "/images/productos/wdt-03.png",
+    "/images/productos/wdt-04.png",
+    "/images/productos/wdt-05.png",
+    "/images/productos/wdt-06.png"
+  ],
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
+}
