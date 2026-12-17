@@ -1,5 +1,5 @@
 {
-  "nombre": "Distribuidor de Cafe",
+  "nombre": "Distribuidor Nivelador de Cafe",
   "categoria": "Barista",
   "precio": 29999,
   "medidas": [
@@ -12,17 +12,20 @@
       "precio": 29999
     }
   ],
-  "descripcion": "Distribuidor de café, ideal para nivelar el café molido dentro del portafiltro antes del prensado. Su uso ayuda a lograr una superficie más pareja, favoreciendo una extracción más uniforme y una preparación más prolija.\n\nEs una herramienta práctica y fácil de usar, pensada para mejorar la consistencia del espresso tanto en casa como en cafeterías o espacios baristas.",
-  "material": "Acero Inoxidable",
-  "incluye": "1 distribuidor de cafe",
+  "descripcion": "Distribuidor Nivelador de café, ideal para nivelar el café molido dentro del portafiltro antes del prensado. Su uso ayuda a lograr una superficie más pareja, favoreciendo una extracción más uniforme y una preparación más prolija.\n\nEs una herramienta práctica y fácil de usar, pensada para mejorar la consistencia del espresso tanto en casa como en cafeterías o espacios baristas.",
+  "material": "Acero Inoxidable + Aluminio Anodizado",
+  "incluye": "1 Distribuidor de cafe",
   "imagenes": [
-    "/images/productos/1-13.webp",
-    "/images/productos/2-13.webp",
-    "/images/productos/3-14.webp",
-    "/images/productos/4-15.webp",
-    "/images/productos/5-14.webp",
-    "/images/productos/6-14.webp",
-    "/images/productos/7-10.webp"
+    "/images/productos/Distribuidor 51mm - 01.png",
+    "/images/productos/Distribuidor 51mm - 02.png",
+    "/images/productos/Distribuidor 51mm - 03.png",
+    "/images/productos/Distribuidor 51mm - 04.png",
+    "/images/productos/Distribuidor 58mm - 04.png",
+    "/images/productos/Distribuidor 51mm - 05.png",
+    "/images/productos/Distribuidor 51mm - 07.png",
+    "/images/productos/Distribuidor 51mm - 06.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
