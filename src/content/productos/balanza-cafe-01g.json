@@ -1,18 +1,20 @@
 {
-  "nombre": "Tamping Mat",
+  "nombre": "Tamping Mat Antideslizante",
   "categoria": "Barista",
   "precio": 11999,
   "descripcion": "Tamping mat de silicona antideslizante, ideal para apoyar el portafiltro y prensar el café de forma cómoda, firme y prolija. Su diseño ayuda a proteger la mesada y brinda mayor estabilidad durante el tamping.\n\nEs práctica, resistente y fácil de limpiar, una herramienta esencial para preparar espresso en casa, cafeterías o espacios baristas.",
   "material": "Silicona antideslizante",
-  "incluye": "1 tamping mat",
+  "incluye": "1 Tamping mat",
   "imagenes": [
-    "/images/productos/1-10.webp",
-    "/images/productos/2-10.webp",
-    "/images/productos/3-11.webp",
-    "/images/productos/4-12.webp",
-    "/images/productos/5-11.webp",
-    "/images/productos/6-11.webp",
-    "/images/productos/7-7.webp"
+    "/images/productos/tamping-mat-01.png",
+    "/images/productos/tamping-mat-02.png",
+    "/images/productos/tamping-mat-03.png",
+    "/images/productos/tamping-mat-04.png",
+    "/images/productos/tamping-mat-05.png",
+    "/images/productos/tamping-mat-06.png",
+    "/images/productos/tamping-mat-07.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
