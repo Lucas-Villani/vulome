@@ -1,19 +1,20 @@
 {
-  "nombre": "Knockbox",
+  "nombre": "Knockbox Tacho Cafe",
   "categoria": "Barista",
-  "precio": 22999,
+  "precio": 21999,
   "descripcion": "Knockbox para café, ideal para descartar el café usado del portafiltro de forma práctica, rápida y prolija. Su diseño permite golpear cómodamente el portafiltro sobre la barra central, ayudando a mantener limpia la zona de preparación.\n\nEs un accesorio resistente, fácil de vaciar y de limpiar, perfecto para uso diario en casa, cafeterías o espacios baristas.",
   "material": "ABS",
-  "incluye": "1 knockbox",
+  "incluye": "1 Knockbox",
   "imagenes": [
-    "/images/productos/1-12.webp",
-    "/images/productos/2-12.webp",
-    "/images/productos/3-13.webp",
-    "/images/productos/4-14.webp",
-    "/images/productos/5-13.webp",
-    "/images/productos/6-13.webp",
-    "/images/productos/7-9.webp",
-    "/images/productos/8-3.webp"
+    "/images/productos/knockbox-01.png",
+    "/images/productos/knockbox-02.png",
+    "/images/productos/knockbox-03.png",
+    "/images/productos/knockbox-04.png",
+    "/images/productos/knockbox-05.png",
+    "/images/productos/knockbox-06.png",
+    "/images/productos/knockbox-07.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
