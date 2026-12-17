@@ -1,5 +1,5 @@
 {
-  "nombre": "Cafetera Doble Vidrio",
+  "nombre": "Cafetera Prensa Francesa Doble Vidrio",
   "categoria": "Barista",
   "precio": 27999,
   "medidas": [
@@ -10,16 +10,17 @@
   ],
   "descripcion": "Cafetera prensa francesa de doble vidrio de 1 litro, ideal para preparar café de forma práctica, elegante y con cuerpo. Su sistema de émbolo permite infusionar el café molido y filtrarlo fácilmente, logrando una preparación intensa y aromática.\n\nEl diseño de doble vidrio aporta una presentación moderna y ayuda a conservar mejor la temperatura de la bebida. Es una opción práctica y sofisticada para usar en casa, oficina, cafeterías o espacios baristas.",
   "material": "Vidrio borosilicato + acero inoxidable",
-  "incluye": "1 cafetera",
+  "incluye": "1 Cafetera Prensa Francesa",
   "imagenes": [
-    "/images/productos/1-19.webp",
-    "/images/productos/2-19.webp",
-    "/images/productos/3-20.webp",
-    "/images/productos/4-21.webp",
-    "/images/productos/5-20.webp",
-    "/images/productos/6-20.webp",
-    "/images/productos/7-15.webp",
-    "/images/productos/8-5.webp"
+    "/images/productos/Prensa francesa - 01.png",
+    "/images/productos/Prensa francesa - 02.png",
+    "/images/productos/Prensa francesa - 03.png",
+    "/images/productos/Prensa francesa - 04.png",
+    "/images/productos/Prensa francesa - 05.png",
+    "/images/productos/Prensa francesa - 06.png",
+    "/images/productos/Prensa francesa - 07.png"
   ],
-  "destacado": true
+  "destacado": true,
+  "agotado": false,
+  "oculto": false
 }
