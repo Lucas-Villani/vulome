@@ -24,5 +24,7 @@
     "/images/productos/6-2.webp",
     "/images/productos/7-2.webp"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": true,
+  "oculto": false
 }
