@@ -1,0 +1,16 @@
+{
+  "orden": 4,
+  "etiqueta": "4 minutos · hasta 4 tazas",
+  "titulo": "Prensa",
+  "titulo_italica": "francesa.",
+  "pasos": [
+    "Precalentá la prensa con agua caliente y vaciala.",
+    "Agregá 1 cucharada de café molido grueso por taza.",
+    "Volcá agua a 90–95 °C, tapá con el émbolo arriba y esperá 4 minutos.",
+    "Bajá el émbolo despacio hasta el fondo y serví."
+  ],
+  "productos": [
+    "src/content/productos/cafetera-doble-vidrio.json",
+    "src/content/productos/balanza-para-cafe-barista-essentials.json"
+  ]
+}

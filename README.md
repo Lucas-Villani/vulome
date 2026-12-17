@@ -22,10 +22,20 @@ No se usa Netlify ni ningún otro hosting.
 El contenido del catálogo se carga desde **[Pages CMS](https://pagescms.org)**, un panel visual que guarda cada cambio como un commit directo en `main` de GitHub. Al llegar el commit, Cloudflare publica el sitio actualizado solo.
 
 - Configuración del panel: [.pages.yml](.pages.yml)
-- Productos: `src/content/productos/*.json`
-- Categorías: `src/content/categorias/*.json`
+- Productos: `src/content/productos/*.json`. Además de nombre, precio, medidas, fotos y descripción, cada producto tiene:
+  - **Línea** (Barista, Tea o Home Essentials) y **Grupo** (los filtros de cada línea en el inicio).
+  - **Resumen**: una línea corta para la tarjeta del catálogo.
+  - **Datos técnicos** y **Cómo se usa**: aparecen en la ficha del producto.
+  - **Destacado**: el primero con stock de cada línea aparece grande al principio de su sección.
+- Líneas: `src/content/categorias/*.json` (en el panel se llaman "Líneas").
+- Guías: `src/content/guias/*.json` (pasos, tabla opcional y productos que se usan).
+- Ritual del inicio (los 4 pasos con video): `src/data/ritual.json` y los videos en `public/video/`.
 - Imágenes de productos: `public/images/productos/`
 - Datos generales del sitio (contacto, redes): `src/data/sitio.json`
+
+**Direcciones de los productos:** salen del nombre del archivo, que Pages CMS arma con el nombre del producto cuando lo creás. Si después le cambiás el nombre, la dirección no cambia; para un producto distinto, conviene crear uno nuevo en vez de reutilizar otro. Las direcciones viejas se redirigen en [public/_redirects](public/_redirects).
+
+**Fotos:** antes de cada build, `scripts/optimizar-imagenes.mjs` genera versiones livianas (.webp de 200, 640 y 1200 px) en `public/_img/`. Las fotos originales no se tocan y esa carpeta no se guarda en el repositorio.
 
 **Importante:** como Pages CMS sube cambios a GitHub sin pasar por tu computadora, antes de tocar código hay que correr `git pull`. Si no, el `git push` va a ser rechazado por tener commits nuevos en GitHub.
 
@@ -36,12 +46,12 @@ El contenido del catálogo se carga desde **[Pages CMS](https://pagescms.org)**,
 ├── public/
 │   └── images/productos/   # fotos de productos (las sube Pages CMS)
 ├── src/
-│   ├── components/         # Header, Footer, Catalogo, ProductoCard, etc.
-│   ├── content/            # productos y categorías (JSON)
+│   ├── components/         # Header, Contacto, Linea, Tarjeta, Mini
+│   ├── content/            # productos, líneas y guías (JSON)
 │   ├── data/sitio.json     # datos de contacto del sitio
 │   ├── layouts/
 │   ├── lib/                # helpers para productos y categorías
-│   ├── pages/              # inicio, /categoria/..., /producto/...
+│   ├── pages/              # inicio y /producto/...
 │   └── styles/
 ├── .pages.yml              # configuración de Pages CMS
 └── .nvmrc                  # versión de Node (22)

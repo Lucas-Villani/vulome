@@ -1,0 +1,20 @@
+{
+  "orden": 1,
+  "etiqueta": "25 a 30 segundos · 1 espresso doble",
+  "titulo": "Espresso",
+  "titulo_italica": "en casa.",
+  "pasos": [
+    "Poné el portafiltro sobre la balanza, llevala a cero y cargá 18 g de café molido fino (de 14 a 16 g si es de 51 mm).",
+    "Pasá el WDT en círculos chicos hasta desarmar todos los grumos.",
+    "Apoyalo en el tamping mat, nivelá con un giro del distribuidor y compactá con el tamper bien derecho.",
+    "Colocá el portafiltro en la cafetera y poné la taza sobre la balanza en cero.",
+    "Cortá la extracción cuando la balanza marque 36 g, entre los 25 y 30 segundos."
+  ],
+  "productos": [
+    "src/content/productos/balanza-para-cafe-barista-essentials.json",
+    "src/content/productos/wdt-distribuidor-12-agujas.json",
+    "src/content/productos/distribuidor.json",
+    "src/content/productos/tamper-cafe-autonivelante-calibrado.json",
+    "src/content/productos/tamping-mat-antideslizante.json"
+  ]
+}

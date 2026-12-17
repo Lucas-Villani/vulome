@@ -1,10 +1,34 @@
 {
-  "nombre": "Portacapsulas Nespresso Gris",
-  "categoria": "Barista",
+  "nombre": "Portacápsulas Nespresso Gris",
+  "categoria": "Barista Essentials",
+  "grupo": "Orden",
   "precio": 26999,
+  "resumen": "Cajón deslizante para 40 cápsulas Nespresso, debajo de tu cafetera.",
   "descripcion": "Portacápsulas para Nespresso, ideal para organizar y tener siempre a mano tus cápsulas de café de forma práctica y prolija. Su diseño permite mantener la mesada ordenada, optimizar el espacio y acceder fácilmente a cada cápsula al momento de preparar el café.\n\nEs una opción funcional y decorativa para usar en casa, oficinas, cafeterías o espacios de café, aportando orden y estilo a la rutina diaria.",
   "material": "Acero Inoxidable",
   "incluye": "1 Porta cápsulas",
+  "datos": [
+    {
+      "dato": "Capacidad",
+      "valor": "40 cápsulas"
+    },
+    {
+      "dato": "Compatibilidad",
+      "valor": "Solo cápsulas Nespresso"
+    },
+    {
+      "dato": "No compatible con",
+      "valor": "Tassimo · K-cup · Dolce Gusto"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "37,5 × 18,5 × 6,1 cm"
+    },
+    {
+      "dato": "Estructura",
+      "valor": "Metálica con patas antideslizantes"
+    }
+  ],
   "imagenes": [
     "/images/productos/portacapsulas-01.png",
     "/images/productos/portacapsulas-02.png",

@@ -1,265 +1,154 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Catalogo from "../components/Catalogo.astro";
-import Contacto from "../components/Contacto.astro";
-import { linkWhatsapp } from "../lib/utils";
-import sitio from "../data/sitio.json";
-import { categorias } from "../lib/categorias";
-import { productos } from "../lib/productos";
+import Linea from "../components/Linea.astro";
+import Mini from "../components/Mini.astro";
+import { productos, buscarProducto } from "../lib/productos";
+import { lineas } from "../lib/categorias";
+import { guias } from "../lib/guias";
+import { img } from "../lib/imagenes";
+import ritual from "../data/ritual.json";
 
-const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer una consulta 😊`);
-
-const destacado =
-  productos.find((p) => p.destacado && !p.agotado && p.imagenes.length > 0) ??
-  productos.find((p) => !p.agotado && p.imagenes.length > 0);
-const heroImg = destacado?.imagenes[0];
-
-const pad = (n: number) => (n < 10 ? "0" + n : "" + n);
-const cats = categorias.map((c, i) => ({
-  ...c,
-  num: pad(i + 1),
-  count: productos.filter((p) => p.categoria === c.nombre).length,
-}));
+const total = productos.length;
+const pasos = ritual.pasos
+  .map((p) => ({ ...p, prod: buscarProducto(p.producto) }))
+  .filter((p) => p.prod);
+const columnas = guias.filter((g) => !g.ancho);
+const anchas = guias.filter((g) => g.ancho);
+const marquesina = [...lineas, ...lineas];
 ---
 
 <Layout>
-  <section class="hero">
-    <div class="hero-inner container">
-      <div class="hero-texto">
-        <div class="hero-eyebrow">
-          <span>Bazar &amp; Barismo</span>
-          <span class="hero-line"></span>
-        </div>
-        <h1>Objetos para el ritual del <span class="italic">café y el té.</span></h1>
-        <p class="hero-sub">
-          Teteras, vasos y herramientas de barismo con diseño. Mirá el catálogo y escribinos
-          por WhatsApp para comprar o consultar.
-        </p>
-        <div class="hero-cta">
-          <a href="#catalogo" class="hero-btn-light">Ver catálogo</a>
-          <a href={wa} target="_blank" rel="noopener" class="hero-btn-ghost">Consultar por WhatsApp</a>
+  <section class="ink">
+    <div class="wrap hero">
+      <div class="row">
+        <h1><span>Catá</span><span><em>logo</em></span></h1>
+        <div class="baj">
+          <div class="eb">{total} piezas / {lineas.length} líneas</div>
+          <p>Objetos honestos para el ritual del café, el té y la casa. Elegí una línea para empezar.</p>
+          <div><a class="btn light" href="#ritual">Ver el ritual ↓</a></div>
         </div>
       </div>
-      <div class="hero-foto">
-        {heroImg ? (
-          <img src={heroImg} alt={destacado?.nombre} />
-        ) : (
-          <span class="hero-foto-ph" aria-hidden="true">V</span>
-        )}
+    </div>
+    <div class="wrap idx" role="list">
+      {lineas.map((l, i) => {
+        const [a, ...b] = l.nombre.split(" ");
+        const fotos = l.productos.filter((p) => !p.agotado && p.imagenes[0]).slice(0, 3);
+        return (
+          <a class="ln" role="listitem" href={`#${l.id}`}>
+            <span class="n">{String(i + 1).padStart(2, "0")}</span>
+            <span><span class="nm">{a} <b>{b.join(" ")}</b></span><span class="sub" style="display:block">{l.descripcion}</span></span>
+            <span class="th" aria-hidden="true">{fotos.map((p) => <i style={`background-image:url('${img(p.imagenes[0], 200)}')`}></i>)}</span>
+            <span class="ct"><span>{l.productos.length} piezas</span><span class="ar">→</span></span>
+          </a>
+        );
+      })}
+    </div>
+    <div class="mq" aria-label="Líneas">
+      <div class="tr">
+        {marquesina.map((l) => <a href={`#${l.id}`}>{l.nombre}</a>)}
+        {marquesina.map((l) => <a href={`#${l.id}`} aria-hidden="true" tabindex="-1">{l.nombre}</a>)}
       </div>
     </div>
   </section>
 
-  <section id="categorias" class="categorias container">
-    <div class="cat-head">
-      <div>
-        <p class="eyebrow">Explorá por tipo</p>
-        <h2>Categorías</h2>
+  {pasos.length > 0 && (
+    <section class="ink rit" id="ritual" aria-label={`El ritual del espresso en ${pasos.length} pasos`}>
+      <div class="wrap stage">
+        <div class="side">El ritual · Barista Essentials</div>
+        <div class="chaps">
+          {pasos.map((p, i) => (
+            <article class:list={["chap", { on: i === 0 }]} data-i={i}>
+              <div class="eb">Paso {i + 1} de {pasos.length} — {p.paso}</div>
+              <h3>{p.titulo} <em>{p.titulo_italica}</em></h3>
+              <p>{p.texto}</p>
+              <Mini producto={p.prod!} clase="mini" />
+            </article>
+          ))}
+        </div>
+        <div class="scene">
+          <canvas id="cv" aria-hidden="true"></canvas>
+          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} src={p.video} muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
+          <img class="ghost" id="ghost" src={img(pasos[0].prod!.imagenes[0], 640)} alt="" aria-hidden="true" />
+        </div>
+        <div class="dots" role="tablist" aria-label="Pasos del ritual">
+          {pasos.map((p, i) => <button class:list={{ on: i === 0 }} aria-label={`Paso ${i + 1}: ${p.paso}`} data-go={i}></button>)}
+        </div>
+        <div class="bar"><i id="bar"></i></div>
       </div>
-      <span class="cat-head-meta">{pad(cats.length)} familias</span>
-    </div>
-    <div class="cat-grid">
-      {cats.map((c) => (
-        <a class="cat-card" href="#catalogo" data-cat={c.nombre}>
-          <span class="cat-card-top">
-            <span class="cat-card-num">/{c.num}</span>
-            <span class="cat-card-arrow">→</span>
-          </span>
-          <span class="cat-card-bottom">
-            <span class="cat-card-nombre">{c.nombre}</span>
-            <span class="cat-card-count">{c.count > 0 ? `${c.count} productos` : "Próximamente"}</span>
-          </span>
-        </a>
-      ))}
+    </section>
+  )}
+
+  {lineas.map((l, i) => (
+    <>
+      <Linea linea={l} numero={i + 1} />
+      {i === 0 && (
+        <section class="ink band" aria-label="Dato de barista">
+          <div class="wrap rv">
+            <div class="big"><span id="cnt">18</span><em> g</em></div>
+            <div class="tx"><div class="eb">Dato de barista</div><h3>Pesá tu café. <em>Es lo que separa una buena taza de una gran taza.</em></h3><a href="#ritual" style="font:500 13px/1 var(--sans)">Volver al ritual ↑</a></div>
+          </div>
+        </section>
+      )}
+    </>
+  ))}
+
+  {guias.length > 0 && (
+    <section class="sec" id="guias" style="padding-top:0">
+      <div class="wrap">
+        <div class="sub" style="margin-top:0;margin-bottom:40px">
+          <div><div class="eb">Guías</div><h2 style="font:400 clamp(40px,4.6vw,56px)/1 var(--serif);margin-top:6px;letter-spacing:-.01em;text-transform:none;color:var(--ink);padding:0">Guías <em>cortas.</em></h2></div>
+          <p style="font-size:14px;color:var(--body);max-width:40ch">Recetas simples para sacarle el jugo a cada producto. Tocá el producto para ver su ficha.</p>
+        </div>
+        <p class="swp">Deslizá para ver las {guias.length} guías →</p>
+        <div class="gds">
+          <div class="gcols">
+            {columnas.map((g) => (
+              <article class="gd">
+                <div class="hd"><div class="eb">{g.etiqueta}</div><h3>{g.titulo} <em>{g.tituloItalica}</em></h3>{g.nota && <p class="nt">{g.nota}</p>}</div>
+                <ol>
+                  {g.pasos.map((s) => <li>{s}</li>)}
+                  {g.tabla.length > 0 && <li><div>{g.tablaTitulo}<span class="mk">{g.tabla.map((f) => <span><b>{f.si_mide}</b>{f.entonces}</span>)}</span></div></li>}
+                </ol>
+                {g.productos.length > 0 && (
+                  <div class:list={["us", { c2: g.productos.length > 3 }]}><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
+                )}
+              </article>
+            ))}
+          </div>
+          {anchas.map((g) => (
+            <article class="gd wide">
+              <div class="hd"><div class="eb">{g.etiqueta}</div><h3>{g.titulo} <em>{g.tituloItalica}</em></h3>{g.nota && <p class="nt">{g.nota}</p>}</div>
+              <ol>
+                {g.pasos.map((s) => <li>{s}</li>)}
+                {g.tabla.length > 0 && <li><div>{g.tablaTitulo}<span class="mk">{g.tabla.map((f) => <span><b>{f.si_mide}</b>{f.entonces}</span>)}</span></div></li>}
+              </ol>
+              {g.productos.length > 0 && (
+                <div class:list={["us", { c2: g.productos.length > 3 }]}><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="ink ab" id="nosotros">
+    <div class="wrap">
+      <div class="tx">
+        <div class="eb">Nosotros</div>
+        <h2>Importadores <em>directos.</em></h2>
+        <p>En Vulome importamos cada producto de forma directa, sin intermediarios. Elegimos qué traer, cómo tiene que estar hecho y en qué caja llega, y así cuidamos la calidad y mantenemos precios justos.</p>
+        <p>Café, té y cocina: objetos simples, bien hechos, para usar todos los días.</p>
+        <p>Además de esta web, vendemos en Mercado Libre como Vulome Home, donde somos MercadoLíder: una reputación que se construye venta a venta, con envíos a tiempo y buena atención.</p>
+      </div>
+      <ul>
+        <li><b>Importación directa</b><span>Sin intermediarios: elegimos cada producto y lo traemos nosotros.</span></li>
+        <li><b>MercadoLíder en Mercado Libre</b><span>Nuestra tienda Vulome Home, con envíos Full.</span></li>
+        <li><b>Aprobación INAL</b><span>Cada caja lleva su etiqueta de importación y la aprobación de INAL.</span></li>
+        <li><b>Atención por WhatsApp</b><span>Te respondemos con precio total, stock y envío antes de confirmar.</span></li>
+      </ul>
     </div>
   </section>
-
-  <Catalogo productos={productos} categorias={categorias} />
-
-  <Contacto />
 </Layout>
 
-<style>
-  /* ===== HERO (oscuro) ===== */
-  .hero {
-    background: var(--hero-bg);
-    color: #fff;
-  }
-  .hero-inner {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
-    gap: clamp(28px, 5vw, 72px);
-    align-items: center;
-    padding-block: clamp(48px, 6.5vw, 104px);
-  }
-  .hero-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 30px;
-  }
-  .hero-eyebrow span:first-child {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: #837d73;
-  }
-  .hero-line {
-    flex: 1;
-    height: 1px;
-    background: rgba(255, 255, 255, 0.14);
-    max-width: 120px;
-  }
-  .hero-texto h1 {
-    font-size: clamp(46px, 7.4vw, 110px);
-    line-height: 1.0;
-  }
-  .hero-sub {
-    margin-top: 30px;
-    max-width: 430px;
-    font-size: 15px;
-    line-height: 1.72;
-    color: #b3ada3;
-  }
-  .hero-cta {
-    display: flex;
-    gap: 12px;
-    margin-top: 38px;
-    flex-wrap: wrap;
-  }
-  .hero-btn-light {
-    background: #fff;
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 15px 30px;
-    border-radius: 5px;
-    transition: opacity 0.2s;
-  }
-  .hero-btn-light:hover {
-    opacity: 0.85;
-  }
-  .hero-btn-ghost {
-    color: #fff;
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 15px 26px;
-    border-radius: 5px;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    transition: border-color 0.2s;
-  }
-  .hero-btn-ghost:hover {
-    border-color: rgba(255, 255, 255, 0.6);
-  }
-  .hero-foto {
-    position: relative;
-    overflow: hidden;
-    background: var(--hero-surface);
-    border-radius: 4px;
-    aspect-ratio: 4 / 5;
-    display: grid;
-    place-items: center;
-  }
-  .hero-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s var(--ease);
-  }
-  .hero-foto:hover img {
-    transform: scale(1.04);
-  }
-  .hero-foto-ph {
-    font-family: var(--font-serif);
-    font-size: 6rem;
-    color: rgba(255, 255, 255, 0.2);
-  }
-
-  /* ===== CATEGORÍAS (grilla) ===== */
-  .categorias {
-    padding-block: clamp(56px, 7vw, 96px) clamp(36px, 4vw, 56px);
-  }
-  .cat-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-  }
-  .cat-head h2 {
-    margin-top: 16px;
-    font-size: clamp(34px, 4.4vw, 54px);
-  }
-  .cat-head-meta {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-  .cat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 14px;
-  }
-  .cat-card {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #fff;
-    padding: 24px 22px;
-    min-height: 158px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--ink);
-    transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
-  }
-  .cat-card:hover {
-    border-color: var(--ink);
-    transform: translateY(-3px);
-  }
-  .cat-card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .cat-card-num {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--ink-faint-2);
-  }
-  .cat-card-arrow {
-    font-size: 18px;
-  }
-  .cat-card-nombre {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 30px;
-    line-height: 1.04;
-    letter-spacing: -0.01em;
-  }
-  .cat-card-count {
-    display: block;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-top: 9px;
-  }
-
-  @media (max-width: 820px) {
-    .hero-inner {
-      grid-template-columns: 1fr;
-    }
-    .hero-foto {
-      order: -1;
-      aspect-ratio: 16 / 10;
-    }
-  }
-</style>
+<script src="../scripts/inicio.js"></script>

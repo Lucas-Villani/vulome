@@ -1,6 +1,7 @@
 {
   "nombre": "WDT Rotativo",
-  "categoria": "Barista",
+  "categoria": "Barista Essentials",
+  "grupo": "Espresso",
   "medidas": [
     {
       "medida": "51 mm",
@@ -11,8 +12,39 @@
       "precio": 33999
     }
   ],
+  "resumen": "Agujas que giran sobre el portafiltro para una cama de café pareja.",
+  "descripcion": "Se apoya sobre el portafiltro y, con un giro de la parte móvil, sus agujas desarman los grumos para lograr una cama de café más pareja. Un movimiento preciso y cómodo, con más control durante la preparación.",
   "material": "ABS + Aluminio + Acero Inoxidable",
   "incluye": "1 WDT Rotativo",
+  "datos": [
+    {
+      "dato": "Medida",
+      "valor": "51 mm o 58 mm"
+    },
+    {
+      "dato": "Alto",
+      "valor": "11,5 cm"
+    },
+    {
+      "dato": "Ancho en la base redonda",
+      "valor": "7,5 cm"
+    },
+    {
+      "dato": "Uso",
+      "valor": "Se apoya sobre el portafiltro y gira a mano"
+    },
+    {
+      "dato": "Cuidado",
+      "valor": "Limpiá las agujas con un cepillo suave, sin doblarlas"
+    }
+  ],
+  "pasos": [
+    "Colocá el café recién molido en el portafiltro.",
+    "Apoyá el WDT sobre el portafiltro, con las agujas dentro del café.",
+    "Sostené firme el portafiltro y girá a mano la parte móvil.",
+    "Levantalo con cuidado y de forma vertical.",
+    "Compactá con el tamper y prepará tu espresso."
+  ],
   "imagenes": [
     "/images/productos/WDT Giratorio 51mm - 01.png",
     "/images/productos/WDT Giratorio 51mm - 02.png",
@@ -25,6 +57,5 @@
   ],
   "destacado": false,
   "agotado": false,
-  "oculto": false,
-  "descripcion": "Se apoya sobre el portafiltro y, con un giro de la parte móvil, sus agujas desarman los grumos para lograr una cama de café más pareja. Un movimiento preciso y cómodo, con más control durante la preparación."
+  "oculto": false
 }

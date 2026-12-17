@@ -1,0 +1,16 @@
+{
+  "orden": 3,
+  "etiqueta": "3 minutos · 1 taza",
+  "titulo": "V60",
+  "titulo_italica": "en 4 pasos.",
+  "pasos": [
+    "Doblá la costura del filtro, ponelo en el dripper y enjuagalo con agua caliente.",
+    "Agregá 15 g de café molido medio y poné la balanza en cero.",
+    "Vertí 40 g de agua a 92 °C y esperá 30 segundos.",
+    "Completá hasta 250 g con vertidos lentos y en círculos."
+  ],
+  "productos": [
+    "src/content/productos/filtro-hario-v02.json",
+    "src/content/productos/balanza-para-cafe-barista-essentials.json"
+  ]
+}

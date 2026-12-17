@@ -1,6 +1,7 @@
 {
   "nombre": "Jarra de Vidrio Servidora",
-  "categoria": "Hogar & Cocina",
+  "categoria": "Home Essentials",
+  "grupo": "Mesa",
   "precio": 27999,
   "medidas": [
     {
@@ -8,9 +9,24 @@
       "precio": 27999
     }
   ],
+  "resumen": "Tapa servidora: servís sin destapar. Entra en la puerta de la heladera.",
   "descripcion": "Jarra de vidrio de 1,5 litros, ideal para servir agua, jugos, limonadas, té frío u otras bebidas con una presentación elegante y prolija. Su diseño transparente permite ver el contenido fácilmente y aporta un estilo limpio y moderno a la mesa.\n\nEs práctica para uso diario, reuniones, comidas familiares o para conservar bebidas en la heladera de forma cómoda y ordenada.",
   "material": "Vidrio borosilicato + Acero inoxidable",
   "incluye": "1 Jarra",
+  "datos": [
+    {
+      "dato": "Capacidad",
+      "valor": "1,5 L"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "33 × 10 cm"
+    },
+    {
+      "dato": "Tapa",
+      "valor": "Acero inoxidable, PP y silicona · sellado hermético"
+    }
+  ],
   "imagenes": [
     "/images/productos/jarra-vidrio-01.png",
     "/images/productos/jarra-vidrio-02.png",

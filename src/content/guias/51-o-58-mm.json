@@ -1,0 +1,33 @@
+{
+  "orden": 7,
+  "ancho": true,
+  "etiqueta": "Antes de comprar",
+  "titulo": "¿51 o 58 mm?",
+  "titulo_italica": "Medí tu portafiltro.",
+  "nota": "Muchas cafeteras hogareñas usan 51 mm y las de uso profesional, 58 mm. La medida también suele figurar en el manual de tu cafetera.",
+  "pasos": [
+    "Sacá el filtro del portafiltro: la canasta de metal donde va el café.",
+    "Apoyá una regla sobre el borde y medí el diámetro de adentro, de lado a lado."
+  ],
+  "tabla_titulo": "Buscá lo que te dio:",
+  "tabla": [
+    {
+      "si_mide": "50 a 52 mm",
+      "entonces": "Tu medida es 51 mm"
+    },
+    {
+      "si_mide": "57 a 59 mm",
+      "entonces": "Tu medida es 58 mm"
+    },
+    {
+      "si_mide": "53 o 54 mm",
+      "entonces": "Escribinos y te ayudamos"
+    }
+  ],
+  "productos_titulo": "Vienen en las dos medidas",
+  "productos": [
+    "src/content/productos/tamper-cafe-autonivelante-calibrado.json",
+    "src/content/productos/distribuidor.json",
+    "src/content/productos/wdt-rotativo.json"
+  ]
+}

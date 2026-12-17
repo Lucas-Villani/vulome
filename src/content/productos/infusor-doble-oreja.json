@@ -1,10 +1,26 @@
 {
   "nombre": "Infusor Doble Oreja",
-  "categoria": "Infusores",
+  "categoria": "Tea Essentials",
+  "grupo": "Infusores",
   "precio": 5999,
+  "resumen": "Canasto amplio con orejas laterales que se apoya en tazas y teteras.",
   "descripcion": "Infusor metálico doble oreja, ideal para preparar té en hebras, hierbas e infusiones de forma práctica y reutilizable. Su diseño permite apoyarlo cómodamente sobre la taza, facilitando la preparación sin que el infusor se hunda por completo.\n\nEs fácil de cargar, usar y limpiar, una opción duradera y prolija para disfrutar infusiones todos los días.",
   "material": "Acero Inoxidable",
   "incluye": "1 infusor",
+  "datos": [
+    {
+      "dato": "Medidas",
+      "valor": "10 × 7 cm (ancho con orejas × alto)"
+    },
+    {
+      "dato": "Filtrado",
+      "valor": "Microperforaciones"
+    },
+    {
+      "dato": "Uso",
+      "valor": "Reutilizable · fácil de limpiar"
+    }
+  ],
   "imagenes": [
     "/images/productos/Infusor doble oreja - 01.png",
     "/images/productos/Infusor doble oreja - 02.png",

@@ -1,0 +1,28 @@
+---
+import type { Producto } from "../lib/productos";
+import { precioCorto, resumenCorto } from "../lib/productos";
+import { img } from "../lib/imagenes";
+
+interface Props {
+  producto: Producto;
+  reveal?: boolean;
+}
+const { producto: p, reveal = true } = Astro.props;
+const precio = precioCorto(p);
+---
+
+<a class:list={["card", { rv: reveal, agot: p.agotado }]} data-t={p.grupo} href={`/producto/${p.slug}`}>
+  <div class="ph">
+    {p.imagenes[0] && <img src={img(p.imagenes[0], 640)} alt={p.nombre} loading="lazy" decoding="async" width="640" height="640" />}
+    {p.agotado && <span class="tg">Sin stock</span>}
+  </div>
+  <div class="bd">
+    <span class="eb">{p.categoria}</span>
+    <h4>{p.nombre}</h4>
+    <span class="det">{resumenCorto(p)}</span>
+  </div>
+  <div class="ft">
+    {p.agotado ? <span class="pr ag">Sin stock</span> : <span class:list={["pr", { q: precio.consultar }]}>{precio.texto}</span>}
+    <span class="vp">Ver producto <span>→</span></span>
+  </div>
+</a>

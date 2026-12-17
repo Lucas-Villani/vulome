@@ -1,0 +1,48 @@
+# Direcciones viejas que pasan a las nuevas (Cloudflare Pages lee este archivo)
+
+# Productos que cambiaron de dirección en el rediseño
+/producto/balanza-cafe-barista-essential /producto/balanza-para-cafe-barista-essentials 301
+/producto/balanza-cafe-barista-essential/ /producto/balanza-para-cafe-barista-essentials 301
+/producto/jarra-lechera-latte-350 /producto/tamper-cafe-autonivelante-calibrado 301
+/producto/jarra-lechera-latte-350/ /producto/tamper-cafe-autonivelante-calibrado 301
+/producto/balanza-cafe-01g /producto/tamping-mat-antideslizante 301
+/producto/balanza-cafe-01g/ /producto/tamping-mat-antideslizante 301
+/producto/pava-cuello-ganso-1l /producto/knockbox-tacho-cafe 301
+/producto/pava-cuello-ganso-1l/ /producto/knockbox-tacho-cafe 301
+/producto/infusor-silicona /producto/infusor-ovalado 301
+/producto/infusor-silicona/ /producto/infusor-ovalado 301
+/producto/infusor-acero-malla-fina /producto/saquitos-de-te-termosellable-x100u 301
+/producto/infusor-acero-malla-fina/ /producto/saquitos-de-te-termosellable-x100u 301
+/producto/filtro-permanente-pour-over /producto/saquito-de-te-con-hilo-x100u 301
+/producto/filtro-permanente-pour-over/ /producto/saquito-de-te-con-hilo-x100u 301
+/producto/tetera-ceramica-esmaltada-1l /producto/tetera-redonda-con-infusor 301
+/producto/tetera-ceramica-esmaltada-1l/ /producto/tetera-redonda-con-infusor 301
+/producto/tetera-hierro-tetsubin-600 /producto/tetera-tradicional-con-infusor 301
+/producto/tetera-hierro-tetsubin-600/ /producto/tetera-tradicional-con-infusor 301
+/producto/tetera-vidrio-infusor-800 /producto/tetera-cuadrada-con-infusor 301
+/producto/tetera-vidrio-infusor-800/ /producto/tetera-cuadrada-con-infusor 301
+/producto/jarro-termico-acero-500 /producto/vaso-doble-vidrio-pack-x6 301
+/producto/jarro-termico-acero-500/ /producto/vaso-doble-vidrio-pack-x6 301
+/producto/taza-cappuccino-plato-220 /producto/vaso-de-oso-doble-vidrio 301
+/producto/taza-cappuccino-plato-220/ /producto/vaso-de-oso-doble-vidrio 301
+/producto/set-vasos-doble-pared-250 /producto/taza-doble-vidrio-pack-x6 301
+/producto/set-vasos-doble-pared-250/ /producto/taza-doble-vidrio-pack-x6 301
+/producto/especiero-giratorio-de-bambu-circular-con-12-frascos /producto/especiero-giratorio-de-bambu-cuadrado 301
+/producto/especiero-giratorio-de-bambu-circular-con-12-frascos/ /producto/especiero-giratorio-de-bambu-cuadrado 301
+/producto/especiero-giratorio-de-bambu-rectangular-con-12-frascos /producto/especiero-giratorio-de-bambu-redondo 301
+/producto/especiero-giratorio-de-bambu-rectangular-con-12-frascos/ /producto/especiero-giratorio-de-bambu-redondo 301
+
+# Las categorías viejas pasan a las líneas del inicio
+/categoria/barista /#barista 301
+/categoria/barista/ /#barista 301
+/categoria/kits-de-barismo /#barista 301
+/categoria/kits-de-barismo/ /#barista 301
+/categoria/infusores /#tea 301
+/categoria/infusores/ /#tea 301
+/categoria/teteras /#tea 301
+/categoria/teteras/ /#tea 301
+/categoria/vasos-y-tazas /#home 301
+/categoria/vasos-y-tazas/ /#home 301
+/categoria/hogar-cocina /#home 301
+/categoria/hogar-cocina/ /#home 301
+/categoria/* / 301

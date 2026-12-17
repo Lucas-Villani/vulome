@@ -1,0 +1,34 @@
+{
+  "nombre": "Infusor Ovalado",
+  "categoria": "Tea Essentials",
+  "grupo": "Infusores",
+  "precio": 2499,
+  "resumen": "Se abre a rosca, se carga y se cierra firme. Con cadena para retirarlo.",
+  "descripcion": "Infusor metálico ovalado a rosca, ideal para preparar té en hebras, hierbas e infusiones de forma práctica y reutilizable. Su diseño compacto permite cargar el contenido fácilmente, cerrarlo con seguridad y sumergirlo directamente en la taza o tetera.\n\nUna opción cómoda, duradera y fácil de limpiar, perfecta para disfrutar infusiones sin residuos sueltos y con una preparación más prolija.",
+  "material": "Acero Inoxidable",
+  "incluye": "1 infusor",
+  "datos": [
+    {
+      "dato": "Medidas",
+      "valor": "4,5 × 5 cm"
+    },
+    {
+      "dato": "Cierre",
+      "valor": "A rosca + cadena con gancho"
+    },
+    {
+      "dato": "Uso",
+      "valor": "Tazas, vasos y teteras"
+    }
+  ],
+  "imagenes": [
+    "/images/productos/Infusor esfera - 01.png",
+    "/images/productos/Infusor esfera - 02.png",
+    "/images/productos/Infusor esfera - 03.png",
+    "/images/productos/Infusor esfera - 04.png",
+    "/images/productos/Infusor esfera - 05.png"
+  ],
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
+}

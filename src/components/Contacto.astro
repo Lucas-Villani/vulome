@@ -2,124 +2,31 @@
 import sitio from "../data/sitio.json";
 import { linkWhatsapp } from "../lib/utils";
 
-const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer una consulta 😊`);
+const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer una consulta.`);
+const n = (sitio.whatsapp || "").replace(/[^0-9]/g, "");
+// 5491173701353 -> +54 9 11 7370-1353
+const numero = n.length === 13 && n.startsWith("549") ? `+54 9 ${n.slice(3, 5)} ${n.slice(5, 9)}-${n.slice(9)}` : `+${n}`;
 const ig = sitio.instagram ? `https://instagram.com/${sitio.instagram}` : null;
 ---
 
-<section id="contacto" class="contacto">
-  <div class="contacto-inner container">
-    <div class="contacto-texto">
-      <p class="eyebrow contacto-eyebrow">Hacé tu pedido</p>
-      <h2>¿Te gustó algo? <span class="italic">Escribinos.</span></h2>
-      <p class="contacto-sub">
-        Consultá disponibilidad, precios y envíos por WhatsApp. Respondemos a la brevedad.
-      </p>
+<section class="ink" id="contacto">
+  <div class="wrap cta">
+    <div class="top">
+      <div>
+        <div class="eb">Hacé tu pedido</div>
+        <h2>¿Te gustó algo? <em>Escribinos.</em></h2>
+        <div class="num">WhatsApp {numero}</div>
+      </div>
+      <a class="btn light" href={wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
     </div>
-    <div class="contacto-acciones">
-      <a class="accion accion-wpp" href={wa} target="_blank" rel="noopener">
-        <span class="accion-info">
-          <span class="accion-label">WhatsApp</span>
-          <span class="accion-valor">Iniciar conversación</span>
-        </span>
-        <span class="accion-flecha" aria-hidden="true">→</span>
-      </a>
-      {ig && (
-        <a class="accion accion-ig" href={ig} target="_blank" rel="noopener">
-          <span class="accion-info">
-            <span class="accion-label">Instagram</span>
-            <span class="accion-valor">@{sitio.instagram}</span>
-          </span>
-          <span class="accion-flecha" aria-hidden="true">→</span>
-        </a>
-      )}
+    <div class="bot">
+      <a class="logo" href="/" aria-label="Volver al inicio"><span class="v">V</span><span class="d"></span><span class="w">VULOME</span></a>
+      <div class="links">
+        {ig && <a href={ig} target="_blank" rel="noopener">Instagram @{sitio.instagram}</a>}
+        <span>MercadoLíder en Mercado Libre</span>
+        <span>Envíos a todo el país</span>
+        {sitio.email && <a href={`mailto:${sitio.email}`}>{sitio.email}</a>}
+      </div>
     </div>
   </div>
 </section>
-
-<style>
-  .contacto {
-    background: var(--hero-bg);
-    color: #fff;
-  }
-  .contacto-inner {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(32px, 6vw, 80px);
-    align-items: center;
-    padding-block: clamp(64px, 9vw, 128px);
-  }
-  .contacto-eyebrow {
-    color: #837d73;
-  }
-  .contacto-texto h2 {
-    margin-top: 24px;
-    font-size: clamp(38px, 5.4vw, 72px);
-    line-height: 1.02;
-  }
-  .contacto-sub {
-    margin-top: 26px;
-    max-width: 440px;
-    font-size: 15px;
-    line-height: 1.7;
-    color: #b3ada3;
-  }
-  .contacto-acciones {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .accion {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 22px 26px;
-    border-radius: 8px;
-    transition: transform 0.25s var(--ease), border-color 0.25s;
-  }
-  .accion-wpp {
-    background: #fff;
-    color: var(--ink);
-  }
-  .accion-wpp:hover {
-    transform: translateY(-3px);
-  }
-  .accion-ig {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fff;
-  }
-  .accion-ig:hover {
-    border-color: rgba(255, 255, 255, 0.55);
-    transform: translateY(-3px);
-  }
-  .accion-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .accion-label {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .accion-wpp .accion-label {
-    color: var(--ink-faint);
-  }
-  .accion-ig .accion-label {
-    color: #837d73;
-  }
-  .accion-valor {
-    font-size: 18px;
-    font-weight: 500;
-  }
-  .accion-flecha {
-    font-size: 22px;
-  }
-  @media (max-width: 820px) {
-    .contacto-inner {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

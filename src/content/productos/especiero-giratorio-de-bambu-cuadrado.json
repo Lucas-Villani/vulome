@@ -1,0 +1,35 @@
+{
+  "nombre": "Especiero giratorio de bambú cuadrado",
+  "categoria": "Home Essentials",
+  "grupo": "Especieros",
+  "precio": 26999,
+  "resumen": "Versión compacta: 12 frascos con tapa de acero, base giratoria.",
+  "descripcion": "Organizá tus condimentos de forma práctica y con estilo con este especiero giratorio de bambú, pensado para mantener tus especias ordenadas, visibles y siempre al alcance mientras cocinás.\n\nIncluye 12 frascos de vidrio de 120 ml y cuenta con un diseño compacto ideal para aprovechar mejor el espacio de la mesada, aportando además un toque cálido y natural a tu cocina.",
+  "material": "Madera de bambú",
+  "incluye": "Especiero giratorio + 12 frascos de vidrio",
+  "datos": [
+    {
+      "dato": "Tapas",
+      "valor": "Acero"
+    },
+    {
+      "dato": "Base",
+      "valor": "Giratoria"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "23,5 cm de alto × 15,5 cm de ancho"
+    }
+  ],
+  "imagenes": [
+    "/images/productos/Especiero cuadrado - 01.png",
+    "/images/productos/Especiero cuadrado - 02.png",
+    "/images/productos/Especiero cuadrado - 03.png",
+    "/images/productos/Especiero cuadrado - 04.png",
+    "/images/productos/Especiero cuadrado - 05.png",
+    "/images/productos/Especiero cuadrado - 06.png"
+  ],
+  "destacado": true,
+  "agotado": false,
+  "oculto": false
+}

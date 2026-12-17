@@ -1,0 +1,44 @@
+{
+  "nombre": "Balanza para Café Barista Essentials",
+  "categoria": "Barista Essentials",
+  "grupo": "Preparación",
+  "precio": 29999,
+  "resumen": "Precisión de 0,1 g y temporizador en una pantalla táctil.",
+  "descripcion": "Balanza de precisión con sensibilidad de 0,1 g y temporizador incorporado: pesás el café y el agua, y controlás el tiempo en una sola pantalla. Pesa hasta 3 kg, tiene controles táctiles y mide 12,5 × 14,5 cm, así que entra en cualquier estación. Incluye base antideslizante.",
+  "material": "ABS + LED",
+  "incluye": "1 Balanza + Base Antideslizante",
+  "datos": [
+    {
+      "dato": "Precisión",
+      "valor": "0,1 g"
+    },
+    {
+      "dato": "Capacidad máxima",
+      "valor": "3 kg"
+    },
+    {
+      "dato": "Temporizador",
+      "valor": "Incorporado"
+    },
+    {
+      "dato": "Controles",
+      "valor": "Táctiles"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "12,5 × 14,5 cm"
+    }
+  ],
+  "imagenes": [
+    "/images/productos/Balanza - 01.png",
+    "/images/productos/Balanza - 02.png",
+    "/images/productos/Balanza - 03.png",
+    "/images/productos/Balanza - 04.png",
+    "/images/productos/Balanza - 05.png",
+    "/images/productos/Balanza - 06.png",
+    "/images/productos/Balanza - 07.png"
+  ],
+  "destacado": true,
+  "agotado": false,
+  "oculto": false
+}

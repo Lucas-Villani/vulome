@@ -1,0 +1,51 @@
+{
+  "nombre": "Vaso Doble Vidrio Pack x6",
+  "categoria": "Tea Essentials",
+  "grupo": "Vasos",
+  "medidas": [
+    {
+      "medida": "250 ml",
+      "precio": 27999
+    },
+    {
+      "medida": "150 ml",
+      "precio": 25999
+    },
+    {
+      "medida": "80 ml",
+      "precio": 19999
+    }
+  ],
+  "resumen": "Doble pared de vidrio, en 80, 150 o 250 ml.",
+  "descripcion": "Vasos de doble vidrio, ideal para disfrutar café, té, infusiones o bebidas frías con una presentación elegante y moderna. Su diseño de doble pared ayuda a conservar mejor la temperatura y permite tomar la bebida con mayor comodidad.\n\nEl vidrio transparente realza el color y la textura de la preparación, aportando un estilo delicado y sofisticado para el uso diario o para servir en ocasiones especiales.",
+  "material": "Vidrio borosilicato",
+  "incluye": "6 Vasos",
+  "datos": [
+    {
+      "dato": "Contenido",
+      "valor": "6 vasos"
+    },
+    {
+      "dato": "Capacidad",
+      "valor": "80, 150 o 250 ml"
+    },
+    {
+      "dato": "Uso",
+      "valor": "Apto microondas y lavavajillas"
+    }
+  ],
+  "imagenes": [
+    "/images/productos/vasos-doble-vidrio-150-01.png",
+    "/images/productos/vasos-doble-vidrio-150-02.png",
+    "/images/productos/vasos-doble-vidrio-150-03.png",
+    "/images/productos/vasos-doble-vidrio-150-04.png",
+    "/images/productos/vasos-doble-vidrio-150-05.png",
+    "/images/productos/vasos-doble-vidrio-150-06.png",
+    "/images/productos/vasos-doble-vidrio-150-07.png",
+    "/images/productos/vasos-doble-vidrio-06.png",
+    "/images/productos/vasos-doble-vidrio-07.png"
+  ],
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
+}

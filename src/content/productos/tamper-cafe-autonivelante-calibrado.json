@@ -1,0 +1,64 @@
+{
+  "nombre": "Tamper Café Autonivelante Calibrado",
+  "categoria": "Barista Essentials",
+  "grupo": "Espresso",
+  "precio": 29999,
+  "medidas": [
+    {
+      "medida": "51 mm",
+      "precio": 29999
+    },
+    {
+      "medida": "58 mm",
+      "precio": 29999
+    }
+  ],
+  "resumen": "Resorte interno calibrado a 30 libras: la misma presión en cada espresso.",
+  "descripcion": "Tamper para café, ideal para compactar el café molido dentro del portafiltro de forma pareja, firme y prolija. Su uso ayuda a lograr una mejor extracción del espresso, favoreciendo una preparación más uniforme y consistente.\n\nEs una herramienta práctica y esencial para quienes buscan mejorar la preparación del café en casa, cafeterías o espacios baristas.",
+  "material": "Acero Inoxidable",
+  "incluye": "1 Tamper Calibrado",
+  "datos": [
+    {
+      "dato": "Diámetro de base",
+      "valor": "51 mm o 58 mm"
+    },
+    {
+      "dato": "Presión",
+      "valor": "Resorte calibrado a 30 lb"
+    },
+    {
+      "dato": "Alto",
+      "valor": "87 mm"
+    },
+    {
+      "dato": "Base",
+      "valor": "Acero inoxidable 304 roscada, apta alimentos (ANMAT)"
+    },
+    {
+      "dato": "Cuerpo",
+      "valor": "Aluminio anodizado"
+    }
+  ],
+  "pasos": [
+    "Dosificá el café en el portafiltro.",
+    "Nivelá la molienda con un distribuidor.",
+    "Apoyá el tamper bien derecho.",
+    "Presioná firme y parejo.",
+    "Pulí con un giro suave.",
+    "Retirá y revisá la superficie."
+  ],
+  "imagenes": [
+    "/images/productos/Tamper 51mm - 01.png",
+    "/images/productos/Tamper 51mm - 02.png",
+    "/images/productos/Tamper 51mm - 03.png",
+    "/images/productos/Tamper 58mm - 03.png",
+    "/images/productos/Tamper 51mm - 04.png",
+    "/images/productos/Tamper 51mm - 05.png",
+    "/images/productos/Tamper 51mm - 06.png",
+    "/images/productos/Tamper 51mm - 07.png",
+    "/images/productos/Tamper 51mm - 08.png"
+  ],
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
+}

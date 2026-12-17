@@ -1,10 +1,31 @@
 {
   "nombre": "Infusor Mallado",
-  "categoria": "Infusores",
+  "categoria": "Tea Essentials",
+  "grupo": "Infusores",
   "precio": 2799,
+  "resumen": "Malla ultrafina que retiene hasta las hebras más chicas.",
   "descripcion": "Infusor metálico mallado, ideal para preparar té en hebras, hierbas e infusiones de forma práctica y reutilizable. Su malla permite una buena filtración, ayudando a infusionar la bebida sin que queden residuos sueltos en la taza.\n\nEs fácil de usar, cómodo de limpiar y una excelente opción para quienes buscan preparar infusiones de manera prolija, simple y duradera.",
   "material": "Acero Inoxidable",
   "incluye": "1 infusor",
+  "datos": [
+    {
+      "dato": "Medidas",
+      "valor": "4,5 × 4 cm"
+    },
+    {
+      "dato": "Filtrado",
+      "valor": "Malla ultrafina"
+    },
+    {
+      "dato": "Uso",
+      "valor": "Reutilizable"
+    }
+  ],
+  "pasos": [
+    "Cargá: abrilo y llenalo con té en hebras, hierbas o especias.",
+    "Infusioná: cerralo, sumergilo y apoyá la cadena en el borde.",
+    "Retirá: levantalo por la cadena, sin quemarte ni gotear."
+  ],
   "imagenes": [
     "/images/productos/infusor-mallado-01.png",
     "/images/productos/infusor-mallado-02.png",

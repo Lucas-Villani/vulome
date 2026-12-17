@@ -1,6 +1,7 @@
 {
   "nombre": "Cafetera Prensa Francesa Doble Vidrio",
-  "categoria": "Barista",
+  "categoria": "Home Essentials",
+  "grupo": "Mesa",
   "precio": 27999,
   "medidas": [
     {
@@ -8,9 +9,36 @@
       "precio": 27999
     }
   ],
+  "resumen": "1 litro, hasta 4 tazas. Doble pared de vidrio que conserva el calor.",
   "descripcion": "Cafetera prensa francesa de doble vidrio de 1 litro, ideal para preparar café de forma práctica, elegante y con cuerpo. Su sistema de émbolo permite infusionar el café molido y filtrarlo fácilmente, logrando una preparación intensa y aromática.\n\nEl diseño de doble vidrio aporta una presentación moderna y ayuda a conservar mejor la temperatura de la bebida. Es una opción práctica y sofisticada para usar en casa, oficina, cafeterías o espacios baristas.",
   "material": "Vidrio borosilicato + acero inoxidable",
   "incluye": "1 Cafetera Prensa Francesa",
+  "datos": [
+    {
+      "dato": "Capacidad",
+      "valor": "1 L · hasta 4 tazas"
+    },
+    {
+      "dato": "Asa",
+      "valor": "De vidrio, integrada"
+    },
+    {
+      "dato": "Pico",
+      "valor": "Vertedor para servido prolijo"
+    },
+    {
+      "dato": "Limpieza",
+      "valor": "Tapa y filtro se separan"
+    }
+  ],
+  "pasos": [
+    "Precalentá la prensa con agua caliente y vaciala.",
+    "Agregá 1 cucharada de café molido grueso por taza.",
+    "Volcá agua caliente, sin hervir (90–95 °C).",
+    "Tapá con el émbolo arriba y dejá reposar 4 minutos.",
+    "Bajá el émbolo lentamente hasta el fondo.",
+    "Serví y disfrutá."
+  ],
   "imagenes": [
     "/images/productos/Prensa francesa - 01.png",
     "/images/productos/Prensa francesa - 02.png",
@@ -20,7 +48,7 @@
     "/images/productos/Prensa francesa - 06.png",
     "/images/productos/Prensa francesa - 07.png"
   ],
-  "destacado": true,
+  "destacado": false,
   "agotado": false,
   "oculto": false
 }

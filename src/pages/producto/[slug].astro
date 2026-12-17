@@ -1,586 +1,165 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { productos } from "../../lib/productos";
-import { formatearPrecio, linkWhatsapp, slugify } from "../../lib/utils";
+import Tarjeta from "../../components/Tarjeta.astro";
+import { productos, medidasConPrecio, resumenCorto, datosTecnicos } from "../../lib/productos";
+import { lineaDe } from "../../lib/categorias";
+import { formatearPrecio, linkWhatsapp } from "../../lib/utils";
+import { img } from "../../lib/imagenes";
 import sitio from "../../data/sitio.json";
 
 export function getStaticPaths() {
   return productos.map((p) => ({ params: { slug: p.slug }, props: { producto: p } }));
 }
 
-const { producto } = Astro.props;
-const inicial = producto.nombre.charAt(0).toUpperCase();
-const fotos = producto.imagenes ?? [];
-const medidas = (producto.medidas ?? []).filter((m) => m && m.medida && m.precio);
-const tieneMedidas = medidas.length > 0;
-const catSlug = slugify(producto.categoria);
+const { producto: p } = Astro.props;
+const linea = lineaDe(p);
+const fotos = p.imagenes;
+const medidas = medidasConPrecio(p);
+const precioIni = medidas.length ? medidas[0].precio : p.precio;
+const etiquetaMedida = medidas.some((m) => /ml|\bl\b/i.test(m.medida)) ? "Capacidad" : "Medida";
 
-const precioInicial = tieneMedidas ? formatearPrecio(medidas[0].precio) : formatearPrecio(producto.precio);
-const medidasJS = medidas.map((m) => ({ medida: m.medida, precioFmt: formatearPrecio(m.precio) }));
-
-const waInicial = linkWhatsapp(
-  sitio.whatsapp,
-  `¡Hola ${sitio.nombre}! Me interesa: ${producto.nombre}${tieneMedidas ? ` (${medidas[0].medida})` : ""}. ¿Está disponible?`
-);
-
-const specs: { k: string; v: string }[] = [];
-if (producto.material) specs.push({ k: "Material", v: producto.material });
-if (producto.incluye) specs.push({ k: "Incluye", v: producto.incluye });
-if (tieneMedidas) specs.push({ k: "Variantes", v: medidas.map((m) => m.medida).join(" · ") });
-specs.push({ k: "Envíos", v: "A todo el país" });
-
-const relacionados = productos
-  .filter((p) => p.categoria === producto.categoria && p.slug !== producto.slug && !p.agotado)
-  .slice(0, 3);
-const precioCard = (p: (typeof productos)[number]) => {
-  const ms = (p.medidas ?? []).filter((m) => m && m.medida && m.precio);
-  if (!ms.length) return formatearPrecio(p.precio);
-  const mn = Math.min(...ms.map((m) => m.precio));
-  const mx = Math.max(...ms.map((m) => m.precio));
-  return mn === mx ? formatearPrecio(mn) : `${formatearPrecio(mn)} – ${formatearPrecio(mx)}`;
-};
+function mensaje(medida?: string, precio?: number) {
+  return `¡Hola ${sitio.nombre}! Quiero consultar por: ${p.nombre}${medida ? ` ${medida}` : ""}${precio ? ` (${formatearPrecio(precio)})` : ""}`;
+}
+const waIni = linkWhatsapp(sitio.whatsapp, mensaje(medidas[0]?.medida, precioIni));
+const variantes = medidas.map((m) => ({ medida: m.medida, precio: formatearPrecio(m.precio), wa: linkWhatsapp(sitio.whatsapp, mensaje(m.medida, m.precio)) }));
+const parrafos = p.descripcion.split(/\n\s*\n/).map((t) => t.trim()).filter(Boolean);
+const datos = datosTecnicos(p);
+const relacionados = (linea?.productos ?? []).filter((x) => x.id !== p.id).slice(0, 4);
+const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
 ---
 
-<Layout title={`${producto.nombre} — VULOME`} description={producto.descripcion}>
-  <section class="detalle container">
-    <nav class="crumbs">
-      <a href="/">Inicio</a><span>/</span>
-      <a href={`/categoria/${catSlug}`}>{producto.categoria}</a><span>/</span>
-      <span class="current">{producto.nombre}</span>
-    </nav>
-
-    <div class="detalle-grid">
-      <div class="galeria">
-        <div class:list={["carrusel", { agotado: producto.agotado }]}>
-          {producto.agotado && <div class="badge-agotado-detalle">Agotado</div>}
-          {fotos.length > 0 ? (
-            <img id="fotoPrincipal" src={fotos[0]} alt={producto.nombre} />
-          ) : (
-            <div class="sin-foto"><span aria-hidden="true">{inicial}</span></div>
-          )}
-          {fotos.length > 1 && (
-            <Fragment>
-              <button class="flecha flecha-prev" id="flechaPrev" type="button" aria-label="Anterior">←</button>
-              <button class="flecha flecha-next" id="flechaNext" type="button" aria-label="Siguiente">→</button>
-              <div class="contador"><span id="contadorActual">1</span> / {fotos.length}</div>
-            </Fragment>
-          )}
-        </div>
-        {fotos.length > 1 && (
-          <div class="thumbs">
-            {fotos.map((f, i) => (
-              <button class={i === 0 ? "thumb activa" : "thumb"} data-index={i} type="button" aria-label={`Foto ${i + 1}`}>
-                <img src={f} alt={`${producto.nombre} ${i + 1}`} />
-              </button>
-            ))}
-          </div>
-        )}
-      </div>
-
-      <div class="info">
-        <p class="cat">{producto.categoria}</p>
-        <h1>{producto.nombre}</h1>
-        <div class="precio" id="precio">{precioInicial}</div>
-        <p class="desc">{producto.descripcion}</p>
-
-        {tieneMedidas && (
-          <div class="variantes">
-            <p class="variantes-label">Variante</p>
-            <div class="variantes-chips">
-              {medidas.map((m, i) => (
-                <button class={i === 0 ? "vchip activa" : "vchip"} data-index={i} type="button">{m.medida}</button>
+<Layout title={`${p.nombre} — ${sitio.nombre}`} description={resumenCorto(p) || sitio.descripcion} image={fotos[0] ? img(fotos[0], 1200) : undefined}>
+  <section class="pv" aria-label="Producto">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ubicación">
+        <a href="/">Catálogo</a><span>/</span>
+        {linea && <><a href={`/#${linea.id}`}>{linea.nombre}</a><span>/</span></>}
+        <b>{p.nombre}</b>
+      </nav>
+      <div class="pvg">
+        <div class="gal enter" aria-roledescription="carrusel" aria-label={`Fotos de ${p.nombre}`}>
+          <div class="stage2">
+            <div class="track" id="track" tabindex="0">
+              {fotos.map((f, i) => (
+                <img src={img(f, 1200)} alt={`${p.nombre}, foto ${i + 1} de ${fotos.length}`} loading={i > 1 ? "lazy" : "eager"} decoding="async" draggable="false" width="1200" height="1200" />
               ))}
             </div>
+            <button class="nav2 prev" id="prev" aria-label="Foto anterior" disabled>←</button>
+            <button class="nav2 next" id="next" aria-label="Foto siguiente" disabled={fotos.length <= 1}>→</button>
+            <span class="count" id="count">1 / {fotos.length || 1}</span>
           </div>
-        )}
-
-        {producto.agotado ? (
-          <div class="cta-agotado">
-            <span class="cta-agotado-ico" aria-hidden="true">✕</span>
-            Sin stock por el momento
-          </div>
-        ) : (
-          <a class="cta-wpp" id="ctaWpp" href={waInicial} target="_blank" rel="noopener">
-            <span class="cta-ico" aria-hidden="true">✓</span>
-            Consultar por WhatsApp
-          </a>
-        )}
-        <a class="volver" href="/#catalogo">← Volver al catálogo</a>
-
-        <div class="specs">
-          {specs.map((s) => (
-            <div class="spec-row">
-              <span class="spec-k">{s.k}</span>
-              <span class="spec-v">{s.v}</span>
+          {fotos.length > 1 && (
+            <div class="thumbs" id="thumbs">
+              {fotos.map((f, i) => <button aria-label={`Ver foto ${i + 1}`} aria-current={i === 0 ? "true" : "false"}><img src={img(f, 200)} alt="" loading="lazy" decoding="async" /></button>)}
             </div>
-          ))}
+          )}
         </div>
-      </div>
-    </div>
 
-    {relacionados.length > 0 && (
-      <div class="relacionados">
-        <div class="rel-head">
-          <h2>También te puede gustar</h2>
-          <a href={`/categoria/${catSlug}`} class="rel-ver">Ver {producto.categoria} →</a>
-        </div>
-        <div class="rel-grid">
-          {relacionados.map((p) => (
-            <a class="rel-card" href={`/producto/${p.slug}`}>
-              <div class="rel-thumb">
-                {p.imagenes[0] ? (
-                  <img src={p.imagenes[0]} alt={p.nombre} loading="lazy" />
-                ) : (
-                  <span class="rel-ph" aria-hidden="true">{p.nombre.charAt(0)}</span>
-                )}
+        <div class="info enter d2">
+          <div style="display:grid;gap:14px">
+            <div class="eb">{p.categoria}</div>
+            <h1>{p.nombre}</h1>
+            {p.agotado ? (
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">{precioIni ? <div class="price ag">{formatearPrecio(precioIni)}</div> : null}<span class="tag-ag">Sin stock</span></div>
+            ) : precioIni ? (
+              <div class="price" id="precio">{formatearPrecio(precioIni)}</div>
+            ) : (
+              <div class="price q">Precio a consultar por WhatsApp</div>
+            )}
+          </div>
+          {p.resumen && <p class="lead">{p.resumen}</p>}
+          {variantes.length > 1 && (
+            <div class="vars">
+              <div class="eb">{etiquetaMedida}</div>
+              <div class="row" id="vars">
+                {variantes.map((v, i) => <button class="chip" aria-pressed={i === 0 ? "true" : "false"} data-precio={v.precio} data-wa={v.wa}>{v.medida}</button>)}
               </div>
-              <div class="rel-nombre">{p.nombre}</div>
-              <div class="rel-precio">{precioCard(p)}</div>
-            </a>
-          ))}
+            </div>
+          )}
+          {p.agotado ? (
+            <div class="cta2"><p class="stock">Por ahora no tenemos stock. Volvé a mirar pronto o escribinos para saber cuándo llega.</p><a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a></div>
+          ) : (
+            <div class="cta2">
+              <a class="btn dark" id="wa" href={waIni} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+              <a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a>
+            </div>
+          )}
+          {parrafos.length > 0 && <div class="desc" style="display:grid;gap:12px">{parrafos.map((t) => <p>{t}</p>)}</div>}
+          {datos.length > 0 && (
+            <div class="specs"><h2>Datos técnicos</h2><dl>{datos.map((d) => <div class="r"><dt>{d.dato}</dt><dd>{d.valor}</dd></div>)}</dl></div>
+          )}
+          {p.pasos.length > 0 && (
+            <div class="how"><h2>Cómo se usa</h2><ol>{p.pasos.map((s) => <li>{s}</li>)}</ol></div>
+          )}
+          <div class="ship"><span>Envíos a todo el país</span><span>Atención por WhatsApp</span></div>
         </div>
       </div>
-    )}
+
+      {relacionados.length > 0 && (
+        <div class="rel">
+          <div class="head"><h3>Más de {lineaA} <em>{lineaB.join(" ")}</em></h3><a href={linea ? `/#${linea.id}` : "/"} style="font:500 13px/1 var(--sans)">Ver toda la línea →</a></div>
+          <div class="row4">{relacionados.map((r) => <Tarjeta producto={r} reveal={false} />)}</div>
+        </div>
+      )}
+    </div>
   </section>
 </Layout>
 
-<style>
-  .detalle {
-    padding-block: clamp(22px, 3vw, 34px) clamp(56px, 7vw, 96px);
-  }
-  .crumbs {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    color: var(--ink-faint);
-    margin-bottom: clamp(24px, 3vw, 38px);
-  }
-  .crumbs a {
-    color: var(--ink-mute);
-    transition: color 0.2s;
-  }
-  .crumbs a:hover {
-    color: var(--ink);
-  }
-  .crumbs .current {
-    color: var(--ink);
-    font-weight: 500;
-  }
-  .detalle-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: clamp(32px, 5vw, 72px);
-    align-items: start;
-  }
-
-  /* galería */
-  .galeria {
-    position: sticky;
-    top: 90px;
-  }
-  .carrusel {
-    position: relative;
-    background: var(--surface);
-    border-radius: var(--radius);
-    overflow: hidden;
-    aspect-ratio: 1 / 1;
-    display: grid;
-    place-items: center;
-  }
-  .carrusel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .sin-foto span {
-    font-size: 5rem;
-    font-weight: 300;
-    color: var(--ink-faint);
-  }
-  .flecha {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: none;
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--ink);
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 14px rgba(20, 17, 15, 0.12);
-    transition: background 0.2s;
-  }
-  .flecha:hover {
-    background: #fff;
-  }
-  .flecha-prev {
-    left: 16px;
-  }
-  .flecha-next {
-    right: 16px;
-  }
-  .contador {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    background: rgba(20, 17, 15, 0.78);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    padding: 5px 11px;
-    border-radius: 999px;
-  }
-  .thumbs {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .thumb {
-    flex: 1;
-    border-radius: 3px;
-    overflow: hidden;
-    cursor: pointer;
-    background: var(--surface);
-    border: none;
-    padding: 0;
-    outline: 2px solid transparent;
-    outline-offset: 2px;
-    transition: outline-color 0.2s;
-  }
-  .thumb.activa {
-    outline-color: var(--ink);
-  }
-  .thumb img {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
-
-  /* info */
-  .info .cat {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    margin-bottom: 18px;
-  }
-  .info h1 {
-    font-weight: 400;
-    font-size: clamp(30px, 4vw, 50px);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
-  }
-  .precio {
-    font-size: clamp(24px, 3vw, 32px);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    margin-top: 20px;
-  }
-  .desc {
-    margin-top: 26px;
-    max-width: 480px;
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--ink-soft);
-    white-space: pre-line;
-  }
-  .variantes {
-    margin-top: 30px;
-  }
-  .variantes-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-mute);
-    margin-bottom: 12px;
-  }
-  .variantes-chips {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .vchip {
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    background: transparent;
-    color: var(--ink);
-    border: 1px solid var(--line-2);
-    transition: all 0.2s var(--ease);
-  }
-  .vchip.activa {
-    background: var(--ink);
-    color: #fff;
-    border-color: var(--ink);
-  }
-  .cta-wpp {
-    margin-top: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    background: var(--ink);
-    color: #fff;
-    font-size: 14.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    padding: 19px 30px;
-    border-radius: 8px;
-    max-width: 420px;
-    transition: opacity 0.2s;
-  }
-  .cta-wpp:hover {
-    opacity: 0.84;
-  }
-  .cta-ico {
-    display: inline-flex;
-    width: 21px;
-    height: 21px;
-    border-radius: 999px;
-    background: #25d366;
-    color: #14110f;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  /* Estado agotado */
-  .badge-agotado-detalle {
-    position: absolute;
-    top: 16px;
-    left: 16px;
-    z-index: 3;
-    background: rgba(20, 17, 15, 0.85);
-    color: #fff;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 7px 13px;
-    border-radius: 5px;
-  }
-  .carrusel.agotado img {
-    filter: grayscale(1);
-    opacity: 0.72;
-  }
-  .cta-agotado {
-    margin-top: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    background: var(--surface);
-    color: var(--ink-mute);
-    font-size: 14.5px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    padding: 19px 30px;
-    border-radius: 8px;
-    max-width: 420px;
-    border: 1px solid var(--line-2);
-    cursor: not-allowed;
-  }
-  .cta-agotado-ico {
-    display: inline-flex;
-    width: 21px;
-    height: 21px;
-    border-radius: 999px;
-    background: var(--ink-faint);
-    color: #fff;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .volver {
-    display: inline-block;
-    margin-top: 18px;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--ink-mute);
-    transition: color 0.2s;
-  }
-  .volver:hover {
-    color: var(--ink);
-  }
-  .specs {
-    margin-top: 38px;
-    border-top: 1px solid var(--line-2);
-  }
-  .spec-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    padding: 14px 2px;
-    border-bottom: 1px solid var(--line);
-    font-size: 13.5px;
-  }
-  .spec-k {
-    color: var(--ink-mute);
-    font-weight: 500;
-  }
-  .spec-v {
-    color: var(--ink);
-    font-weight: 500;
-    text-align: right;
-  }
-
-  /* relacionados */
-  .relacionados {
-    margin-top: clamp(64px, 8vw, 110px);
-  }
-  .rel-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-    margin-bottom: 34px;
-  }
-  .rel-head h2 {
-    font-weight: 300;
-    font-size: clamp(24px, 3vw, 38px);
-    letter-spacing: -0.02em;
-  }
-  .rel-ver {
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: var(--ink-mute);
-    transition: color 0.2s;
-  }
-  .rel-ver:hover {
-    color: var(--ink);
-  }
-  .rel-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 36px;
-  }
-  .rel-card {
-    color: var(--ink);
-  }
-  .rel-thumb {
-    position: relative;
-    overflow: hidden;
-    background: var(--surface);
-    border-radius: var(--radius-sm);
-    aspect-ratio: 4 / 5;
-    display: grid;
-    place-items: center;
-  }
-  .rel-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.7s var(--ease);
-  }
-  .rel-card:hover .rel-thumb img {
-    transform: scale(1.05);
-  }
-  .rel-ph {
-    font-size: 2.5rem;
-    font-weight: 300;
-    color: var(--ink-faint);
-  }
-  .rel-nombre {
-    font-family: var(--font-serif);
-    font-size: 19px;
-    font-weight: 400;
-    letter-spacing: -0.005em;
-    line-height: 1.15;
-    margin-top: 14px;
-  }
-  .rel-precio {
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 6px;
-  }
-
-  @media (max-width: 860px) {
-    .detalle-grid {
-      grid-template-columns: 1fr;
-    }
-    .galeria {
-      position: static;
-    }
-  }
-  @media (max-width: 640px) {
-    .rel-grid {
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    .rel-grid .rel-card:last-child {
-      display: none;
-    }
-  }
-</style>
-
-<script define:vars={{ fotos, medidasJS, waNumero: sitio.whatsapp, nombreProd: producto.nombre, marca: sitio.nombre }}>
-  // ===== galería =====
-  const principal = document.getElementById("fotoPrincipal");
-  if (principal && fotos.length > 1) {
-    const prev = document.getElementById("flechaPrev");
-    const next = document.getElementById("flechaNext");
-    const contador = document.getElementById("contadorActual");
-    const thumbs = Array.from(document.querySelectorAll(".thumb"));
-    let actual = 0;
-    const mostrar = (i) => {
-      actual = (i + fotos.length) % fotos.length;
-      principal.src = fotos[actual];
-      if (contador) contador.textContent = String(actual + 1);
-      thumbs.forEach((t, idx) => t.classList.toggle("activa", idx === actual));
+<script>
+  // Galería: deslizar, flechas, miniaturas y teclado. Medidas: cambian precio y mensaje de WhatsApp.
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const track = document.getElementById("track") as HTMLElement | null;
+  const th = document.getElementById("thumbs");
+  const cnt = document.getElementById("count");
+  const prev = document.getElementById("prev") as HTMLButtonElement | null;
+  const next = document.getElementById("next") as HTMLButtonElement | null;
+  if (track && cnt && prev && next) {
+    const n = track.children.length;
+    let cur = 0;
+    const go = (i: number) => {
+      i = Math.max(0, Math.min(n - 1, i));
+      track.scrollTo({ left: i * track.clientWidth, behavior: RM ? "auto" : "smooth" });
     };
-    if (prev) prev.addEventListener("click", () => mostrar(actual - 1));
-    if (next) next.addEventListener("click", () => mostrar(actual + 1));
-    thumbs.forEach((t, idx) => t.addEventListener("click", () => mostrar(idx)));
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") mostrar(actual - 1);
-      else if (e.key === "ArrowRight") mostrar(actual + 1);
+    const upd = () => {
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      cur = i;
+      cnt.textContent = `${i + 1} / ${n}`;
+      prev.disabled = i <= 0;
+      next.disabled = i >= n - 1;
+      th?.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", String(j === i)));
+    };
+    track.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true });
+    prev.addEventListener("click", () => go(cur - 1));
+    next.addEventListener("click", () => go(cur + 1));
+    th?.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest("button");
+      if (b) go([...th.children].indexOf(b));
     });
-    const carrusel = document.querySelector(".carrusel");
-    let x0 = null;
-    if (carrusel) {
-      carrusel.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-      carrusel.addEventListener("touchend", (e) => {
-        if (x0 === null) return;
-        const dx = e.changedTouches[0].clientX - x0;
-        if (Math.abs(dx) > 40) mostrar(actual + (dx < 0 ? 1 : -1));
-        x0 = null;
-      }, { passive: true });
-    }
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1); }
+    });
+    // arrastre con el mouse
+    let dx: number | null = null, sl = 0;
+    track.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse") return;
+      dx = e.clientX; sl = track.scrollLeft; track.style.scrollSnapType = "none";
+    });
+    track.addEventListener("pointermove", (e) => { if (dx !== null) track.scrollLeft = sl - (e.clientX - dx); });
+    addEventListener("pointerup", () => {
+      if (dx === null) return;
+      dx = null; track.style.scrollSnapType = ""; go(Math.round(track.scrollLeft / track.clientWidth));
+    });
   }
-
-  // ===== selector de variantes =====
-  const precioEl = document.getElementById("precio");
-  const cta = document.getElementById("ctaWpp");
-  const vchips = Array.from(document.querySelectorAll(".vchip"));
-  if (vchips.length && medidasJS.length) {
-    const num = (waNumero || "").replace(/[^0-9]/g, "");
-    const elegir = (i) => {
-      const m = medidasJS[i];
-      if (precioEl) precioEl.textContent = m.precioFmt;
-      vchips.forEach((c, idx) => c.classList.toggle("activa", idx === i));
-      if (cta) {
-        const txt = "¡Hola " + marca + "! Me interesa: " + nombreProd + " (" + m.medida + ") — " + m.precioFmt + ". ¿Está disponible?";
-        cta.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
-      }
-    };
-    vchips.forEach((c, idx) => c.addEventListener("click", () => elegir(idx)));
-  }
+  const vars = document.getElementById("vars");
+  vars?.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest("button") as HTMLButtonElement | null;
+    if (!b) return;
+    vars.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    const precio = document.getElementById("precio");
+    if (precio && b.dataset.precio) precio.textContent = b.dataset.precio;
+    const wa = document.getElementById("wa") as HTMLAnchorElement | null;
+    if (wa && b.dataset.wa) wa.href = b.dataset.wa;
+  });
 </script>

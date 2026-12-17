@@ -1,6 +1,7 @@
 {
-  "nombre": "Distribuidor Nivelador de Cafe",
-  "categoria": "Barista",
+  "nombre": "Distribuidor Nivelador de Café",
+  "categoria": "Barista Essentials",
+  "grupo": "Espresso",
   "precio": 29999,
   "medidas": [
     {
@@ -12,9 +13,38 @@
       "precio": 29999
     }
   ],
+  "resumen": "Triple aleta y altura regulable para una cama de café pareja.",
   "descripcion": "Distribuidor Nivelador de café, ideal para nivelar el café molido dentro del portafiltro antes del prensado. Su uso ayuda a lograr una superficie más pareja, favoreciendo una extracción más uniforme y una preparación más prolija.\n\nEs una herramienta práctica y fácil de usar, pensada para mejorar la consistencia del espresso tanto en casa como en cafeterías o espacios baristas.",
   "material": "Acero Inoxidable + Aluminio Anodizado",
   "incluye": "1 Distribuidor de cafe",
+  "datos": [
+    {
+      "dato": "Diámetro de base",
+      "valor": "51 mm o 58 mm"
+    },
+    {
+      "dato": "Diseño",
+      "valor": "Triple aleta"
+    },
+    {
+      "dato": "Altura",
+      "valor": "Regulable"
+    },
+    {
+      "dato": "Base",
+      "valor": "Acero inoxidable 304, apta alimentos (ANMAT)"
+    },
+    {
+      "dato": "Cuerpo",
+      "valor": "Aluminio anodizado"
+    }
+  ],
+  "pasos": [
+    "Cargá el portafiltro con café.",
+    "Regulá la altura y apoyalo.",
+    "Girá en sentido horario hasta nivelar.",
+    "Prensá con el tamper y prepará tu espresso."
+  ],
   "imagenes": [
     "/images/productos/Distribuidor 51mm - 01.png",
     "/images/productos/Distribuidor 51mm - 02.png",

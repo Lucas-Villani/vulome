@@ -1,10 +1,40 @@
 {
   "nombre": "Filtros Hario Blanco V60 02 x100u",
-  "categoria": "Barista",
+  "categoria": "Barista Essentials",
+  "grupo": "Preparación",
   "precio": 24999,
+  "resumen": "Pack de 100 filtros originales para dripper V60 02.",
   "descripcion": "Filtros de papel tipo Hario V60 tamaño 02, ideales para preparar café filtrado de forma práctica, limpia y prolija. Su diseño cónico favorece una extracción pareja, ayudando a resaltar el aroma y sabor del café en cada preparación.\n\nSon descartables, fáciles de usar y una excelente opción para quienes buscan un método de filtrado simple, ordenado y consistente en casa, cafeterías o espacios baristas.",
   "material": "Pulpa de madera Japones",
   "incluye": "100 Filtros V60 02",
+  "datos": [
+    {
+      "dato": "Formato",
+      "valor": "V60 · tamaño 02"
+    },
+    {
+      "dato": "Cantidad",
+      "valor": "100 filtros por paquete"
+    },
+    {
+      "dato": "Rinde",
+      "valor": "De 1 a 4 tazas"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "13 × 12 cm"
+    },
+    {
+      "dato": "Origen",
+      "valor": "Japón · original Hario"
+    }
+  ],
+  "pasos": [
+    "Doblá la costura del filtro.",
+    "Colocalo en el dripper V60 02.",
+    "Agregá el café y vertí el agua.",
+    "Retirá el filtro y disfrutá."
+  ],
   "imagenes": [
     "/images/productos/Filtros Hario - 01.png",
     "/images/productos/Filtros Hario - 02.png",

@@ -1,10 +1,34 @@
 {
   "nombre": "Tablas de Cortar Bambú con canaleta y manija Set x3",
-  "categoria": "Hogar & Cocina",
+  "categoria": "Home Essentials",
+  "grupo": "Bambú",
   "precio": 21999,
+  "resumen": "Tres tamaños con canaleta para jugos y manija integrada.",
   "descripcion": "Un set práctico y versátil para acompañar distintas preparaciones en la cocina. Incluye 3 tablas de bambú en formato rectangular, ideales para cortar, picar y organizar diferentes alimentos de forma cómoda, sumando una estética cálida y natural a tu espacio.\n\nCada tabla cuenta con canaleta para ayudar a contener líquidos y jugos durante el corte y manija integrada para facilitar su manipulación, traslado y guardado. Una opción funcional para tener distintas superficies de trabajo disponibles según cada preparación.",
   "material": "Madera de bambu",
   "incluye": "3 Tablas de bambú",
+  "datos": [
+    {
+      "dato": "Contenido",
+      "valor": "3 tablas"
+    },
+    {
+      "dato": "Grande",
+      "valor": "38,5 × 25,5 cm"
+    },
+    {
+      "dato": "Mediana",
+      "valor": "26 × 20 cm"
+    },
+    {
+      "dato": "Chica",
+      "valor": "23 × 15 cm"
+    },
+    {
+      "dato": "Cuidado",
+      "valor": "Lavado a mano"
+    }
+  ],
   "imagenes": [
     "/images/productos/tablas-bambu-01.png",
     "/images/productos/tablas-bambu-02.png",

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# versiones livianas de las fotos (se generan en cada build)
+public/_img/

@@ -1,10 +1,34 @@
 {
-  "nombre": "Portacapsulas Nespresso Negro",
-  "categoria": "Barista",
+  "nombre": "Portacápsulas Nespresso Negro",
+  "categoria": "Barista Essentials",
+  "grupo": "Orden",
   "precio": 27999,
+  "resumen": "Negro minimalista, 40 cápsulas Nespresso, de sobremesa.",
   "descripcion": "Portacápsulas para Nespresso, ideal para organizar y tener siempre a mano tus cápsulas de café de forma práctica y prolija. Su diseño permite mantener la mesada ordenada, optimizar el espacio y acceder fácilmente a cada cápsula al momento de preparar el café.\n\nEs una opción funcional y decorativa para usar en casa, oficinas, cafeterías o espacios de café, aportando orden y estilo a la rutina diaria.",
   "material": "Acero Inoxidable",
   "incluye": "1 Porta cápsulas",
+  "datos": [
+    {
+      "dato": "Capacidad",
+      "valor": "40 cápsulas"
+    },
+    {
+      "dato": "Compatibilidad",
+      "valor": "Solo cápsulas Nespresso"
+    },
+    {
+      "dato": "No compatible con",
+      "valor": "Tassimo · K-cup · Dolce Gusto"
+    },
+    {
+      "dato": "Medidas",
+      "valor": "37,5 × 17 × 5,5 cm"
+    },
+    {
+      "dato": "Estructura",
+      "valor": "Metálica con patas de goma antideslizantes"
+    }
+  ],
   "imagenes": [
     "/images/productos/portacapsulas-negro-01.png",
     "/images/productos/portacapsulas-negro-02.png",

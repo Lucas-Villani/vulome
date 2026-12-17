@@ -1,0 +1,36 @@
+{
+  "pasos": [
+    {
+      "paso": "Pesá",
+      "titulo": "Pesá café y agua.",
+      "titulo_italica": "Cada gramo cuenta.",
+      "texto": "Con el peso y el tiempo a la vista, la receta sale igual cada vez. Una buena taza empieza en la balanza.",
+      "producto": "balanza-para-cafe-barista-essentials",
+      "video": "/video/pesar.mp4"
+    },
+    {
+      "paso": "Remové",
+      "titulo": "Remové.",
+      "titulo_italica": "Sin grumos.",
+      "texto": "Las agujas del WDT desarman los grumos que deja el molino, para que el café quede suelto y parejo en todo el portafiltro.",
+      "producto": "wdt-distribuidor-12-agujas",
+      "video": "/video/remover.mp4"
+    },
+    {
+      "paso": "Distribuí",
+      "titulo": "Distribuí.",
+      "titulo_italica": "Una cama pareja.",
+      "texto": "Un giro del distribuidor nivela el café en el portafiltro antes de compactar, para que el agua pase de forma uniforme.",
+      "producto": "distribuidor",
+      "video": "/video/distribuir.mp4"
+    },
+    {
+      "paso": "Compactá",
+      "titulo": "Compactá.",
+      "titulo_italica": "Siempre igual.",
+      "texto": "El resorte calibrado a 30 libras da la misma presión en cada espresso, sin depender de la fuerza de tu mano.",
+      "producto": "tamper-cafe-autonivelante-calibrado",
+      "video": "/video/compactar.mp4"
+    }
+  ]
+}

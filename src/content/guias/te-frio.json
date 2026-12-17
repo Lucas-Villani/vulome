@@ -1,0 +1,16 @@
+{
+  "orden": 6,
+  "etiqueta": "6 a 8 horas en la heladera",
+  "titulo": "Té",
+  "titulo_italica": "frío.",
+  "pasos": [
+    "Cargá el infusor con 2 cucharaditas de té en hebras por cada 500 ml.",
+    "Sumergilo en la jarra con agua fría y tapala.",
+    "Dejala en la heladera entre 6 y 8 horas.",
+    "Retirá el infusor y serví con hielo."
+  ],
+  "productos": [
+    "src/content/productos/infusor-mallado.json",
+    "src/content/productos/jarra-de-vidrio.json"
+  ]
+}

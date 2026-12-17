@@ -19,13 +19,19 @@ content:
         label: Nombre del producto
         type: string
       - name: categoria
-        label: Categoría
+        label: Línea (Barista, Tea o Home Essentials)
         type: reference
         options:
           collection: categorias
           value: '{nombre}'
           label: '{nombre}'
           search: nombre
+      - name: grupo
+        label: Grupo dentro de la línea (para los filtros de la web)
+        type: select
+        options:
+          placeholder: Elegí un grupo
+          values: [Preparación, Espresso, Orden, Infusores, Saquitos, Teteras, Vasos, Mesa, Especieros, Bambú]
       - name: precio
         label: Precio (si es de un solo tamaño; sin puntos ni símbolos)
         type: number
@@ -40,6 +46,9 @@ content:
           - name: precio
             label: Precio de esta medida
             type: number
+      - name: resumen
+        label: Resumen (una línea corta para la tarjeta del catálogo)
+        type: string
       - name: descripcion
         label: Descripción
         type: text
@@ -49,13 +58,30 @@ content:
       - name: incluye
         label: Qué incluye (ej. Tetera + infusor de acero)
         type: string
+      - name: datos
+        label: Datos técnicos (opcional — aparecen en la ficha, debajo de Material e Incluye)
+        type: object
+        list:
+          collapsible:
+            summary: '{fields.dato}: {fields.valor}'
+        fields:
+          - name: dato
+            label: Dato (ej. Capacidad)
+            type: string
+          - name: valor
+            label: Valor (ej. 1,5 L)
+            type: string
+      - name: pasos
+        label: Cómo se usa (opcional — un paso por renglón)
+        type: string
+        list: true
       - name: imagenes
         label: Fotos del producto (subí varias de una y ordenalas arrastrando)
         type: image
         options:
           multiple: true
       - name: destacado
-        label: Destacado (resaltar el producto)
+        label: Destacado (aparece como pieza destacada al principio de su línea; usá uno por línea)
         type: boolean
       - name: agotado
         label: Agotado (sin stock — se muestra en gris y sin botón de WhatsApp)
@@ -65,7 +91,7 @@ content:
         type: boolean
 
   - name: categorias
-    label: Categorías
+    label: Líneas
     type: collection
     path: src/content/categorias
     filename: '{fields.nombre}.json'
@@ -75,13 +101,72 @@ content:
         - orden
     fields:
       - name: nombre
-        label: Nombre de la categoría
+        label: Nombre de la línea
         type: string
       - name: descripcion
-        label: Descripción (texto corto que aparece en la tarjeta de la categoría)
+        label: Subtítulo (ej. Balanzas · WDT · Tampers · Lecheras)
         type: text
       - name: orden
-        label: Orden (número; el menor aparece primero en el menú)
+        label: Orden (número; el menor aparece primero)
+        type: number
+
+  - name: guias
+    label: Guías
+    type: collection
+    path: src/content/guias
+    filename: '{fields.titulo}.json'
+    view:
+      fields:
+        - titulo
+        - titulo_italica
+        - orden
+    fields:
+      - name: titulo
+        label: Título (ej. Espresso)
+        type: string
+      - name: titulo_italica
+        label: Continuación del título en cursiva (ej. en casa.)
+        type: string
+      - name: etiqueta
+        label: Etiqueta de arriba (ej. 25 a 30 segundos · 1 espresso doble)
+        type: string
+      - name: nota
+        label: Nota debajo del título (opcional)
+        type: text
+      - name: pasos
+        label: Pasos (uno por renglón)
+        type: string
+        list: true
+      - name: tabla_titulo
+        label: Título de la tabla (opcional, ej. Buscá lo que te dio)
+        type: string
+      - name: tabla
+        label: Tabla (opcional)
+        type: object
+        list: true
+        fields:
+          - name: si_mide
+            label: Columna izquierda (ej. 50 a 52 mm)
+            type: string
+          - name: entonces
+            label: Columna derecha (ej. Tu medida es 51 mm)
+            type: string
+      - name: productos_titulo
+        label: Título de los productos (si lo dejás vacío dice "Usás")
+        type: string
+      - name: productos
+        label: Productos que se usan
+        type: reference
+        options:
+          collection: productos
+          multiple: true
+          label: '{nombre}'
+          search: nombre
+      - name: ancho
+        label: Ocupa todo el ancho (para guías de compra, como la de 51 o 58 mm)
+        type: boolean
+      - name: orden
+        label: Orden (número; el menor aparece primero)
         type: number
 
   - name: sitio

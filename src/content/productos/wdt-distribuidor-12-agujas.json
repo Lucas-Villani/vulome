@@ -1,9 +1,32 @@
 {
   "nombre": "WDT Distribuidor 12 Agujas",
-  "categoria": "Barista",
+  "categoria": "Barista Essentials",
+  "grupo": "Espresso",
   "precio": 12999,
+  "resumen": "12 agujas de acero para desarmar los grumos del molido.",
+  "descripcion": "Sus 12 agujas desarman los grumos que deja el molino y distribuyen el café de forma pareja en el portafiltro, para una extracción más uniforme. El mango te da control para trabajar el café antes del prensado, y su soporte guarda las agujas entre usos y ocupa poco lugar en tu estación.",
   "material": "ABS + Acero inoxidable",
   "incluye": "1 WDT",
+  "datos": [
+    {
+      "dato": "Agujas",
+      "valor": "12, de acero"
+    },
+    {
+      "dato": "Alto",
+      "valor": "12 cm con el distribuidor guardado"
+    },
+    {
+      "dato": "Ancho en la base",
+      "valor": "4 cm"
+    }
+  ],
+  "pasos": [
+    "Cargá el portafiltro con el café recién molido.",
+    "Mové las agujas en círculos pequeños por toda la cama hasta desarmar los grumos.",
+    "Guardalo en su soporte.",
+    "Nivelá con el distribuidor y compactá con el tamper."
+  ],
   "imagenes": [
     "/images/productos/wdt-01.png",
     "/images/productos/wdt-02.png",
@@ -14,6 +37,5 @@
   ],
   "destacado": false,
   "agotado": false,
-  "oculto": false,
-  "descripcion": "Sus 12 agujas desarman los grumos que deja el molino y distribuyen el café de forma pareja en el portafiltro, para una extracción más uniforme. El mango te da control para trabajar el café antes del prensado, y su soporte guarda las agujas entre usos y ocupa poco lugar en tu estación."
+  "oculto": false
 }

@@ -1,0 +1,103 @@
+---
+import type { Linea } from "../lib/categorias";
+import Tarjeta from "./Tarjeta.astro";
+import sitio from "../data/sitio.json";
+import { precioCorto, resumenCorto } from "../lib/productos";
+import { img } from "../lib/imagenes";
+import { linkWhatsapp } from "../lib/utils";
+
+interface Props {
+  linea: Linea;
+  numero: number;
+}
+const { linea, numero } = Astro.props;
+const [primera, ...resto] = linea.nombre.split(" ");
+const destacado = linea.productos.find((p) => p.destacado && !p.agotado);
+const esBarista = linea.id === "barista";
+const n = linea.productos.length;
+const conChips = linea.grupos.length > 1;
+const grid = `${linea.id}g`;
+
+function partes(nombre: string) {
+  const [a, ...b] = nombre.split(" ");
+  return { a, b: b.join(" ") };
+}
+const d = destacado && {
+  ...partes(destacado.nombre),
+  precio: precioCorto(destacado),
+  wa: linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero consultar por: ${destacado.nombre}${precioCorto(destacado).consultar ? "" : ` (${precioCorto(destacado).texto})`}`),
+};
+const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que me avisen cuando lleguen los Kits de Barismo.`);
+---
+
+<section class="sec" id={linea.id} style={numero === 3 ? "padding-top:0" : undefined}>
+  <div class="wrap">
+    <div class="lh rv">
+      <div class="t"><span class="num">{String(numero).padStart(2, "0")}</span><div><div class="eb">{n} {n === 1 ? "pieza" : "piezas"}</div><h2>{primera} <em>{resto.join(" ")}</em></h2></div></div>
+      {esBarista && destacado ? (
+        <a href={`#${grid}-t`} style="font:500 13px/1 var(--sans)">Ver toda la línea ↓</a>
+      ) : conChips ? (
+        <div class="chips" role="group" aria-label={`Filtrar ${linea.nombre}`} data-grid={grid}>
+          <button class="chip" aria-pressed="true" data-f="all">Todo</button>
+          {linea.grupos.map((g) => <button class="chip" aria-pressed="false" data-f={g}>{g}</button>)}
+        </div>
+      ) : null}
+    </div>
+
+    {d && destacado && esBarista && (
+      <div class="mos2">
+        <article class="feat rv">
+          <a class="ph" href={`/producto/${destacado.slug}`} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} alt={destacado.nombre} loading="lazy" decoding="async" /></a>
+          <div class="in">
+            <div class="eb" style="color:var(--ink)">★ Pieza de la semana</div>
+            <h3>{d.a} <em>{d.b}</em></h3>
+            <p>{resumenCorto(destacado)}</p>
+            <div class="buy">
+              <span class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</span>
+              <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
+                <a class="btn dark" href={d.wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+              </span>
+            </div>
+          </div>
+        </article>
+        <div class="kit ink rv">
+          <div class="eb">Próximamente</div><h3>Kits de <em>Barismo.</em></h3><p>Balanza, tamper, distribuidor y más, en una sola caja. Escribinos y te avisamos cuando lleguen.</p>
+          <a class="btn light" href={kitWa} target="_blank" rel="noopener"><span class="ck">✓</span>Avisame por WhatsApp</a>
+        </div>
+      </div>
+    )}
+
+    {d && destacado && !esBarista && (
+      <article class="hf rv">
+        <a class="ph" href={`/producto/${destacado.slug}`} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} alt={destacado.nombre} loading="lazy" decoding="async" /></a>
+        <div class="in">
+          <div><div class="eb" style="color:var(--ink)">Destacado en {primera}</div><h3>{d.a} <em>{d.b}</em></h3><p>{resumenCorto(destacado)}</p></div>
+          <div>
+            <div class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</div>
+            <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+              <a class="btn dark" href={d.wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+              <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    )}
+
+    {esBarista && destacado && (
+      <div class="sub rv" id={`${grid}-t`}>
+        <h3 class="serif">Toda la <em>línea</em></h3>
+        {conChips && (
+          <div class="chips" role="group" aria-label={`Filtrar ${linea.nombre}`} data-grid={grid}>
+            <button class="chip" aria-pressed="true" data-f="all">Todo</button>
+            {linea.grupos.map((g) => <button class="chip" aria-pressed="false" data-f={g}>{g}</button>)}
+          </div>
+        )}
+      </div>
+    )}
+
+    <div class="stg" id={grid} style={d && !esBarista ? "margin-top:24px" : undefined}>
+      {linea.productos.map((p) => <Tarjeta producto={p} />)}
+    </div>
+  </div>
+</section>

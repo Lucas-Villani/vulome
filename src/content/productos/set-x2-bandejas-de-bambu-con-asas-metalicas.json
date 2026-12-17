@@ -1,10 +1,30 @@
 {
   "nombre": "Bandejas de Bambú con Asas Metálicas Set x2",
-  "categoria": "Hogar & Cocina",
+  "categoria": "Home Essentials",
+  "grupo": "Bambú",
   "precio": 26999,
+  "resumen": "Dos tamaños que se guardan una dentro de la otra.",
   "descripcion": "Set de 2 bandejas VULOME fabricadas en bambú con asas metálicas. Ideales para servir desayunos, comidas y bebidas, o para organizar y decorar distintos espacios del hogar.\n\nMedidas:\n\nGrande: 41 x 29 x 5 cm\nChica: 37 x 27 x 5 cm\n\nDiseño práctico, apilable y fácil de guardar.",
   "material": "Madera de bambú",
   "incluye": "Set de 2 bandejas",
+  "datos": [
+    {
+      "dato": "Contenido",
+      "valor": "2 bandejas"
+    },
+    {
+      "dato": "Grande",
+      "valor": "41 × 29 × 5 cm"
+    },
+    {
+      "dato": "Chica",
+      "valor": "37 × 26 × 5 cm"
+    },
+    {
+      "dato": "Cuidado",
+      "valor": "Lavado a mano (no aptas lavavajillas)"
+    }
+  ],
   "imagenes": [
     "/images/productos/Bandejas bambu - 01.png",
     "/images/productos/Bandejas bambu - 02.png",

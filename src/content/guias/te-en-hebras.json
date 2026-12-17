@@ -1,0 +1,18 @@
+{
+  "orden": 5,
+  "etiqueta": "2 a 7 minutos · 1 taza",
+  "titulo": "Té en hebras,",
+  "titulo_italica": "bien hecho.",
+  "pasos": [
+    "Cargá el infusor con 1 cucharadita de té (2 a 3 g) por taza. Para hojas grandes, usá el doble oreja: tiene más lugar para que se abran.",
+    "Té verde o blanco: agua a 75–80 °C, de 2 a 3 minutos.",
+    "Té negro: agua a 90–95 °C, de 3 a 5 minutos.",
+    "Hierbas y blends frutales: agua recién hervida, de 5 a 7 minutos.",
+    "Retirá el infusor a tiempo: si se pasa, el té amarga."
+  ],
+  "productos": [
+    "src/content/productos/infusor-doble-oreja.json",
+    "src/content/productos/infusor-corazon.json",
+    "src/content/productos/vaso-doble-vidrio-pack-x6.json"
+  ]
+}

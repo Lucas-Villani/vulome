@@ -1,0 +1,17 @@
+{
+  "orden": 2,
+  "etiqueta": "1 minuto · 1 cappuccino",
+  "titulo": "Leche",
+  "titulo_italica": "cremosa.",
+  "pasos": [
+    "Llená la lechera con leche fría hasta donde empieza el pico.",
+    "Purgá el vaporizador y sumergí la punta apenas debajo de la superficie.",
+    "Abrí el vapor y dejá entrar aire unos segundos, hasta que la leche crezca un tercio.",
+    "Hundí un poco la punta para que la leche gire sin aire, hasta que esté bien caliente al tacto (60 a 65 °C).",
+    "Golpeá la lechera suave contra la mesada, girala y servila sobre el espresso."
+  ],
+  "productos": [
+    "src/content/productos/jarra-lechera-pitcher-para-barista.json",
+    "src/content/productos/taza-doble-vidrio-pack-x6.json"
+  ]
+}
