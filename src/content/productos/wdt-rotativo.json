@@ -7,7 +7,8 @@
       "precio": 33999
     },
     {
-      "medida": "58mm"
+      "medida": "58mm",
+      "precio": 33999
     }
   ],
   "material": "ABS + Aluminio + Acero Inoxidable",
@@ -17,6 +18,7 @@
     "/images/productos/WDT Giratorio 51mm - 02.png",
     "/images/productos/WDT Giratorio 51mm - 03.png",
     "/images/productos/WDT Giratorio 51mm - 04.png",
+    "/images/productos/WDT Giratorio 58mm - 04.png",
     "/images/productos/WDT Giratorio 51mm - 05.png",
     "/images/productos/WDT Giratorio 51mm - 06.png",
     "/images/productos/WDT Giratorio 51mm - 07.png"
