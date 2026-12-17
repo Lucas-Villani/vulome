@@ -1,5 +1,5 @@
 {
-  "nombre": "Jarra de Vidrio 1,5L",
+  "nombre": "Jarra de Vidrio Servidora",
   "categoria": "Hogar & Cocina",
   "precio": 27999,
   "medidas": [
@@ -12,14 +12,14 @@
   "material": "Vidrio borosilicato + Acero inoxidable",
   "incluye": "1 Jarra",
   "imagenes": [
-    "/images/productos/1-18.webp",
-    "/images/productos/2-18.webp",
-    "/images/productos/3-19.webp",
-    "/images/productos/4-20.webp",
-    "/images/productos/5-19.webp",
-    "/images/productos/6-19.webp",
-    "/images/productos/7-14.webp",
-    "/images/productos/8-4.webp"
+    "/images/productos/jarra-vidrio-01.png",
+    "/images/productos/jarra-vidrio-02.png",
+    "/images/productos/jarra-vidrio-03.png",
+    "/images/productos/jarra-vidrio-04.png",
+    "/images/productos/jarra-vidrio-05.png",
+    "/images/productos/jarra-vidrio-06.png",
+    "/images/productos/jarra-vidrio-07.png",
+    "/images/productos/jarra-vidrio-08.png"
   ],
   "destacado": false,
   "agotado": false,
