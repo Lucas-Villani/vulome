@@ -6,11 +6,13 @@
   "material": "Acero Inoxidable",
   "incluye": "1 infusor",
   "imagenes": [
-    "/images/productos/1-6.webp",
-    "/images/productos/2-6.webp",
-    "/images/productos/3-7.webp",
-    "/images/productos/4-8.webp",
-    "/images/productos/5-7.webp"
+    "/images/productos/Infusor esfera - 01.png",
+    "/images/productos/Infusor esfera - 02.png",
+    "/images/productos/Infusor esfera - 03.png",
+    "/images/productos/Infusor esfera - 04.png",
+    "/images/productos/Infusor esfera - 05.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
