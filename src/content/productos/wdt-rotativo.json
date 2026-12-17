@@ -3,11 +3,11 @@
   "categoria": "Barista",
   "medidas": [
     {
-      "medida": "51mm",
+      "medida": "51 mm",
       "precio": 33999
     },
     {
-      "medida": "58mm",
+      "medida": "58 mm",
       "precio": 33999
     }
   ],
@@ -25,5 +25,6 @@
   ],
   "destacado": false,
   "agotado": false,
-  "oculto": false
+  "oculto": false,
+  "descripcion": "Se apoya sobre el portafiltro y, con un giro de la parte móvil, sus agujas desarman los grumos para lograr una cama de café más pareja. Un movimiento preciso y cómodo, con más control durante la preparación."
 }

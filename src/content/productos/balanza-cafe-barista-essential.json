@@ -1,5 +1,5 @@
 {
-  "nombre": "Balanza Cafe Barista Essential ",
+  "nombre": "Balanza para Café Barista Essentials",
   "categoria": "Barista",
   "precio": 29999,
   "material": "ABS + LED",
@@ -15,5 +15,6 @@
   ],
   "destacado": false,
   "agotado": false,
-  "oculto": false
+  "oculto": false,
+  "descripcion": "Balanza de precisión con sensibilidad de 0,1 g y temporizador incorporado: pesás el café y el agua, y controlás el tiempo en una sola pantalla. Pesa hasta 3 kg, tiene controles táctiles y mide 12,5 × 14,5 cm, así que entra en cualquier estación. Incluye base antideslizante."
 }
