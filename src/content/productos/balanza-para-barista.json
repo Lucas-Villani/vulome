@@ -1,16 +1,20 @@
 {
-  "nombre": "Balanza para Barista",
+  "nombre": "Balanza Barista Precisión",
   "categoria": "Barista",
-  "precio": 29999,
+  "precio": 26999,
   "descripcion": "Balanza para barista, ideal para medir con precisión la cantidad de café y agua en cada preparación. Su uso ayuda a lograr recetas más consistentes, controlar mejor las proporciones y mejorar el resultado final en métodos como espresso, prensa francesa, V60 o café filtrado.\n\nEs práctica, fácil de usar y una herramienta esencial para quienes buscan preparar café de forma más precisa y profesional, tanto en casa como en cafeterías o espacios baristas. (Incluye pilas)",
-  "incluye": "1 balanza + pilas",
+  "material": "Plástico ABS + Pantalla LED + Alfombra Silicona antideslizante",
+  "incluye": "1 Balanza + 2 Pilas AA",
   "imagenes": [
-    "/images/productos/1-15.webp",
-    "/images/productos/2-15.webp",
-    "/images/productos/3-16.webp",
-    "/images/productos/4-17.webp",
-    "/images/productos/5-16.webp",
-    "/images/productos/6-16.webp"
+    "/images/productos/Balanza barista - 01.png",
+    "/images/productos/Balanza barista - 02.png",
+    "/images/productos/Balanza barista - 03.png",
+    "/images/productos/Balanza barista - 04.png",
+    "/images/productos/Balanza barista - 05.png",
+    "/images/productos/Balanza barista - 06.png",
+    "/images/productos/Balanza barista - 07.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
