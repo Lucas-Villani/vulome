@@ -67,7 +67,7 @@ const marquesina = [...lineas, ...lineas];
         </div>
         <div class="scene">
           <canvas id="cv" aria-hidden="true"></canvas>
-          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} src={p.video} muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
+          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} data-src={p.video} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
           <img class="ghost" id="ghost" src={img(pasos[0].prod!.imagenes[0], 640)} alt="" aria-hidden="true" />
         </div>
         <div class="dots" role="tablist" aria-label="Pasos del ritual">

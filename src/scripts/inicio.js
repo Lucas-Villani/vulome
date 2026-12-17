@@ -163,12 +163,21 @@ function progress(){const r=sec.getBoundingClientRect();const total=r.height-inn
 const ghost=document.getElementById('ghost');const gsrc=chaps.map(ch=>ch.querySelector('.mini img').src);
 function swapGhost(c){if(!ghost)return;ghost.classList.add('sw');setTimeout(()=>{ghost.src=gsrc[c];ghost.classList.remove('sw');},RM?0:260);}
 const vids=[...sec.querySelectorAll('.scene .sv')], capEl=sec.querySelector('.scene .cap');
-vids.forEach(v=>{v.addEventListener('error',()=>{v._bad=true;v.style.opacity=0;});v.addEventListener('loadedmetadata',()=>vidUpdate());});
-let primed=false;
-function prime(){if(primed)return;primed=true;vids.forEach(v=>{v.muted=true;const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{});});}
+vids.forEach(v=>{v.addEventListener('error',()=>{if(v.src){v._bad=true;v.style.opacity=0;}});v.addEventListener('loadedmetadata',()=>vidUpdate());v.addEventListener('loadeddata',()=>vidUpdate());});
+// Los videos se descargan enteros y se usan desde la memoria del navegador: así se pueden
+// adelantar y atrasar con el scroll en cualquier celular o compu, aunque el servidor no
+// entregue el archivo por partes. Se cargan en orden, empezando por el primer paso.
+function prime1(v){v.muted=true;const p=v.play();if(p&&p.then)p.then(()=>v.pause()).catch(()=>{});}
+function cargar(v){const url=v.dataset.src;if(!url)return Promise.resolve();
+  return fetch(url).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob();})
+    .then(b=>{v.src=URL.createObjectURL(b);},()=>{v.src=url;})
+    .then(()=>{v.load();prime1(v);});}
+let cargando=null;
+function prime(){if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
+if(document.readyState==='complete')setTimeout(prime,300);else addEventListener('load',()=>setTimeout(prime,300),{once:true});
 function vidUpdate(){
   const f=clamp(P*NS,0,NS-.0001), i=Math.floor(f), t=f-i, X=.86; let on=false;
-  vids.forEach(v=>{if(v._bad)return;const s=+v.dataset.step;let a=0,q=0;
+  vids.forEach(v=>{if(v._bad||v.readyState<2){v.style.opacity=0;return;}const s=+v.dataset.step;let a=0,q=0;
     if(i===s){a=t>X&&s<NS-1?1-(t-X)/(1-X):1;q=clamp(t/X,0,1);}else if(i===s-1&&t>X){a=(t-X)/(1-X);}else if(i>s){q=1;}
     v.style.opacity=a;if(a>.5)on=true;
     if(v.readyState>=1&&v.duration){const tg=q*(v.duration-.05);if(Math.abs(v.currentTime-tg)>.03){try{v.currentTime=tg;}catch(e){}}}});
