@@ -6,12 +6,14 @@
   "material": "Acero Inoxidable",
   "incluye": "1 infusor",
   "imagenes": [
-    "/images/productos/1-9.webp",
-    "/images/productos/2-9.webp",
-    "/images/productos/3-10.webp",
-    "/images/productos/4-11.webp",
-    "/images/productos/5-10.webp",
-    "/images/productos/6-10.webp"
+    "/images/productos/Infusor doble oreja - 01.png",
+    "/images/productos/Infusor doble oreja - 02.png",
+    "/images/productos/Infusor doble oreja - 03.png",
+    "/images/productos/Infusor doble oreja - 04.png",
+    "/images/productos/Infusor doble oreja - 05.png",
+    "/images/productos/Infusor doble oreja - 06.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": true,
+  "oculto": false
 }
