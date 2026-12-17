@@ -6,12 +6,14 @@
   "material": "Acero Inoxidable",
   "incluye": "1 infusor",
   "imagenes": [
-    "/images/productos/1-7.webp",
-    "/images/productos/2-7.webp",
-    "/images/productos/3-8.webp",
-    "/images/productos/4-9.webp",
-    "/images/productos/5-8.webp",
-    "/images/productos/6-8.webp"
+    "/images/productos/infusor-mallado-01.png",
+    "/images/productos/infusor-mallado-02.png",
+    "/images/productos/infusor-mallado-03.png",
+    "/images/productos/infusor-mallado-04.png",
+    "/images/productos/infusor-mallado-05.png",
+    "/images/productos/infusor-mallado-06.png"
   ],
-  "destacado": false
+  "destacado": false,
+  "agotado": false,
+  "oculto": false
 }
