@@ -28,7 +28,7 @@ El contenido del catálogo se carga desde **[Pages CMS](https://pagescms.org)**,
   - **Datos técnicos** y **Cómo se usa**: aparecen en la ficha del producto.
   - **Destacado**: el primero con stock de cada línea aparece grande al principio de su sección.
 - Líneas: `src/content/categorias/*.json` (en el panel se llaman "Líneas").
-- Guías: `src/content/guias/*.json` (pasos, tabla opcional y productos que se usan).
+- Guías: `src/content/guias/*.json` (pasos, tabla opcional y productos que se usan). Con el campo "Mostrarla dentro de una línea" la guía sale dentro de esa línea en vez de en la sección Guías (así está la de 51 o 58 mm, en Barista); si tiene tabla, las fichas de sus productos la enlazan.
 - Ritual del inicio (los 4 pasos con video): `src/data/ritual.json` y los videos en `public/video/`.
 - Imágenes de productos: `public/images/productos/`
 - Datos generales del sitio (contacto, redes): `src/data/sitio.json`
