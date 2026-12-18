@@ -33,6 +33,7 @@ const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer u
         .elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2)
         .find((el) => el !== fab && !fab.contains(el));
       fab.classList.toggle("on-ink", esOscuro(debajo));
+      fab.classList.toggle("oculto", Boolean(debajo?.closest(".rit")));
     };
     const pedir = () => { if (!pendiente) pendiente = requestAnimationFrame(revisar); };
     addEventListener("scroll", pedir, { passive: true });

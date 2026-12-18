@@ -447,3 +447,39 @@ a.ph{display:block}
 .kit .kitfotos i:nth-child(4){transform:rotate(-2deg) translateY(6px)}
 .kit:hover .kitfotos i{transform:none}
 @media (max-width:1080px){.kit .kitfotos{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;padding-bottom:22px}}
+
+/* ---------- Revisión del celular ---------- */
+.scene canvas{transition:opacity .35s var(--ease)}
+.wa-fab.oculto{opacity:0;pointer-events:none;transform:scale(.85)}
+/* puntos del ritual: más fáciles de tocar sin cambiar cómo se ven */
+.dots button{position:relative}
+.dots button::after{content:"";position:absolute;inset:-9px}
+@media (max-width:760px){
+  /* barra de arriba más sólida: no se ve el texto que pasa por debajo */
+  .hdr{background:rgba(21,18,15,.97)}
+  .hero .btn{font-size:14px;padding:14px 20px}
+  /* ritual: aire entre el video y el texto */
+  .stage{row-gap:18px}
+  .chap{gap:16px}
+  .chap p{font-size:15px}
+  /* tarjetas: el resumen se lee; la tarjeta entera ya es el link, "Ver producto" sobra */
+  .card .det{font-size:13px;line-height:1.45}
+  .card .vp{display:none}
+  .card .ft{gap:0}
+  /* ficha: textos un punto más grandes */
+  .info .desc{font-size:15px;line-height:1.65}
+  .how li{font-size:15px}
+  .specs .r{font-size:14px}
+  /* que el botón flotante no tape lo último de la página */
+  #contacto .bot{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:760px){.chip{font-size:13px}}
+@media (max-width:760px){
+  /* ritual: en el celular el nombre del producto va sin las medidas (están en la ficha) */
+  .mini .md{display:none}
+  /* tarjetas de la misma fila con el mismo alto, precio siempre abajo */
+  .stg{align-items:stretch}
+  .card .ft{margin-top:auto;padding-top:12px}
+  .card .bd{margin-bottom:14px}
+  .rel .head h3{font-size:clamp(30px,8.5vw,40px)}
+}

@@ -16,7 +16,7 @@ const medidas = p.medidas.length > 1 ? " · " + p.medidas.map((m) => m.medida).j
 <a class={clase} href={`/producto/${p.slug}`}>
   <img src={img(p.imagenes[0], 200)} alt={clase === "mini" ? p.nombre : ""} loading="lazy" decoding="async" width="200" height="200" />
   <span>
-    <span class="t" style={clase === "mini" ? "display:block" : undefined}>{p.nombre}{clase === "mini" ? medidas : ""}</span>
+    <span class="t" style={clase === "mini" ? "display:block" : undefined}>{p.nombre}{clase === "mini" && medidas && <span class="md">{medidas}</span>}</span>
     {p.agotado ? <span class="p ag">Sin stock</span> : <span class="p">{clase === "gm" && medidas ? medidas.slice(3) + " · " : ""}{precio.texto}</span>}
   </span>
   {clase === "mini" && <span class="go">Ver producto →</span>}

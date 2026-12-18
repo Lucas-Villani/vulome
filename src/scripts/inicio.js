@@ -185,7 +185,7 @@ function vidUpdate(){
     if(i===s){a=t>X&&s<NS-1?1-(t-X)/(1-X):1;q=clamp(t/X,0,1);}else if(i===s-1&&t>X){a=(t-X)/(1-X);}else if(i>s){q=1;}
     v.style.opacity=a;if(a>.5)on=true;
     if(v.readyState>=1&&v.duration){const tg=q*(v.duration-.05);if(Math.abs(v.currentTime-tg)>.03){try{v.currentTime=tg;}catch(e){}}}});
-  if(ghost)ghost.style.opacity=on?0:'';if(capEl)capEl.style.opacity=on?0:'';
+  if(ghost)ghost.style.opacity=on?0:'';if(capEl)capEl.style.opacity=on?0:'';cv.style.opacity=on?0:'';
 }
 let raf=0;
 function loop(t){progress();draw(t);raf=visible&&!RM?requestAnimationFrame(loop):0;}
