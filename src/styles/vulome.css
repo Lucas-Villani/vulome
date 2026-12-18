@@ -437,3 +437,13 @@ a.ph{display:block}
 .links .ig:hover{color:var(--on-ink)}
 /* Destacado de Barista: la línea de arriba del precio ya la pone la ficha corta (no doble línea) */
 .feat .fd + .buy{border-top:0;padding-top:6px}
+
+/* Kits de Barismo: las piezas del kit, apenas giradas como sobre una mesa */
+.kit .kitfotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:4px 0 auto;padding:6px 6px 18px}
+.kit .kitfotos i{aspect-ratio:1/1;border-radius:6px;background:#F3F1EE center/cover no-repeat;box-shadow:0 16px 32px rgba(0,0,0,.38);transition:transform .5s var(--ease)}
+.kit .kitfotos i:nth-child(1){transform:rotate(-3deg)}
+.kit .kitfotos i:nth-child(2){transform:rotate(2.5deg) translateY(10px)}
+.kit .kitfotos i:nth-child(3){transform:rotate(1.5deg) translateY(-4px)}
+.kit .kitfotos i:nth-child(4){transform:rotate(-2deg) translateY(6px)}
+.kit:hover .kitfotos i{transform:none}
+@media (max-width:1080px){.kit .kitfotos{grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;padding-bottom:22px}}

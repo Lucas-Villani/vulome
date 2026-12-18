@@ -3,7 +3,8 @@ import IconoWa from "./IconoWa.astro";
 import type { Linea } from "../lib/categorias";
 import Tarjeta from "./Tarjeta.astro";
 import sitio from "../data/sitio.json";
-import { precioCorto, resumenCorto, datosTecnicos, medidasConPrecio } from "../lib/productos";
+import { precioCorto, resumenCorto, datosTecnicos, medidasConPrecio, buscarProducto } from "../lib/productos";
+import ritual from "../data/ritual.json";
 import { img } from "../lib/imagenes";
 import { linkWhatsapp } from "../lib/utils";
 
@@ -37,6 +38,8 @@ const fichaCorta = destacado
     })()
   : [];
 const parrafo = destacado ? (destacado.descripcion.split(/\n\s*\n/)[0] ?? "").trim() : "";
+// Kits: las piezas del ritual, como si estuvieran sobre la mesa.
+const piezasKit = ritual.pasos.map((p) => buscarProducto(p.producto)).filter((p) => p && p.imagenes[0]).slice(0, 4);
 const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que me avisen cuando lleguen los Kits de Barismo.`);
 ---
 
@@ -73,6 +76,11 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
           </div>
         </article>
         <div class="kit ink rv">
+          {piezasKit.length > 0 && (
+            <div class="kitfotos" aria-hidden="true">
+              {piezasKit.map((p) => <i style={`background-image:url('${img(p!.imagenes[0], 640)}')`}></i>)}
+            </div>
+          )}
           <div class="eb">Próximamente</div><h3>Kits de <em>Barismo.</em></h3><p>Balanza, tamper, distribuidor y más, en una sola caja. Escribinos y te avisamos cuando lleguen.</p>
           <a class="btn light wa" href={kitWa} target="_blank" rel="noopener"><IconoWa />Avisame por WhatsApp</a>
         </div>
