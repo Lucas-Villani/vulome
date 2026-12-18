@@ -11,6 +11,8 @@ import ritual from "../data/ritual.json";
 import { existsSync } from "node:fs";
 import path from "node:path";
 const chico = (v: string) => { const m = v.replace(/\.mp4$/, "-m.mp4"); return existsSync(path.join(process.cwd(), "public", m)) ? m : undefined; };
+// Foto fija de cada video (su primer cuadro): se ve mientras el video se descarga.
+const foto = (v: string) => { const m = v.replace(/\.mp4$/, ".webp"); return existsSync(path.join(process.cwd(), "public", m)) ? m : undefined; };
 
 const total = productos.length;
 const pasos = ritual.pasos
@@ -95,7 +97,7 @@ const marquesina = [...lineas, ...lineas];
         </div>
         <div class="scene">
           <canvas id="cv" aria-hidden="true"></canvas>
-          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} data-src={p.video} data-src-m={chico(p.video)} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
+          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} data-src={p.video} data-src-m={chico(p.video)} data-poster={foto(p.video)} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
           <img class="ghost" id="ghost" src={img(pasos[0].prod!.imagenes[0], 640)} alt="" aria-hidden="true" />
         </div>
         <div class="dots" role="tablist" aria-label="Pasos del ritual">

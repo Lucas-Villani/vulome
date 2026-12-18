@@ -163,7 +163,12 @@ function progress(){const r=sec.getBoundingClientRect();const total=r.height-inn
 const ghost=document.getElementById('ghost');const gsrc=chaps.map(ch=>ch.querySelector('.mini img').src);
 function swapGhost(c){if(!ghost)return;ghost.classList.add('sw');setTimeout(()=>{ghost.src=gsrc[c];ghost.classList.remove('sw');},RM?0:260);}
 const vids=[...sec.querySelectorAll('.scene .sv')], capEl=sec.querySelector('.scene .cap');
-vids.forEach(v=>{v.addEventListener('error',()=>{if(v.src){v._bad=true;v.style.opacity=0;}});v.addEventListener('loadedmetadata',()=>vidUpdate());v.addEventListener('loadeddata',()=>vidUpdate());});
+// _ok: el video ya mostró un cuadro. Desde ahí queda visible aunque el navegador lo marque
+// "no listo" un instante cada vez que lo adelantamos o atrasamos con el scroll (antes eso
+// dejaba ver el dibujo de respaldo y la foto del producto por detrás).
+vids.forEach(v=>{v.addEventListener('error',()=>{if(v.src){v._bad=true;v.style.opacity=0;}});v.addEventListener('loadedmetadata',()=>vidUpdate());v.addEventListener('loadeddata',()=>{v._ok=true;vidUpdate();});v.addEventListener('seeked',()=>vidUpdate());});
+// Fotos fijas (primer cuadro de cada video) mientras se descargan los videos.
+function fotos(){vids.forEach(v=>{const u=v.dataset.poster;if(!u||v._pf)return;v._pf=1;const im=new Image();im.onload=()=>{v.poster=u;v._pst=true;vidUpdate();};im.src=u;});}
 // Los videos se descargan enteros y se usan desde la memoria del navegador: así se pueden
 // adelantar y atrasar con el scroll en cualquier celular o compu, aunque el servidor no
 // entregue el archivo por partes. Se cargan en orden, empezando por el primer paso.
@@ -176,15 +181,19 @@ let cargando=null;
 const ahorro=navigator.connection&&navigator.connection.saveData;
 const chico=matchMedia('(max-width:760px)').matches;
 vids.forEach(v=>{if(chico&&v.dataset.srcM)v.dataset.src=v.dataset.srcM;});
-function prime(){if(ahorro)return;if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
+function prime(){fotos();if(ahorro)return;if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
 // se empiezan a bajar cuando el ritual está a menos de una pantalla de distancia
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();prime();}},{rootMargin:'100% 0px'}).observe(sec);
+const listo=v=>!!v&&!v._bad&&(v._ok||v._pst);
 function vidUpdate(){
   const f=clamp(P*NS,0,NS-.0001), i=Math.floor(f), t=f-i, X=.86; let on=false;
-  vids.forEach(v=>{if(v._bad||v.readyState<2){v.style.opacity=0;return;}const s=+v.dataset.step;let a=0,q=0;
-    if(i===s){a=t>X&&s<NS-1?1-(t-X)/(1-X):1;q=clamp(t/X,0,1);}else if(i===s-1&&t>X){a=(t-X)/(1-X);}else if(i>s){q=1;}
-    v.style.opacity=a;if(a>.5)on=true;
-    if(v.readyState>=1&&v.duration){const tg=q*(v.duration-.05);if(Math.abs(v.currentTime-tg)>.03){try{v.currentTime=tg;}catch(e){}}}});
+  vids.forEach(v=>{const s=+v.dataset.step;let a=0,q=0;
+    // el video del paso queda entero; el siguiente aparece encima (así nunca se ve nada por detrás)
+    if(i===s){a=1;q=clamp(t/X,0,1);}else if(i===s-1&&t>X){a=(t-X)/(1-X);}else if(i>s){q=1;}
+    if(!listo(v))a=0;
+    v.style.opacity=a;if(i===s&&a)on=true;
+    // se adelanta/atrasa de a un salto por vez: el próximo sale cuando termina el anterior
+    if(v._ok&&v.duration&&!v.seeking){const tg=q*(v.duration-.05);if(Math.abs(v.currentTime-tg)>.03){try{v.currentTime=tg;}catch(e){}}}});
   if(ghost)ghost.style.opacity=on?0:'';if(capEl)capEl.style.opacity=on?0:'';cv.style.opacity=on?0:'';
 }
 let raf=0;
