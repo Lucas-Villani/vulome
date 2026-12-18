@@ -2,11 +2,10 @@
   "nombre": "Tazas doble vidrio x6",
   "categoria": "Home Essentials",
   "grupo": "Mesa",
-  "precio": 5999,
   "medidas": [
     {
       "medida": "200 ml",
-      "precio": 5999
+      "precio": 29999
     }
   ],
   "resumen": "200 ml de borosilicato: mantiene la temperatura y no quema las manos.",
