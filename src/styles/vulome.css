@@ -368,3 +368,19 @@ a.ph{display:block}
 }
 /* Celular: en el ritual, el nombre del producto tiene más lugar */
 @media (max-width:520px){.mini .go{display:none}}
+
+/* Destacado de cada línea: datos para que el bloque no quede vacío */
+.hf .ld{color:var(--ink);font-size:16px;line-height:1.5;max-width:46ch}
+.hf .tx2{margin-top:12px;max-width:54ch}
+.fd{margin:20px 0 0;border-top:1px solid var(--hair)}
+.feat .fd{margin:4px 0 0}
+.fd .r{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--hair);font-size:13px}
+.fd dt{color:var(--body)}
+.fd dd{margin:0;color:var(--ink);text-align:right}
+@media (max-width:520px){.fd .r{gap:12px;padding:10px 0}.hf .tx2{display:none}}
+/* La foto del destacado de Barista ocupa todo el alto del bloque, sin aire arriba */
+@media (min-width:761px){
+  .mos2 .feat{align-items:stretch}
+  .mos2 .feat .ph{aspect-ratio:auto;height:100%;min-height:340px}
+  .mos2 .feat .in{align-content:center}
+}
