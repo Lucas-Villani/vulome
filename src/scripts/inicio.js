@@ -147,8 +147,10 @@ function sceneTamp(t,k,cx,cy){
   ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('PRESIÓN PAREJA',cx,bot+46*k);
 }
 const scenes=[scene1,sceneWDT,scene2,sceneTamp].slice(0,NS);while(scenes.length<NS)scenes.push(scene1);
+// El dibujo de líneas ya no se usa (lo reemplazan los videos y sus fotos fijas): no se dibuja.
+const DIBUJO=false;
 function draw(time){
-  if(!W||!H)return;
+  if(!DIBUJO||!W||!H)return;
   ctx.clearRect(0,0,W,H);
   const k=Math.min(W/520,H/560), cx=W/2, cy=H/2+20*k;
   const f=clamp(P*NS,0,NS-.0001), i=Math.floor(f), t=f-i;
@@ -184,7 +186,9 @@ vids.forEach(v=>{if(chico&&v.dataset.srcM)v.dataset.src=v.dataset.srcM;});
 function prime(){fotos();if(ahorro)return;if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
 // se empiezan a bajar cuando el ritual está a menos de una pantalla de distancia
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();prime();}},{rootMargin:'100% 0px'}).observe(sec);
-const listo=v=>!!v&&!v._bad&&(v._ok||v._pst);
+// Se muestra el video; si no carga, su foto fija; si tampoco, la foto del producto en grande.
+const listo=v=>!!v&&((v._ok&&!v._bad)||v._pst);
+const escena=sec.querySelector('.scene');
 function vidUpdate(){
   const f=clamp(P*NS,0,NS-.0001), i=Math.floor(f), t=f-i, X=.86; let on=false;
   vids.forEach(v=>{const s=+v.dataset.step;let a=0,q=0;
@@ -194,7 +198,7 @@ function vidUpdate(){
     v.style.opacity=a;if(i===s&&a)on=true;
     // se adelanta/atrasa de a un salto por vez: el próximo sale cuando termina el anterior
     if(v._ok&&v.duration&&!v.seeking){const tg=q*(v.duration-.05);if(Math.abs(v.currentTime-tg)>.03){try{v.currentTime=tg;}catch(e){}}}});
-  if(ghost)ghost.style.opacity=on?0:'';if(capEl)capEl.style.opacity=on?0:'';cv.style.opacity=on?0:'';
+  if(ghost)ghost.style.opacity=on?0:'';if(escena)escena.classList.toggle('sinv',!on);
 }
 let raf=0;
 function loop(t){progress();draw(t);raf=visible&&!RM?requestAnimationFrame(loop):0;}

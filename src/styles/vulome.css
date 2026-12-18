@@ -559,3 +559,8 @@ a.ph{display:block}
   .mini img{width:38px;height:46px}
   .mini .t{font-size:16px}
 }
+
+/* Ritual sin dibujo de respaldo: si un paso no tiene video ni foto fija, se ve la foto del producto en grande */
+.scene canvas,.scene .cap{display:none}
+.scene .ghost{opacity:0}
+.scene.sinv .ghost{opacity:1;top:0;right:0;bottom:0;left:0;margin:auto;width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:10px;box-shadow:none;background:#F3F1EE}
