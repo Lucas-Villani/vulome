@@ -1,4 +1,5 @@
 ---
+import IconoWa from "./IconoWa.astro";
 import type { Linea } from "../lib/categorias";
 import Tarjeta from "./Tarjeta.astro";
 import sitio from "../data/sitio.json";
@@ -66,14 +67,14 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
               <span class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</span>
               <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
                 <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
-                <a class="btn dark" href={d.wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+                <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               </span>
             </div>
           </div>
         </article>
         <div class="kit ink rv">
           <div class="eb">Próximamente</div><h3>Kits de <em>Barismo.</em></h3><p>Balanza, tamper, distribuidor y más, en una sola caja. Escribinos y te avisamos cuando lleguen.</p>
-          <a class="btn light" href={kitWa} target="_blank" rel="noopener"><span class="ck">✓</span>Avisame por WhatsApp</a>
+          <a class="btn light wa" href={kitWa} target="_blank" rel="noopener"><IconoWa />Avisame por WhatsApp</a>
         </div>
       </div>
     )}
@@ -91,7 +92,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
           <div>
             <div class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</div>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-              <a class="btn dark" href={d.wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+              <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
             </div>
           </div>

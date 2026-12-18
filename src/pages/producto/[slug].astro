@@ -1,4 +1,5 @@
 ---
+import IconoWa from "../../components/IconoWa.astro";
 import Layout from "../../layouts/Layout.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { productos, medidasConPrecio, resumenCorto, datosTecnicos } from "../../lib/productos";
@@ -81,7 +82,7 @@ const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
             <div class="cta2"><p class="stock">Por ahora no tenemos stock. Volvé a mirar pronto o escribinos para saber cuándo llega.</p><a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a></div>
           ) : (
             <div class="cta2">
-              <a class="btn dark" id="wa" href={waIni} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+              <a class="btn dark wa" id="wa" href={waIni} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               <a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a>
             </div>
           )}

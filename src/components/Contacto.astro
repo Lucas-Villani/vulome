@@ -1,4 +1,5 @@
 ---
+import IconoWa from "./IconoWa.astro";
 import sitio from "../data/sitio.json";
 import { linkWhatsapp } from "../lib/utils";
 
@@ -17,7 +18,7 @@ const ig = sitio.instagram ? `https://instagram.com/${sitio.instagram}` : null;
         <h2>¿Te gustó algo? <em>Escribinos.</em></h2>
         <div class="num">WhatsApp {numero}</div>
       </div>
-      <a class="btn light" href={wa} target="_blank" rel="noopener"><span class="ck">✓</span>Consultar por WhatsApp</a>
+      <a class="btn light wa" href={wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
     </div>
     <div class="bot">
       <a class="logo" href="/" aria-label="Volver al inicio"><span class="v">V</span><span class="d"></span><span class="w">VULOME</span></a>

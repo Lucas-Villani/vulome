@@ -421,3 +421,12 @@ a.ph{display:block}
   /* ritual un poco más corto para no scrollear de más */
   .rit{height:340vh}
 }
+
+/* ---------- Botones de WhatsApp ----------
+   Píldora con el logo en la misma tinta que el texto (antes: tilde verde), igual en todo el sitio. */
+.btn.wa{border-radius:999px;padding:15px 24px 15px 20px;gap:10px;font:500 14px/1 var(--sans);letter-spacing:.01em;transition:background-color .25s var(--ease),color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn.wa .wi{width:18px;height:18px;flex:none}
+.btn.wa:hover{transform:translateY(-1px)}
+.btn.dark.wa:hover{background:var(--ink-2)}
+.btn.light.wa{box-shadow:inset 0 0 0 1px rgba(21,18,15,.06)}
+.btn.light.wa:hover{background:var(--white)}
