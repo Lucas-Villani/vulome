@@ -6,7 +6,7 @@
   --border:#E4E0D8; --hair:#ECE8E1; --muted:#726B62; --body:#6B655C; --ph:#E9E5DE; --wa:#25D366;
   --on-ink:#F5F3EF; --on-ink-2:rgba(245,243,239,.62); --on-ink-3:rgba(245,243,239,.28); --on-ink-line:rgba(245,243,239,.14);
   --serif:"Instrument Serif", "Times New Roman", Georgia, serif;
-  --sans:"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans:"Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   --gx:max(16px, env(safe-area-inset-left, 0px), min(5vw, 64px));
   --gx-r:max(16px, env(safe-area-inset-right, 0px), min(5vw, 64px));
@@ -383,4 +383,41 @@ a.ph{display:block}
   .mos2 .feat{align-items:stretch}
   .mos2 .feat .ph{aspect-ratio:auto;height:100%;min-height:340px}
   .mos2 .feat .in{align-content:center}
+}
+
+/* ---------- Menú del celular ---------- */
+.mbtn{display:none;align-items:center;gap:10px;font:500 12px/1 var(--sans);padding:11px 14px;border-radius:6px;border:1px solid var(--on-ink-3);background:transparent;color:var(--on-ink);cursor:pointer}
+.mbtn i{display:grid;gap:4px}
+.mbtn i b{display:block;width:16px;height:1.5px;background:currentColor;transition:transform .25s var(--ease)}
+.mbtn[aria-expanded="true"] i b:first-child{transform:translateY(2.75px) rotate(45deg)}
+.mbtn[aria-expanded="true"] i b:last-child{transform:translateY(-2.75px) rotate(-45deg)}
+.mnav{position:absolute;left:0;right:0;top:100%;background:var(--ink);border-top:1px solid var(--on-ink-line);border-bottom:1px solid var(--on-ink-line);max-height:calc(100dvh - var(--hh));overflow-y:auto;box-shadow:0 24px 40px rgba(0,0,0,.35)}
+.hdr .mnav .wrap{display:grid;height:auto;align-items:stretch;justify-content:stretch;gap:0;padding-block:6px 24px}
+.mnav a{font:400 30px/1.1 var(--serif);color:var(--on-ink);padding:14px 0;border-bottom:1px solid var(--on-ink-line)}
+.mnav a.btn{font:500 14px/1 var(--sans);justify-content:center;margin-top:22px;padding:17px;border-bottom:0;color:var(--ink)}
+@media (min-width:761px){.mnav{display:none!important}}
+
+/* ---------- WhatsApp flotante ---------- */
+.wa-fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--hueso);box-shadow:0 10px 28px rgba(21,18,15,.22);transition:background-color .35s var(--ease),color .35s var(--ease),transform .25s var(--ease),box-shadow .35s var(--ease)}
+.wa-fab svg{width:26px;height:26px}
+.wa-fab:hover{transform:translateY(-2px)}
+.wa-fab.on-ink{background:var(--hueso);color:var(--ink);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.menu-abierto .wa-fab{opacity:0;pointer-events:none}
+
+/* ---------- Celular ---------- */
+@media (max-width:760px){
+  .nav{display:none}
+  .mbtn{display:inline-flex}
+  .wa-fab{width:52px;height:52px;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  /* grilla pareja, sin el escalonado de la computadora */
+  .stg{gap:12px;row-gap:14px}
+  .stg > :nth-child(n){margin-top:0}
+  .card h4{font-size:18px}
+  /* filtros en una sola fila que se desliza */
+  .lh{margin-bottom:24px;gap:18px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--gx)) calc(-1 * var(--gx-r));padding-inline:var(--gx) var(--gx-r);width:calc(100% + var(--gx) + var(--gx-r))}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:13px 16px}
+  /* ritual un poco más corto para no scrollear de más */
+  .rit{height:340vh}
 }

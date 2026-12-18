@@ -60,9 +60,9 @@ function scene1(t,k,cx,cy,time){
   rr(cx-175*k,cy+140*k,350*k,64*k,14*k);ctx.fillStyle='#2A2622';ctx.fill();ctx.strokeStyle=st(.3);ctx.lineWidth=1*k;ctx.stroke();
   for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(cx-150*k,cy+(150+i*4)*k);ctx.lineTo(cx+150*k,cy+(150+i*4)*k);ctx.strokeStyle=st(.05);ctx.stroke();}
   rr(cx-70*k,cy+160*k,140*k,32*k,5*k);ctx.fillStyle='#15120F';ctx.fill();
-  ctx.fillStyle=st(.95);ctx.font=`500 ${20*k}px "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=st(.95);ctx.font=`500 ${20*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
   ctx.fillText((18*t).toFixed(1)+' g',cx,cy+177*k);
-  ctx.fillStyle=st(.5);ctx.font=`500 ${8*k}px "Space Grotesk", system-ui, sans-serif`;ctx.fillText('TARE',cx-120*k,cy+177*k);ctx.fillText('MODE',cx+120*k,cy+177*k);
+  ctx.fillStyle=st(.5);ctx.font=`500 ${8*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.fillText('TARE',cx-120*k,cy+177*k);ctx.fillText('MODE',cx+120*k,cy+177*k);
 }
 function scene2(t,k,cx,cy){
   const R=165*k;
@@ -82,7 +82,7 @@ function scene2(t,k,cx,cy){
   for(let i=0;i<3;i++){ctx.rotate(Math.PI*2/3);ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(50*k,-30*k,R-20*k,-8*k);ctx.strokeStyle=st(.85);ctx.lineWidth=3*k;ctx.stroke();}
   ctx.beginPath();ctx.arc(0,0,22*k,0,Math.PI*2);ctx.fillStyle=st(.9);ctx.fill();
   ctx.restore();
-  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('Ø 58 MM',cx,cy+R+46*k);
+  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('Ø 58 MM',cx,cy+R+46*k);
 }
 function carafe(cx,cy,k){ctx.beginPath();ctx.moveTo(cx-70*k,cy-30*k);ctx.lineTo(cx+70*k,cy-30*k);ctx.bezierCurveTo(cx+70*k,cy+20*k,cx+130*k,cy+60*k,cx+130*k,cy+130*k);ctx.bezierCurveTo(cx+130*k,cy+200*k,cx+80*k,cy+230*k,cx,cy+230*k);ctx.bezierCurveTo(cx-80*k,cy+230*k,cx-130*k,cy+200*k,cx-130*k,cy+130*k);ctx.bezierCurveTo(cx-130*k,cy+60*k,cx-70*k,cy+20*k,cx-70*k,cy-30*k);ctx.closePath();}
 function scene3(t,k,cx,cy,time){
@@ -127,7 +127,7 @@ function sceneWDT(t,k,cx,cy){
   for(let i=0;i<12;i++){const b=i/12*Math.PI*2+ha;const r=(i%2?9:17)*k;ctx.beginPath();ctx.arc(hx+Math.cos(b)*r,hy+Math.sin(b)*r,1.8*k,0,Math.PI*2);ctx.fillStyle=st(.95);ctx.fill();}
   ctx.beginPath();ctx.arc(hx-16*k,hy-26*k,24*k,0,Math.PI*2);ctx.fillStyle='rgba(42,38,34,.88)';ctx.fill();ctx.strokeStyle=st(.85);ctx.lineWidth=1.5*k;ctx.stroke();
   ctx.restore();
-  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(t<.5?'CON GRUMOS':'SUELTO Y PAREJO',cx,cy+R+46*k);
+  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText(t<.5?'CON GRUMOS':'SUELTO Y PAREJO',cx,cy+R+46*k);
 }
 function sceneTamp(t,k,cx,cy){
   const d=1-Math.pow(1-clamp(t/.55,0,1),3), pr=clamp((t-.55)/.4,0,1);
@@ -143,8 +143,8 @@ function sceneTamp(t,k,cx,cy){
   ctx.beginPath();for(let s2=0;s2<=10;s2++){const y=base-26*k-s2*sh/10,x=cx+(s2%2?36:-36)*k;s2?ctx.lineTo(x,y):ctx.moveTo(cx-36*k,y);}ctx.strokeStyle=st(.8);ctx.lineWidth=2*k;ctx.stroke();
   ctx.beginPath();ctx.moveTo(cx,base-26*k);ctx.lineTo(cx,sTop);ctx.strokeStyle=st(.3);ctx.lineWidth=6*k;ctx.stroke();
   rr(cx-50*k,sTop-118*k,100*k,118*k,44*k);ctx.fillStyle='#2A2622';ctx.fill();ctx.strokeStyle=st(.75);ctx.lineWidth=1.5*k;ctx.stroke();
-  if(pr>0){ctx.globalAlpha*=pr;ctx.fillStyle=st(.95);ctx.font=`500 ${16*k}px "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('30 lb',cx+60*k,base-26*k-sh/2);ctx.globalAlpha=1;}
-  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('PRESIÓN PAREJA',cx,bot+46*k);
+  if(pr>0){ctx.globalAlpha*=pr;ctx.fillStyle=st(.95);ctx.font=`500 ${16*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('30 lb',cx+60*k,base-26*k-sh/2);ctx.globalAlpha=1;}
+  ctx.fillStyle=st(.55);ctx.font=`500 ${10*k}px "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif`;ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('PRESIÓN PAREJA',cx,bot+46*k);
 }
 const scenes=[scene1,sceneWDT,scene2,sceneTamp].slice(0,NS);while(scenes.length<NS)scenes.push(scene1);
 function draw(time){
@@ -173,8 +173,12 @@ function cargar(v){const url=v.dataset.src;if(!url)return Promise.resolve();
     .then(b=>{v.src=URL.createObjectURL(b);},()=>{v.src=url;})
     .then(()=>{v.load();prime1(v);});}
 let cargando=null;
-function prime(){if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
-if(document.readyState==='complete')setTimeout(prime,300);else addEventListener('load',()=>setTimeout(prime,300),{once:true});
+const ahorro=navigator.connection&&navigator.connection.saveData;
+const chico=matchMedia('(max-width:760px)').matches;
+vids.forEach(v=>{if(chico&&v.dataset.srcM)v.dataset.src=v.dataset.srcM;});
+function prime(){if(ahorro)return;if(!cargando)cargando=vids.reduce((p,v)=>p.then(()=>cargar(v)),Promise.resolve());}
+// se empiezan a bajar cuando el ritual está a menos de una pantalla de distancia
+new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();prime();}},{rootMargin:'100% 0px'}).observe(sec);
 function vidUpdate(){
   const f=clamp(P*NS,0,NS-.0001), i=Math.floor(f), t=f-i, X=.86; let on=false;
   vids.forEach(v=>{if(v._bad||v.readyState<2){v.style.opacity=0;return;}const s=+v.dataset.step;let a=0,q=0;

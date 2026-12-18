@@ -4,17 +4,44 @@ import { linkWhatsapp } from "../lib/utils";
 import { lineas } from "../lib/categorias";
 
 const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer una consulta.`);
+const links = [
+  ...lineas.map((l) => ({ href: `/#${l.id}`, texto: l.nombre })),
+  { href: "/#guias", texto: "Guías" },
+  { href: "/#nosotros", texto: "Nosotros" },
+  { href: "/#contacto", texto: "Contacto" },
+];
 ---
 
 <header class="hdr">
   <div class="wrap">
     <a class="logo" href="/" aria-label={`${sitio.nombre}, inicio`}><span class="v">V</span><span class="d"></span><span class="w">VULOME</span></a>
     <nav class="nav" aria-label="Principal">
-      {lineas.map((l) => <a class="l" href={`/#${l.id}`}>{l.nombre}</a>)}
-      <a class="l" href="/#guias">Guías</a>
-      <a class="l" href="/#nosotros">Nosotros</a>
-      <a class="l" href="/#contacto">Contacto</a>
+      {links.map((l) => <a class="l" href={l.href}>{l.texto}</a>)}
       <a class="btn light sm" href={wa} target="_blank" rel="noopener">WhatsApp</a>
     </nav>
+    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"><b></b><b></b></i><span>Menú</span></button>
   </div>
+  <nav class="mnav" id="mnav" aria-label="Menú" hidden>
+    <div class="wrap">
+      {links.map((l) => <a href={l.href}>{l.texto}</a>)}
+      <a class="btn light" href={wa} target="_blank" rel="noopener"><span class="ck">✓</span>Escribinos por WhatsApp</a>
+    </div>
+  </nav>
 </header>
+
+<script>
+  const btn = document.getElementById("mbtn");
+  const menu = document.getElementById("mnav");
+  if (btn && menu) {
+    const abrir = (si: boolean) => {
+      menu.hidden = !si;
+      btn.setAttribute("aria-expanded", String(si));
+      btn.querySelector("span")!.textContent = si ? "Cerrar" : "Menú";
+      document.documentElement.classList.toggle("menu-abierto", si);
+    };
+    btn.addEventListener("click", () => abrir(menu.hidden));
+    menu.addEventListener("click", (e) => { if ((e.target as HTMLElement).closest("a")) abrir(false); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { abrir(false); btn.focus(); } });
+    matchMedia("(min-width:761px)").addEventListener("change", (m) => { if (m.matches) abrir(false); });
+  }
+</script>

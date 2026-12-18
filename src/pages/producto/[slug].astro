@@ -42,7 +42,7 @@ const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
           <div class="stage2">
             <div class="track" id="track" tabindex="0">
               {fotos.map((f, i) => (
-                <img src={img(f, 1200)} alt={`${p.nombre}, foto ${i + 1} de ${fotos.length}`} loading={i > 1 ? "lazy" : "eager"} decoding="async" draggable="false" width="1200" height="1200" />
+                <img src={img(f, 1200)} srcset={`${img(f, 640)} 640w, ${img(f, 1200)} 1200w`} sizes="(max-width:980px) 100vw, 55vw" alt={`${p.nombre}, foto ${i + 1} de ${fotos.length}`} loading={i > 0 ? "lazy" : "eager"} fetchpriority={i === 0 ? "high" : "auto"} decoding="async" draggable="false" width="1200" height="1200" />
               ))}
             </div>
             <button class="nav2 prev" id="prev" aria-label="Foto anterior" disabled>←</button>

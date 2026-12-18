@@ -1,0 +1,15 @@
+# Cuánto tiempo guarda el navegador cada tipo de archivo (Cloudflare Pages lee este archivo)
+
+# Estilos, scripts y tipografías: su nombre cambia con cada versión, se pueden guardar un año
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Fotos livianas: un día, y mientras tanto se renuevan en segundo plano
+/_img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Videos del ritual y fotos originales
+/video/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

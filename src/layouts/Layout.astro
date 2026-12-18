@@ -1,7 +1,14 @@
 ---
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/space-grotesk/wght.css";
 import "../styles/vulome.css";
+import serif400 from "@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url";
+import serif400i from "@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url";
+import sans from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
 import Header from "../components/Header.astro";
 import Contacto from "../components/Contacto.astro";
+import WhatsappFlotante from "../components/WhatsappFlotante.astro";
 import sitio from "../data/sitio.json";
 
 interface Props {
@@ -27,12 +34,9 @@ const ogImage = image ? new URL(image, Astro.site ?? "https://vulome.com.ar").hr
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     {ogImage && <meta property="og:image" content={ogImage} />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href={serif400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serif400i} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={sans} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <Header />
@@ -40,5 +44,6 @@ const ogImage = image ? new URL(image, Astro.site ?? "https://vulome.com.ar").hr
       <slot />
     </main>
     <Contacto />
+    <WhatsappFlotante />
   </body>
 </html>
