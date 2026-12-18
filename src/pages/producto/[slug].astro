@@ -3,6 +3,7 @@ import IconoWa from "../../components/IconoWa.astro";
 import Layout from "../../layouts/Layout.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { productos, medidasConPrecio, resumenCorto, datosTecnicos } from "../../lib/productos";
+import { guiaDeCompra, anclaGuia } from "../../lib/guias";
 import { lineaDe } from "../../lib/categorias";
 import { formatearPrecio, linkWhatsapp } from "../../lib/utils";
 import { img } from "../../lib/imagenes";
@@ -16,6 +17,7 @@ const { producto: p } = Astro.props;
 const linea = lineaDe(p);
 const fotos = p.imagenes;
 const medidas = medidasConPrecio(p);
+const guiaCompra = guiaDeCompra(p.slug);
 const precioIni = medidas.length ? medidas[0].precio : p.precio;
 const etiquetaMedida = medidas.some((m) => /ml|\bl\b/i.test(m.medida)) ? "Capacidad" : "Medida";
 
@@ -76,6 +78,7 @@ const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
               <div class="row" id="vars">
                 {variantes.map((v, i) => <button class="chip" aria-pressed={i === 0 ? "true" : "false"} data-precio={v.precio} data-wa={v.wa}>{v.medida}</button>)}
               </div>
+              {guiaCompra && <a class="gq" href={`/#${anclaGuia(guiaCompra)}`}>¿No sabés tu medida? {guiaCompra.tituloItalica.replace(/\.$/, "") || guiaCompra.titulo} →</a>}
             </div>
           )}
           {p.agotado ? (

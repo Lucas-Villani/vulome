@@ -3,6 +3,7 @@
 import type { Guia } from "../lib/guias";
 import Mini from "./Mini.astro";
 import { img } from "../lib/imagenes";
+import { anclaGuia } from "../lib/guias";
 
 interface Props {
   guia: Guia;
@@ -12,7 +13,7 @@ const { guia: g, orden = 0 } = Astro.props;
 const conTabla = g.tabla.length > 0;
 ---
 
-<details class:list={["gd", { wide: g.ancho }]} style={`order:${orden}`} open>
+<details id={anclaGuia(g)} class:list={["gd", { wide: g.ancho }]} style={`order:${orden}`} open>
   <summary class="gs">
     <span class="hd">
       <span class="eb">{g.etiqueta}</span>

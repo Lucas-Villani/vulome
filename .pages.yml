@@ -165,6 +165,14 @@ content:
       - name: ancho
         label: Ocupa todo el ancho (para guías de compra, como la de 51 o 58 mm)
         type: boolean
+      - name: linea
+        label: Mostrarla dentro de una línea (opcional; si la dejás vacía va en Guías)
+        type: reference
+        options:
+          collection: categorias
+          value: '{nombre}'
+          label: '{nombre}'
+          search: nombre
       - name: orden
         label: Orden (número; el menor aparece primero)
         type: number

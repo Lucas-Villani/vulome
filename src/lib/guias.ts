@@ -15,6 +15,8 @@ export interface Guia {
   productosTitulo: string;
   productos: Producto[];
   ancho: boolean;
+  /** Nombre de la línea donde se muestra (ej. "Barista Essentials"). Vacío: va en la sección Guías. */
+  linea: string;
   orden: number;
 }
 
@@ -33,7 +35,17 @@ export const guias: Guia[] = Object.entries(modules)
       productosTitulo: d.productos_titulo || "Usás",
       productos: (d.productos ?? []).map(buscarProducto).filter(Boolean) as Producto[],
       ancho: Boolean(d.ancho),
+      linea: d.linea ?? "",
       orden: typeof d.orden === "number" ? d.orden : 999,
     };
   })
   .sort((a, b) => a.orden - b.orden);
+
+/** Guías que van en la sección "Guías" del inicio. */
+export const guiasSueltas = guias.filter((g) => !g.linea);
+/** Guías que se muestran dentro de una línea. */
+export const guiasDeLinea = (nombre: string) => guias.filter((g) => g.linea === nombre);
+/** Guía de compra (con tabla) que menciona a este producto, para enlazarla desde su ficha. */
+export const guiaDeCompra = (slug: string) => guias.find((g) => g.tabla.length > 0 && g.productos.some((p) => p.slug === slug));
+/** Ancla de una guía en el inicio. */
+export const anclaGuia = (g: Guia) => `guia-${g.id}`;

@@ -7,6 +7,8 @@ import { precioCorto, resumenCorto, datosTecnicos, medidasConPrecio, buscarProdu
 import ritual from "../data/ritual.json";
 import { img } from "../lib/imagenes";
 import { linkWhatsapp } from "../lib/utils";
+import Guia from "./Guia.astro";
+import { guiasDeLinea } from "../lib/guias";
 
 interface Props {
   linea: Linea;
@@ -19,6 +21,7 @@ const esBarista = linea.id === "barista";
 const n = linea.productos.length;
 const conChips = linea.grupos.length > 1;
 const grid = `${linea.id}g`;
+const guiasAca = guiasDeLinea(linea.nombre);
 
 function partes(nombre: string) {
   const [a, ...b] = nombre.split(" ");
@@ -107,6 +110,8 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
         </div>
       </article>
     )}
+
+    {guiasAca.length > 0 && <div class="lgs rv">{guiasAca.map((g) => <Guia guia={g} />)}</div>}
 
     {esBarista && destacado && (
       <div class="sub rv" id={`${grid}-t`}>

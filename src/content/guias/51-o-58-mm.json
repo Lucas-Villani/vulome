@@ -29,5 +29,6 @@
     "src/content/productos/tamper-cafe-autonivelante-calibrado.json",
     "src/content/productos/distribuidor.json",
     "src/content/productos/wdt-rotativo.json"
-  ]
+  ],
+  "linea": "Barista Essentials"
 }

@@ -5,7 +5,7 @@ import Mini from "../components/Mini.astro";
 import Guia from "../components/Guia.astro";
 import { productos, buscarProducto } from "../lib/productos";
 import { lineas } from "../lib/categorias";
-import { guias } from "../lib/guias";
+import { guiasSueltas as guias } from "../lib/guias";
 import { img } from "../lib/imagenes";
 import ritual from "../data/ritual.json";
 import { existsSync } from "node:fs";
@@ -139,11 +139,15 @@ const marquesina = [...lineas, ...lineas];
         // Celular: las guías arrancan cerradas y se abren al tocarlas. Computadora: siempre abiertas.
         (function () {
           var m = matchMedia("(max-width:760px)");
-          var ds = document.querySelectorAll("#guias details.gd");
-          function fijar() { ds.forEach(function (d) { if (m.matches) d.removeAttribute("open"); else d.setAttribute("open", ""); }); }
+          var ds = document.querySelectorAll("details.gd");
+          function fijar() {
+            ds.forEach(function (d) { if (m.matches && "#" + d.id !== location.hash) d.removeAttribute("open"); else d.setAttribute("open", ""); });
+          }
           fijar();
           m.addEventListener("change", fijar);
-          document.querySelectorAll("#guias summary").forEach(function (sm) {
+          // si llegás desde una ficha (/#guia-…), esa guía queda abierta
+          addEventListener("hashchange", function () { var d = location.hash && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") d.setAttribute("open", ""); });
+          document.querySelectorAll("details.gd > summary").forEach(function (sm) {
             sm.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
           });
         })();
