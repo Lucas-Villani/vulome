@@ -1,4 +1,4 @@
-// Inicio: aparición al hacer scroll, contador de 18 g, filtros por línea y el ritual animado con videos.
+// Inicio: aparición al hacer scroll, contadores (18 g y 80 °C), filtros por línea y el ritual animado con videos.
 
 (()=>{
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,11 +12,14 @@ if(!RM && 'IntersectionObserver' in window){
   document.querySelectorAll('.mos,.stg,.hm').forEach(g=>[...g.children].forEach((c,i)=>c.dataset.d=i*120));
 }
 
-/* ---- contador 18 g ---- */
-const cnt=document.getElementById('cnt');
-if(!RM && cnt && 'IntersectionObserver' in window){
-  const io2=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io2.disconnect();const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/900);const v=Math.round(18*(1-Math.pow(1-k,3)));cnt.textContent=v;if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});},{threshold:.5});
-  io2.observe(cnt);
+/* ---- contadores de los datos: 18 g sube desde 0, 80 °C baja desde 100 ---- */
+if(!RM && 'IntersectionObserver' in window){
+  document.querySelectorAll('[data-cuenta]').forEach(el=>{
+    const fin=+el.dataset.cuenta, ini=+(el.dataset.de||0);
+    const io2=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting))return;io2.disconnect();const t0=performance.now();
+      const tick=t=>{const k=Math.min(1,(t-t0)/900);el.textContent=Math.round(ini+(fin-ini)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);},{threshold:.5});
+    io2.observe(el);
+  });
 }
 
 /* ---- filtros por línea ---- */

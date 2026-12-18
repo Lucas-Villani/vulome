@@ -45,6 +45,18 @@ const cols = [0, 1, 2]
   .sort((a, b) => a.items[0].i - b.items[0].i);
 const anchas = guias.filter((g) => g.ancho);
 const marquesina = [...lineas, ...lineas];
+// Dato de té: temperatura del agua por tipo (los mismos rangos que la guía "Té en hebras").
+const ESC = { min: 70, max: 100 };
+const temps = [
+  { tipo: "Verde y blanco", de: 75, a: 80, texto: "75–80 °C" },
+  { tipo: "Negro", de: 90, a: 95, texto: "90–95 °C" },
+  { tipo: "Hierbas y frutales", de: 100, a: 100, texto: "100 °C" },
+].map((t) => {
+  const pos = (v: number) => ((v - ESC.min) / (ESC.max - ESC.min)) * 100;
+  return { ...t, l: pos(t.de), w: pos(t.a) - pos(t.de) };
+});
+const marcas = [70, 80, 90, 100].map((v) => ({ v, l: ((v - ESC.min) / (ESC.max - ESC.min)) * 100 }));
+const guiaTe = guias.find((g) => g.id === "te-en-hebras");
 ---
 
 <Layout>
@@ -114,8 +126,36 @@ const marquesina = [...lineas, ...lineas];
       {i === 0 && (
         <section class="ink band" aria-label="Dato de barista">
           <div class="wrap rv">
-            <div class="big"><span id="cnt">18</span><em> g</em></div>
+            <div class="big"><span data-cuenta="18">18</span><em> g</em></div>
             <div class="tx"><div class="eb">Dato de barista</div><h3>Pesá tu café. <em>Es lo que separa una buena taza de una gran taza.</em></h3><a href="#ritual" style="font:500 13px/1 var(--sans)">Volver al ritual ↑</a></div>
+          </div>
+        </section>
+      )}
+      {i === 1 && (
+        <section class="ink band bte" aria-label="Dato de té: temperatura del agua">
+          <div class="wrap rv">
+            <div class="big"><span data-cuenta="80" data-de="100">80</span><em> °C</em></div>
+            <div class="tx">
+              <div class="eb">Dato de té</div>
+              <h3>Bajale el fuego. <em>El agua hirviendo quema el té verde y lo vuelve amargo.</em></h3>
+              <table class="temps" role="table">
+                <caption class="vh">Temperatura del agua según el tipo de té</caption>
+                <thead class="vh" role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Té</th><th scope="col" role="columnheader">Agua</th></tr></thead>
+                <tbody role="rowgroup">
+                  {temps.map((t) => (
+                    <tr role="row">
+                      <th scope="row" role="rowheader">{t.tipo}</th>
+                      <td class="v" role="cell">{t.texto}</td>
+                      <td class="esc" aria-hidden="true"><span><i class:list={{ pt: t.w === 0 }} style={`--l:${t.l}%;--w:${t.w}%`}></i></span></td>
+                    </tr>
+                  ))}
+                </tbody>
+                <tfoot aria-hidden="true">
+                  <tr><td></td><td></td><td class="esc ax"><span>{marcas.map((m) => <b style={`--l:${m.l}%`}>{m.v}°</b>)}</span></td></tr>
+                </tfoot>
+              </table>
+              {guiaTe && <a href={`#guia-${guiaTe.id}`} style="font:500 13px/1 var(--sans)">Ver la guía del té en hebras ↓</a>}
+            </div>
           </div>
         </section>
       )}

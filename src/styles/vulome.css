@@ -564,3 +564,37 @@ a.ph{display:block}
 .scene canvas,.scene .cap{display:none}
 .scene .ghost{opacity:0}
 .scene.sinv .ghost{opacity:1;top:0;right:0;bottom:0;left:0;margin:auto;width:min(100cqw,100cqh);height:min(100cqw,100cqh);border-radius:10px;box-shadow:none;background:#F3F1EE}
+
+/* ---------- Dato de té: temperatura del agua ----------
+   Una fila por tipo de té sobre la misma escala de 70 a 100 °C. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bte .tx{gap:20px}
+.temps{border-collapse:collapse;width:100%;max-width:620px;font:400 14px/1.3 var(--sans)}
+.temps th,.temps td{padding:9px 0;text-align:left;vertical-align:middle}
+.temps tbody tr+tr th,.temps tbody tr+tr td{border-top:1px solid var(--on-ink-line)}
+.temps th{font-weight:400;color:var(--on-ink-2);padding-right:16px;white-space:nowrap}
+.temps .v{font-weight:600;color:var(--on-ink);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:20px}
+.temps .esc{width:100%;min-width:140px}
+.temps .esc>span{position:relative;display:block;height:6px;border-radius:3px;background:var(--on-ink-line)}
+.temps .esc i{position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);border-radius:3px;background:var(--on-ink)}
+.temps .esc i.pt{width:10px;left:auto;right:0;top:-2px;bottom:-2px;border-radius:50%}
+.temps tfoot td{padding:4px 0 0;border:0}
+.temps .ax>span{height:14px;background:none}
+.temps .ax b{position:absolute;left:var(--l);transform:translateX(-50%);font:500 11px/1 var(--sans);color:var(--on-ink-3);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.temps .ax b:first-child{transform:none}
+.temps .ax b:last-child{transform:translateX(-100%)}
+@media (max-width:760px){
+  /* en el celular, el número arriba y el texto abajo (en las dos franjas de datos) */
+  .band .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+  .band .tx{width:100%}
+  .band .big{font-size:120px}
+  .temps th{white-space:normal}
+  .temps,.temps tbody,.temps tfoot{display:block}
+  .temps tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:10px 0}
+  .temps tbody tr+tr{border-top:1px solid var(--on-ink-line)}
+  .temps th,.temps td{padding:0;border:0!important}
+  .temps .esc{grid-column:1 / -1;min-width:0}
+  .temps .v{padding-right:0}
+  .temps tfoot tr{padding-top:0}
+  .temps tfoot td:not(.esc){display:none}
+}

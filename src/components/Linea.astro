@@ -46,7 +46,7 @@ const piezasKit = ritual.pasos.map((p) => buscarProducto(p.producto)).filter((p)
 const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que me avisen cuando lleguen los Kits de Barismo.`);
 ---
 
-<section class="sec" id={linea.id} style={numero === 3 ? "padding-top:0" : undefined}>
+<section class="sec" id={linea.id}>
   <div class="wrap">
     <div class="lh rv">
       <div class="t"><span class="num">{String(numero).padStart(2, "0")}</span><div><div class="eb">{n} {n === 1 ? "pieza" : "piezas"}</div><h2>{primera} <em>{resto.join(" ")}</em></h2></div></div>
