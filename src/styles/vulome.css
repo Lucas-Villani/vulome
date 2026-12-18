@@ -430,3 +430,8 @@ a.ph{display:block}
 .btn.dark.wa:hover{background:var(--ink-2)}
 .btn.light.wa{box-shadow:inset 0 0 0 1px rgba(21,18,15,.06)}
 .btn.light.wa:hover{background:var(--white)}
+
+/* Instagram en el pie: ícono en vez de la palabra */
+.links .ig{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
+.links .ig svg{width:17px;height:17px;flex:none}
+.links .ig:hover{color:var(--on-ink)}

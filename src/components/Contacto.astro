@@ -23,7 +23,12 @@ const ig = sitio.instagram ? `https://instagram.com/${sitio.instagram}` : null;
     <div class="bot">
       <a class="logo" href="/" aria-label="Volver al inicio"><span class="v">V</span><span class="d"></span><span class="w">VULOME</span></a>
       <div class="links">
-        {ig && <a href={ig} target="_blank" rel="noopener">Instagram @{sitio.instagram}</a>}
+        {ig && (
+          <a class="ig" href={ig} target="_blank" rel="noopener" aria-label={`Instagram @${sitio.instagram}`}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.2"></rect><circle cx="12" cy="12" r="4.1"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg>
+            <span>@{sitio.instagram}</span>
+          </a>
+        )}
         <span>MercadoLíder en Mercado Libre</span>
         <span>Envíos a todo el país</span>
         {sitio.email && <a href={`mailto:${sitio.email}`}>{sitio.email}</a>}
