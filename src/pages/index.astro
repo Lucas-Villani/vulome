@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Linea from "../components/Linea.astro";
 import Mini from "../components/Mini.astro";
+import Guia from "../components/Guia.astro";
 import { productos, buscarProducto } from "../lib/productos";
 import { lineas } from "../lib/categorias";
 import { guias } from "../lib/guias";
@@ -16,6 +17,30 @@ const pasos = ritual.pasos
   .map((p) => ({ ...p, prod: buscarProducto(p.producto) }))
   .filter((p) => p.prod);
 const columnas = guias.filter((g) => !g.ancho);
+// En computadora las guías van en 3 columnas parejas: cada una entra en la columna más corta
+// (alto estimado por pasos, texto y productos). En el celular vuelven a su orden.
+const altoGuia = (g: (typeof guias)[number]) =>
+  140 + g.pasos.reduce((t, s) => t + 30 + Math.ceil(s.length / 38) * 23, 0) + g.tabla.length * 48 + (g.productos.length ? 40 + g.productos.length * 58 : 0);
+// Prueba todas las formas de repartirlas (son pocas) y se queda con la que deja las columnas más parejas.
+const altos = columnas.map(altoGuia);
+let mejor: number[] = columnas.map((_, i) => i % 3);
+if (columnas.length <= 9) {
+  let mejorMax = Infinity, mejorDif = Infinity;
+  const total = 3 ** columnas.length;
+  for (let n = 0; n < total; n++) {
+    const asig: number[] = [];
+    const suma = [0, 0, 0];
+    let k = n;
+    for (let i = 0; i < columnas.length; i++) { const c = k % 3; k = Math.floor(k / 3); asig.push(c); suma[c] += altos[i] + 24; }
+    const max = Math.max(...suma), dif = max - Math.min(...suma);
+    if (max < mejorMax || (max === mejorMax && dif < mejorDif)) { mejorMax = max; mejorDif = dif; mejor = asig; }
+  }
+}
+// las columnas se ordenan por su primera guía, así "Espresso" queda arriba a la izquierda
+const cols = [0, 1, 2]
+  .map((c) => ({ items: columnas.map((g, i) => ({ g, i })).filter((x) => mejor[x.i] === c) }))
+  .filter((c) => c.items.length)
+  .sort((a, b) => a.items[0].i - b.items[0].i);
 const anchas = guias.filter((g) => g.ancho);
 const marquesina = [...lineas, ...lineas];
 ---
@@ -102,36 +127,27 @@ const marquesina = [...lineas, ...lineas];
           <div><div class="eb">Guías</div><h2 style="font:400 clamp(40px,4.6vw,56px)/1 var(--serif);margin-top:6px;letter-spacing:-.01em;text-transform:none;color:var(--ink);padding:0">Guías <em>cortas.</em></h2></div>
           <p style="font-size:14px;color:var(--body);max-width:40ch">Recetas simples para sacarle el jugo a cada producto. Tocá el producto para ver su ficha.</p>
         </div>
-        <p class="swp">Deslizá para ver las {guias.length} guías →</p>
+        <p class="gtip">Tocá una guía para ver los pasos.</p>
         <div class="gds">
           <div class="gcols">
-            {columnas.map((g) => (
-              <article class="gd">
-                <div class="hd"><div class="eb">{g.etiqueta}</div><h3>{g.titulo} <em>{g.tituloItalica}</em></h3>{g.nota && <p class="nt">{g.nota}</p>}</div>
-                <ol>
-                  {g.pasos.map((s) => <li>{s}</li>)}
-                  {g.tabla.length > 0 && <li><div>{g.tablaTitulo}<span class="mk">{g.tabla.map((f) => <span><b>{f.si_mide}</b>{f.entonces}</span>)}</span></div></li>}
-                </ol>
-                {g.productos.length > 0 && (
-                  <div class:list={["us", { c2: g.productos.length > 3 }]}><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
-                )}
-              </article>
-            ))}
+            {cols.map((c) => <div class="gcol">{c.items.map(({ g, i }) => <Guia guia={g} orden={i} />)}</div>)}
           </div>
-          {anchas.map((g) => (
-            <article class="gd wide">
-              <div class="hd"><div class="eb">{g.etiqueta}</div><h3>{g.titulo} <em>{g.tituloItalica}</em></h3>{g.nota && <p class="nt">{g.nota}</p>}</div>
-              <ol>
-                {g.pasos.map((s) => <li>{s}</li>)}
-                {g.tabla.length > 0 && <li><div>{g.tablaTitulo}<span class="mk">{g.tabla.map((f) => <span><b>{f.si_mide}</b>{f.entonces}</span>)}</span></div></li>}
-              </ol>
-              {g.productos.length > 0 && (
-                <div class:list={["us", { c2: g.productos.length > 3 }]}><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
-              )}
-            </article>
-          ))}
+          {anchas.map((g, i) => <Guia guia={g} orden={columnas.length + i} />)}
         </div>
       </div>
+      <script is:inline>
+        // Celular: las guías arrancan cerradas y se abren al tocarlas. Computadora: siempre abiertas.
+        (function () {
+          var m = matchMedia("(max-width:760px)");
+          var ds = document.querySelectorAll("#guias details.gd");
+          function fijar() { ds.forEach(function (d) { if (m.matches) d.removeAttribute("open"); else d.setAttribute("open", ""); }); }
+          fijar();
+          m.addEventListener("change", fijar);
+          document.querySelectorAll("#guias summary").forEach(function (sm) {
+            sm.addEventListener("click", function (e) { if (!m.matches) e.preventDefault(); });
+          });
+        })();
+      </script>
     </section>
   )}
 

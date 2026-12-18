@@ -1,0 +1,39 @@
+---
+// Una guía. En computadora se ve abierta; en el celular es un acordeón que se abre al tocarla.
+import type { Guia } from "../lib/guias";
+import Mini from "./Mini.astro";
+import { img } from "../lib/imagenes";
+
+interface Props {
+  guia: Guia;
+  orden?: number;
+}
+const { guia: g, orden = 0 } = Astro.props;
+const conTabla = g.tabla.length > 0;
+---
+
+<details class:list={["gd", { wide: g.ancho }]} style={`order:${orden}`} open>
+  <summary class="gs">
+    <span class="hd">
+      <span class="eb">{g.etiqueta}</span>
+      <h3>{g.titulo} <em>{g.tituloItalica}</em></h3>
+      {g.nota && <span class="nt">{g.nota}</span>}
+    </span>
+    <span class="gx" aria-hidden="true"></span>
+    {g.productos.length > 0 && (
+      <span class="gpeek" aria-hidden="true">
+        {g.productos.slice(0, 5).map((p) => <img src={img(p.imagenes[0], 200)} alt="" loading="lazy" decoding="async" width="200" height="200" />)}
+        <span>{g.pasos.length + (conTabla ? 1 : 0)} pasos</span>
+      </span>
+    )}
+  </summary>
+  <div class="gb">
+    <ol>
+      {g.pasos.map((s) => <li>{s}</li>)}
+      {conTabla && <li><div>{g.tablaTitulo}<span class="mk">{g.tabla.map((f) => <span><b>{f.si_mide}</b>{f.entonces}</span>)}</span></div></li>}
+    </ol>
+    {g.productos.length > 0 && (
+      <div class="us"><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
+    )}
+  </div>
+</details>
