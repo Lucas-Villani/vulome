@@ -435,3 +435,5 @@ a.ph{display:block}
 .links .ig{display:inline-flex;align-items:center;gap:8px;transition:color .2s}
 .links .ig svg{width:17px;height:17px;flex:none}
 .links .ig:hover{color:var(--on-ink)}
+/* Destacado de Barista: la línea de arriba del precio ya la pone la ficha corta (no doble línea) */
+.feat .fd + .buy{border-top:0;padding-top:6px}
