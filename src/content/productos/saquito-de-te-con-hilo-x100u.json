@@ -35,7 +35,7 @@
     "/images/productos/saquitos-te-05.png",
     "/images/productos/saquitos-te-06.png"
   ],
-  "destacado": false,
+  "destacado": true,
   "agotado": false,
   "oculto": false
 }
