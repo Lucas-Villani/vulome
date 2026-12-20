@@ -598,3 +598,12 @@ a.ph{display:block}
   .temps tfoot tr{padding-top:0}
   .temps tfoot td:not(.esc){display:none}
 }
+
+/* ---------- Fotos de producto enteras ----------
+   Todas las fotos de producto son cuadradas: los marcos también, así no se corta nada. */
+.ph{aspect-ratio:1/1}
+.card:hover .ph img{transform:scale(1.03)}
+.hf{align-items:start}
+.hf .ph{aspect-ratio:1/1;align-self:start}
+.mos2 .feat .ph{aspect-ratio:1/1;height:auto;min-height:0;align-self:start}
+.mini img{width:56px;height:56px}
