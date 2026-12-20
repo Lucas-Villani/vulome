@@ -48,7 +48,7 @@
     "/images/productos/Prensa francesa - 06.png",
     "/images/productos/Prensa francesa - 07.png"
   ],
-  "destacado": false,
+  "destacado": true,
   "agotado": false,
   "oculto": false
 }
