@@ -29,7 +29,7 @@
     "/images/productos/Especiero cuadrado - 05.png",
     "/images/productos/Especiero cuadrado - 06.png"
   ],
-  "destacado": true,
+  "destacado": false,
   "agotado": false,
   "oculto": false
 }
