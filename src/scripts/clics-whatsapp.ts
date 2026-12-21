@@ -9,8 +9,9 @@ document.addEventListener(
   (e) => {
     const a = (e.target as Element | null)?.closest?.('a[href*="wa.me/"]') as HTMLAnchorElement | null;
     if (!a) return;
-    // El botón flotante, en una ficha, consulta por ese producto.
-    const enFicha = a.id === "wafab" ? (document.getElementById("wa") as HTMLAnchorElement | null)?.dataset.wa : undefined;
+    // El botón flotante, en una ficha (con o sin stock), cuenta para ese producto.
+    const ficha = location.pathname.match(/^\/producto\/([^/]+)\/?$/);
+    const enFicha = a.id === "wafab" && ficha ? `producto/${ficha[1]}` : undefined;
     const origen = (enFicha || a.dataset.wa || "otro").replace(/[^a-z0-9/-]/gi, "").replace(/^\/+|\/+$/g, "");
     try {
       history.pushState(history.state, "", `/whatsapp/${origen}/`);
