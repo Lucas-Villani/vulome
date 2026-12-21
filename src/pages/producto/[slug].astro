@@ -95,7 +95,7 @@ const descSeo = (p.agotado
             <div class="cta2"><p class="stock">Por ahora no tenemos stock. Volvé a mirar pronto o escribinos para saber cuándo llega.</p><a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a></div>
           ) : (
             <div class="cta2">
-              <a class="btn dark wa" id="wa" href={waIni} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
+              <a class="btn dark wa" id="wa" href={waIni} data-wa={`producto/${p.slug}`} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               <a class="back" href={linea ? `/#${linea.id}` : "/"}>← Volver al catálogo</a>
             </div>
           )}

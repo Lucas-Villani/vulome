@@ -73,7 +73,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
               <span class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</span>
               <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
                 <a href={urlProducto(destacado)} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
-                <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
+                <a class="btn dark wa" href={d.wa} data-wa={`destacado/${destacado.slug}`} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               </span>
             </div>
           </div>
@@ -85,7 +85,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
             </div>
           )}
           <h3>Kits de <em>Barismo.</em></h3><p>Balanza, tamper, distribuidor y más, en una sola caja. Escribinos y te avisamos cuando lleguen.</p>
-          <a class="btn light wa" href={kitWa} target="_blank" rel="noopener"><IconoWa />Avisame por WhatsApp</a>
+          <a class="btn light wa" href={kitWa} data-wa="kits" target="_blank" rel="noopener"><IconoWa />Avisame por WhatsApp</a>
         </div>
       </div>
     )}
@@ -103,7 +103,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
           <div>
             <div class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</div>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-              <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
+              <a class="btn dark wa" href={d.wa} data-wa={`destacado/${destacado.slug}`} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               <a href={urlProducto(destacado)} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
             </div>
           </div>

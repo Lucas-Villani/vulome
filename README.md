@@ -76,3 +76,8 @@ Desde la raíz del proyecto:
 - **Vista previa al compartir:** título, descripción e imagen para WhatsApp, Instagram, Facebook y X. El inicio usa `public/og-vulome.jpg`; cada ficha, un JPG de su foto principal que genera `scripts/optimizar-imagenes.mjs`.
 - **Guías con página propia:** cada guía tiene su dirección (`/guias/<nombre>/`) y hay un índice en `/guias/`. En el CMS, cada guía suma "Título de su página y para Google" (la pregunta que busca la gente), "Descripción para Google", "Introducción" y "Consejos". En el inicio y en Barista siguen las versiones cortas, con un enlace a la completa; las fichas enlazan a las guías que usan ese producto.
 - **Datos para Google** (`src/lib/seo.ts`): la tienda (nombre, logo, teléfono, Instagram) en el inicio, y en cada ficha el producto con precio, stock y fotos, más la ruta Catálogo › Línea › Producto.
+
+## Estadísticas (Cloudflare Web Analytics)
+
+- Se activan en Cloudflare: Workers & Pages → vulome → Metrics. Cloudflare agrega solo su script en cada publicación.
+- **Clics en WhatsApp:** `src/scripts/clics-whatsapp.ts` registra cada clic como una visita a una página virtual `/whatsapp/<origen>/`, que aparece en las estadísticas junto a las demás páginas. Origen según el botón (`data-wa`): `producto/<ficha>` (botón y flotante en la ficha), `destacado/<ficha>`, `guia/<guía>`, `kits`, `menu`, `contacto`, `flotante`. Esas direcciones no existen: `_redirects` las manda al inicio y `robots.txt` las excluye.

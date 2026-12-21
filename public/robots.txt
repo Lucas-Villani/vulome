@@ -1,5 +1,6 @@
 # Todos los buscadores pueden leer el sitio.
 User-agent: *
 Allow: /
+Disallow: /whatsapp/
 
 Sitemap: https://vulome.com.ar/sitemap.xml

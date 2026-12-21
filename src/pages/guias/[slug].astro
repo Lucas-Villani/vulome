@@ -67,7 +67,7 @@ const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Tengo una consu
             <h2 class="eb" id="g-usas">{g.productosTitulo}</h2>
             <div class="gpl">{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
             <p>¿Dudas con la guía o con algún producto?</p>
-            <a class="btn dark wa" href={wa} target="_blank" rel="noopener"><IconoWa />Escribinos por WhatsApp</a>
+            <a class="btn dark wa" href={wa} data-wa={`guia/${g.slug}`} target="_blank" rel="noopener"><IconoWa />Escribinos por WhatsApp</a>
           </div>
         </aside>
       )}

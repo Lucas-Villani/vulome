@@ -18,14 +18,14 @@ const links = [
     <a class="logo" href="/"><span class="v" aria-hidden="true">V</span><span class="d" aria-hidden="true"></span><span class="w">VULOME</span><span class="vh">, ir al inicio</span></a>
     <nav class="nav" aria-label="Principal">
       {links.map((l) => <a class="l" href={l.href}>{l.texto}</a>)}
-      <a class="btn light sm" href={wa} target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn light sm" href={wa} data-wa="menu" target="_blank" rel="noopener">WhatsApp</a>
     </nav>
     <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav"><i aria-hidden="true"><b></b><b></b></i><span>Menú</span></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Menú" hidden>
     <div class="wrap">
       {links.map((l) => <a href={l.href}>{l.texto}</a>)}
-      <a class="btn light wa" href={wa} target="_blank" rel="noopener"><IconoWa />Escribinos por WhatsApp</a>
+      <a class="btn light wa" href={wa} data-wa="menu" target="_blank" rel="noopener"><IconoWa />Escribinos por WhatsApp</a>
     </div>
   </nav>
 </header>

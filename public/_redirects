@@ -1,6 +1,9 @@
 # Direcciones viejas que pasan a las nuevas (Cloudflare Pages lee este archivo)
 
 # Productos que cambiaron de dirección en el rediseño
+# Direcciones virtuales que solo usan las estadísticas de clics en WhatsApp
+/whatsapp/* / 302
+
 /producto/balanza-cafe-barista-essential /producto/balanza-para-cafe-barista-essentials/ 301
 /producto/balanza-cafe-barista-essential/ /producto/balanza-para-cafe-barista-essentials/ 301
 /producto/jarra-lechera-latte-350 /producto/tamper-cafe-autonivelante-calibrado/ 301
