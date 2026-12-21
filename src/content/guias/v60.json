@@ -3,11 +3,20 @@
   "etiqueta": "3 minutos · 1 taza",
   "titulo": "V60",
   "titulo_italica": "en 4 pasos.",
+  "pregunta": "Cómo preparar café en V60",
+  "descripcion_seo": "Receta de café de filtro en V60: 15 g de café molido medio, 250 g de agua a 92 °C y unos 3 minutos. Con filtros Hario V60 02 y balanza.",
+  "intro": "El V60 es un método de filtro que da un café limpio y aromático. La receta base usa 15 g de café para 250 g de agua y tarda unos 3 minutos en total. Pesar el café y el agua es lo que hace que salga igual todos los días.",
   "pasos": [
     "Doblá la costura del filtro, ponelo en el dripper y enjuagalo con agua caliente.",
     "Agregá 15 g de café molido medio y poné la balanza en cero.",
     "Vertí 40 g de agua a 92 °C y esperá 30 segundos.",
     "Completá hasta 250 g con vertidos lentos y en círculos."
+  ],
+  "consejos": [
+    "Enjuagar el filtro con agua caliente le saca el gusto a papel y calienta el dripper.",
+    "Los primeros 30 segundos dejan salir el gas del café recién molido: por eso se infla.",
+    "Si el agua tarda más de 4 minutos en bajar, molé más grueso; si baja muy rápido, más fino.",
+    "Vertí en círculos, del centro hacia afuera, sin tirar agua directo sobre el papel."
   ],
   "productos": [
     "src/content/productos/filtro-hario-v02.json",

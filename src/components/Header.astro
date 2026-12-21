@@ -7,7 +7,7 @@ import { lineas } from "../lib/categorias";
 const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quería hacer una consulta.`);
 const links = [
   ...lineas.map((l) => ({ href: `/#${l.id}`, texto: l.nombre })),
-  { href: "/#guias", texto: "Guías" },
+  { href: "/guias/", texto: "Guías" },
   { href: "/#nosotros", texto: "Nosotros" },
   { href: "/#contacto", texto: "Contacto" },
 ];

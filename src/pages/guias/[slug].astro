@@ -1,0 +1,91 @@
+---
+// Página de una guía: /guias/<nombre>/
+import Layout from "../../layouts/Layout.astro";
+import Mini from "../../components/Mini.astro";
+import IconoWa from "../../components/IconoWa.astro";
+import { guias, urlGuia, tituloGuia } from "../../lib/guias";
+import { imgVistaPrevia, img } from "../../lib/imagenes";
+import { textoFoto } from "../../lib/productos";
+import { linkWhatsapp } from "../../lib/utils";
+import { datosGuia } from "../../lib/seo";
+import sitio from "../../data/sitio.json";
+
+export function getStaticPaths() {
+  return guias.map((g) => ({ params: { slug: g.slug }, props: { guia: g } }));
+}
+const { guia: g } = Astro.props;
+const titulo = tituloGuia(g);
+const desc = g.descripcionSeo || g.intro || `${g.titulo} ${g.tituloItalica}: ${g.pasos[0] ?? ""}`;
+const foto = g.productos[0]?.imagenes[0];
+const otras = guias.filter((x) => x.id !== g.id);
+const wa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Tengo una consulta sobre la guía "${titulo}"`);
+---
+
+<Layout
+  title={`${titulo} | Guía ${sitio.nombre}`}
+  description={desc}
+  ruta={urlGuia(g)}
+  image={foto ? imgVistaPrevia(foto) : undefined}
+  imageAlt={g.productos[0] ? textoFoto(g.productos[0]) : undefined}
+  imageSize={foto ? [1200, 1200] : undefined}
+  datos={datosGuia(g)}
+>
+  <article class="gpag">
+    <header class="wrap gph">
+      <nav class="crumbs" aria-label="Ubicación"><a href="/">Catálogo</a><span>/</span><a href="/guias/">Guías</a><span>/</span><b>{g.titulo} {g.tituloItalica}</b></nav>
+      <div class="eb">Guía · {g.etiqueta}</div>
+      <h1>{titulo}</h1>
+      {g.intro && <p class="ld">{g.intro}</p>}
+      {g.nota && <p class="nt">{g.nota}</p>}
+    </header>
+
+    <div class="wrap gpb">
+      <div class="gpm">
+        <section aria-labelledby="g-pasos">
+          <h2 id="g-pasos">Paso a paso</h2>
+          <ol class="gps">{g.pasos.map((s) => <li>{s}</li>)}</ol>
+          {g.tabla.length > 0 && (
+            <div class="gpt">
+              <h3>{g.tablaTitulo || "Resultado"}</h3>
+              <table>
+                <tbody>{g.tabla.map((f) => <tr><th scope="row">{f.si_mide}</th><td>{f.entonces}</td></tr>)}</tbody>
+              </table>
+            </div>
+          )}
+        </section>
+        {g.consejos.length > 0 && (
+          <section aria-labelledby="g-consejos">
+            <h2 id="g-consejos">Consejos</h2>
+            <ul class="gpc">{g.consejos.map((c) => <li>{c}</li>)}</ul>
+          </section>
+        )}
+      </div>
+
+      {g.productos.length > 0 && (
+        <aside class="gpa" aria-labelledby="g-usas">
+          <div class="in">
+            <h2 class="eb" id="g-usas">{g.productosTitulo}</h2>
+            <div class="gpl">{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
+            <p>¿Dudas con la guía o con algún producto?</p>
+            <a class="btn dark wa" href={wa} target="_blank" rel="noopener"><IconoWa />Escribinos por WhatsApp</a>
+          </div>
+        </aside>
+      )}
+    </div>
+
+    <section class="wrap gpo" aria-labelledby="g-mas">
+      <h2 id="g-mas">Más <em>guías</em></h2>
+      <div class="gpo-g">
+        {otras.map((o) => (
+          <a class="gpo-c" href={urlGuia(o)}>
+            <span class="eb">{o.etiqueta}</span>
+            <span class="t">{o.titulo} <em>{o.tituloItalica}</em></span>
+            {o.pregunta && <span class="q">{o.pregunta}</span>}
+            <span class="th" aria-hidden="true">{o.productos.slice(0, 3).map((p) => <img src={img(p.imagenes[0], 200)} alt="" loading="lazy" decoding="async" width="200" height="200" />)}</span>
+            <span class="ar">Leer la guía →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+</Layout>

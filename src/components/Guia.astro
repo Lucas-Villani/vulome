@@ -3,7 +3,7 @@
 import type { Guia } from "../lib/guias";
 import Mini from "./Mini.astro";
 import { img } from "../lib/imagenes";
-import { anclaGuia } from "../lib/guias";
+import { anclaGuia, urlGuia } from "../lib/guias";
 
 interface Props {
   guia: Guia;
@@ -36,5 +36,6 @@ const conTabla = g.tabla.length > 0;
     {g.productos.length > 0 && (
       <div class="us"><div class="eb">{g.productosTitulo}</div>{g.productos.map((p) => <Mini producto={p} clase="gm" />)}</div>
     )}
+    <a class="gmas" href={urlGuia(g)}>Leer la guía completa, con consejos <span aria-hidden="true">→</span></a>
   </div>
 </details>

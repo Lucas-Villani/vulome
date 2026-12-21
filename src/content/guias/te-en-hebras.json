@@ -3,12 +3,21 @@
   "etiqueta": "2 a 7 minutos · 1 taza",
   "titulo": "Té en hebras,",
   "titulo_italica": "bien hecho.",
+  "pregunta": "Cómo preparar té en hebras",
+  "descripcion_seo": "Cuánto té usar, a qué temperatura y cuánto tiempo según el tipo: verde, blanco, negro o hierbas. Guía para preparar té en hebras con infusor.",
+  "intro": "Cada té tiene su temperatura y su tiempo. Los verdes y blancos se queman con agua hirviendo y quedan amargos; los negros y las hierbas, en cambio, necesitan agua más caliente para soltar todo el sabor. Con un infusor sacás las hebras justo a tiempo.",
   "pasos": [
     "Cargá el infusor con 1 cucharadita de té (2 a 3 g) por taza. Para hojas grandes, usá el doble oreja: tiene más lugar para que se abran.",
     "Té verde o blanco: agua a 75–80 °C, de 2 a 3 minutos.",
     "Té negro: agua a 90–95 °C, de 3 a 5 minutos.",
     "Hierbas y blends frutales: agua recién hervida, de 5 a 7 minutos.",
     "Retirá el infusor a tiempo: si se pasa, el té amarga."
+  ],
+  "consejos": [
+    "Para el té verde y el blanco sirve el agua del mate: apagá la pava cuando empieza a hacer ruido, antes de que hierva.",
+    "Dejá lugar para que las hojas se abran: si el infusor queda apretado, el té sale más flojo.",
+    "Las hebras de buena calidad se pueden usar dos o tres veces: en cada infusión sumá un minuto.",
+    "Enjuagá el infusor con agua caliente apenas lo usás, así no quedan restos ni olores."
   ],
   "productos": [
     "src/content/productos/infusor-doble-oreja.json",

@@ -4,6 +4,7 @@ import type { APIRoute } from "astro";
 import { productos, urlProducto, textoFoto } from "../lib/productos";
 import { img } from "../lib/imagenes";
 import { SITIO } from "../lib/seo";
+import { guias, urlGuia } from "../lib/guias";
 
 const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const abs = (u: string) => new URL(u, SITIO + "/").href;
@@ -11,6 +12,8 @@ const abs = (u: string) => new URL(u, SITIO + "/").href;
 export const GET: APIRoute = () => {
   const urls = [
     `  <url>\n    <loc>${SITIO}/</loc>\n  </url>`,
+    `  <url>\n    <loc>${SITIO}/guias/</loc>\n  </url>`,
+    ...guias.map((g) => `  <url>\n    <loc>${esc(abs(urlGuia(g)))}</loc>\n  </url>`),
     ...productos.map((p) => {
       const fotos = p.imagenes
         .map((f, i) => `    <image:image>\n      <image:loc>${esc(abs(img(f, 1200)))}</image:loc>\n    </image:image>`)

@@ -139,6 +139,15 @@ content:
       - name: titulo_italica
         label: Continuación del título en cursiva (ej. en casa.)
         type: string
+      - name: pregunta
+        label: Título de su página y para Google (la pregunta que busca la gente, ej. Cómo hacer un espresso en casa)
+        type: string
+      - name: descripcion_seo
+        label: Descripción para Google (1 o 2 oraciones, hasta 155 letras)
+        type: text
+      - name: intro
+        label: Introducción de su página (qué se logra y por qué funciona)
+        type: text
       - name: etiqueta
         label: Etiqueta de arriba (ej. 25 a 30 segundos · 1 espresso doble)
         type: string
@@ -147,6 +156,10 @@ content:
         type: text
       - name: pasos
         label: Pasos (uno por renglón)
+        type: string
+        list: true
+      - name: consejos
+        label: Consejos (uno por renglón; ej. qué hacer si sale amargo)
         type: string
         list: true
       - name: tabla_titulo

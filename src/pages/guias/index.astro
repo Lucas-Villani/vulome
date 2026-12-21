@@ -1,0 +1,59 @@
+---
+// Todas las guías: /guias/
+import Layout from "../../layouts/Layout.astro";
+import { guias, urlGuia } from "../../lib/guias";
+import { img } from "../../lib/imagenes";
+import { SITIO, ID_TIENDA } from "../../lib/seo";
+import sitio from "../../data/sitio.json";
+
+const datos = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": `${SITIO}/guias/#pagina`,
+      url: `${SITIO}/guias/`,
+      name: "Guías de café y té",
+      inLanguage: "es-AR",
+      publisher: { "@id": ID_TIENDA },
+      hasPart: guias.map((g) => ({ "@type": "Article", headline: g.pregunta || `${g.titulo} ${g.tituloItalica}`, url: `${SITIO}${urlGuia(g)}` })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Catálogo", item: `${SITIO}/` },
+        { "@type": "ListItem", position: 2, name: "Guías" },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={`Guías de café y té: recetas paso a paso | ${sitio.nombre}`}
+  description="Cómo hacer espresso, V60, prensa francesa y leche cremosa; cómo preparar té en hebras y té frío, y cómo medir tu portafiltro. Paso a paso y con consejos."
+  ruta="/guias/"
+  datos={datos}
+>
+  <div class="gpag">
+    <header class="wrap gph">
+      <nav class="crumbs" aria-label="Ubicación"><a href="/">Catálogo</a><span>/</span><b>Guías</b></nav>
+      <div class="eb">{guias.length} guías</div>
+      <h1>Guías de café <em>y té.</em></h1>
+      <p class="ld">Recetas y medidas para preparar café y té en casa, paso a paso, con consejos para cuando algo no sale y los productos que usás en cada una.</p>
+    </header>
+    <section class="wrap gpo" aria-label="Todas las guías">
+      <div class="gpo-g">
+        {guias.map((o) => (
+          <a class="gpo-c" href={urlGuia(o)}>
+            <span class="eb">{o.etiqueta}</span>
+            <h2 class="t">{o.titulo} <em>{o.tituloItalica}</em></h2>
+            {o.pregunta && <span class="q">{o.pregunta}</span>}
+            <span class="th" aria-hidden="true">{o.productos.slice(0, 3).map((p) => <img src={img(p.imagenes[0], 200)} alt="" loading="lazy" decoding="async" width="200" height="200" />)}</span>
+            <span class="ar">Leer la guía →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Layout>

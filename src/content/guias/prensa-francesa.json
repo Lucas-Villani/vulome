@@ -3,11 +3,20 @@
   "etiqueta": "4 minutos · hasta 4 tazas",
   "titulo": "Prensa",
   "titulo_italica": "francesa.",
+  "pregunta": "Cómo usar una prensa francesa",
+  "descripcion_seo": "Cómo hacer café en prensa francesa: 1 cucharada de café molido grueso por taza, agua a 90–95 °C y 4 minutos de espera. Paso a paso.",
+  "intro": "La prensa francesa deja el café en contacto con el agua unos minutos y después lo separa con un filtro de malla. Da un café con mucho cuerpo y es de los métodos más fáciles: no hace falta técnica, solo respetar la molienda, la temperatura y el tiempo.",
   "pasos": [
     "Precalentá la prensa con agua caliente y vaciala.",
     "Agregá 1 cucharada de café molido grueso por taza.",
     "Volcá agua a 90–95 °C, tapá con el émbolo arriba y esperá 4 minutos.",
     "Bajá el émbolo despacio hasta el fondo y serví."
+  ],
+  "consejos": [
+    "Usá molienda gruesa, parecida a la sal gruesa: si es fina, el filtro se tapa y el café sale barroso.",
+    "No uses agua hirviendo: después de que hierva, esperá unos 30 segundos.",
+    "Serví todo apenas bajás el émbolo: si queda en la prensa, se sigue extrayendo y amarga.",
+    "Para ser más preciso, pesá unos 7 g de café por cada taza de 120 ml."
   ],
   "productos": [
     "src/content/productos/cafetera-doble-vidrio.json",

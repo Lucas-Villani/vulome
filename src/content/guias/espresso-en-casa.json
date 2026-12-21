@@ -3,12 +3,21 @@
   "etiqueta": "25 a 30 segundos · 1 espresso doble",
   "titulo": "Espresso",
   "titulo_italica": "en casa.",
+  "pregunta": "Cómo hacer un espresso en casa",
+  "descripcion_seo": "Receta paso a paso para un espresso doble en casa: 18 g de café, 36 g de bebida en 25 a 30 segundos. Con balanza, WDT, distribuidor y tamper.",
+  "intro": "Un buen espresso depende de tres números: cuánto café ponés, cuánta bebida sacás y cuánto tarda. La receta de partida es 18 g de café molido para 36 g de espresso, en 25 a 30 segundos. Con la balanza medís los dos pesos, y con el WDT, el distribuidor y el tamper armás una cama de café pareja para que el agua pase igual por todos lados.",
   "pasos": [
     "Poné el portafiltro sobre la balanza, llevala a cero y cargá 18 g de café molido fino (de 14 a 16 g si es de 51 mm).",
     "Pasá el WDT en círculos chicos hasta desarmar todos los grumos.",
     "Apoyalo en el tamping mat, nivelá con un giro del distribuidor y compactá con el tamper bien derecho.",
     "Colocá el portafiltro en la cafetera y poné la taza sobre la balanza en cero.",
     "Cortá la extracción cuando la balanza marque 36 g, entre los 25 y 30 segundos."
+  ],
+  "consejos": [
+    "Si sale amargo o tarda más de 30 segundos, molé un poco más grueso.",
+    "Si sale ácido, aguado o tarda menos de 25 segundos, molé un poco más fino.",
+    "Cambiá una sola cosa por vez, empezando por la molienda, y anotá cómo salió: así encontrás tu punto más rápido.",
+    "En portafiltros de 51 mm usá de 14 a 16 g de café y sacá el doble de bebida: de 28 a 32 g."
   ],
   "productos": [
     "src/content/productos/balanza-para-cafe-barista-essentials.json",

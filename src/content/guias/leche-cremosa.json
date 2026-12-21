@@ -3,12 +3,21 @@
   "etiqueta": "1 minuto · 1 cappuccino",
   "titulo": "Leche",
   "titulo_italica": "cremosa.",
+  "pregunta": "Cómo texturizar leche para un cappuccino",
+  "descripcion_seo": "Cómo lograr leche cremosa con el vaporizador de tu cafetera: cuánta leche usar, cuánto aire meterle y a qué temperatura cortar. Lista en 1 minuto.",
+  "intro": "La leche cremosa se hace en dos momentos: primero entra un poco de aire, que forma la espuma, y después la leche gira para mezclarla y dejarla lisa y brillante. Empezá siempre con la leche y la lechera frías: te dan más tiempo para trabajarla antes de que se caliente.",
   "pasos": [
     "Llená la lechera con leche fría hasta donde empieza el pico.",
     "Purgá el vaporizador y sumergí la punta apenas debajo de la superficie.",
     "Abrí el vapor y dejá entrar aire unos segundos, hasta que la leche crezca un tercio.",
     "Hundí un poco la punta para que la leche gire sin aire, hasta que esté bien caliente al tacto (60 a 65 °C).",
     "Golpeá la lechera suave contra la mesada, girala y servila sobre el espresso."
+  ],
+  "consejos": [
+    "Si se forman burbujas grandes, la punta quedó muy afuera: sumergila un poco más.",
+    "Si la leche no crece, la punta está muy hundida: subila hasta escuchar un siseo suave.",
+    "No pases los 65 °C: la leche pierde dulzor. Cuando la lechera ya no se puede tocar, está lista.",
+    "Para empezar, la leche entera es la más fácil de texturizar."
   ],
   "productos": [
     "src/content/productos/jarra-lechera-pitcher-para-barista.json",

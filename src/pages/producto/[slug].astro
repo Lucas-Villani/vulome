@@ -4,7 +4,7 @@ import Layout from "../../layouts/Layout.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
 import { productos, medidasConPrecio, resumenCorto, datosTecnicos, urlProducto, textoFoto, precioCorto } from "../../lib/productos";
 import { datosProducto } from "../../lib/seo";
-import { guiaDeCompra, anclaGuia } from "../../lib/guias";
+import { guiaDeCompra, guiasConProducto, urlGuia, tituloGuia } from "../../lib/guias";
 import { lineaDe } from "../../lib/categorias";
 import { formatearPrecio, linkWhatsapp } from "../../lib/utils";
 import { img, imgVistaPrevia } from "../../lib/imagenes";
@@ -19,6 +19,7 @@ const linea = lineaDe(p);
 const fotos = p.imagenes;
 const medidas = medidasConPrecio(p);
 const guiaCompra = guiaDeCompra(p.slug);
+const guiasProd = guiasConProducto(p.slug).filter((g) => g !== guiaCompra);
 const precioIni = medidas.length ? medidas[0].precio : p.precio;
 const etiquetaMedida = medidas.some((m) => /ml|\bl\b/i.test(m.medida)) ? "Capacidad" : "Medida";
 
@@ -87,7 +88,7 @@ const descSeo = (p.agotado
               <div class="row" id="vars">
                 {variantes.map((v, i) => <button class="chip" aria-pressed={i === 0 ? "true" : "false"} data-precio={v.precio} data-wa={v.wa}>{v.medida}</button>)}
               </div>
-              {guiaCompra && <a class="gq" href={`/#${anclaGuia(guiaCompra)}`}>¿No sabés tu medida? {guiaCompra.tituloItalica.replace(/\.$/, "") || guiaCompra.titulo} →</a>}
+              {guiaCompra && <a class="gq" href={urlGuia(guiaCompra)}>¿No sabés tu medida? {guiaCompra.tituloItalica.replace(/\.$/, "") || guiaCompra.titulo} →</a>}
             </div>
           )}
           {p.agotado ? (
@@ -101,6 +102,9 @@ const descSeo = (p.agotado
           {parrafos.length > 0 && <div class="desc" style="display:grid;gap:12px">{parrafos.map((t) => <p>{t}</p>)}</div>}
           {datos.length > 0 && (
             <div class="specs"><h2>Datos técnicos</h2><dl>{datos.map((d) => <div class="r"><dt>{d.dato}</dt><dd>{d.valor}</dd></div>)}</dl></div>
+          )}
+          {guiasProd.length > 0 && (
+            <div class="pgs"><h2>Guías con este producto</h2>{guiasProd.map((g) => <a href={urlGuia(g)}><span>{tituloGuia(g)}</span><span class="eb">{g.etiqueta}</span><span aria-hidden="true">→</span></a>)}</div>
           )}
           {p.pasos.length > 0 && (
             <div class="how"><h2>Cómo se usa</h2><ol>{p.pasos.map((s) => <li>{s}</li>)}</ol></div>

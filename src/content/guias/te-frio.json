@@ -3,11 +3,20 @@
   "etiqueta": "6 a 8 horas en la heladera",
   "titulo": "Té",
   "titulo_italica": "frío.",
+  "pregunta": "Cómo hacer té frío en la heladera",
+  "descripcion_seo": "Té frío sin hervir agua: 2 cucharaditas de té en hebras por cada 500 ml de agua fría, de 6 a 8 horas en la heladera. Más suave y nada amargo.",
+  "intro": "El té frío se prepara sin calor: las hebras se infusionan en agua fría durante varias horas. Sale más suave, más dulce y sin amargor, porque el agua fría extrae menos taninos. Es ideal para tener una jarra lista en la heladera en verano.",
   "pasos": [
     "Cargá el infusor con 2 cucharaditas de té en hebras por cada 500 ml.",
     "Sumergilo en la jarra con agua fría y tapala.",
     "Dejala en la heladera entre 6 y 8 horas.",
     "Retirá el infusor y serví con hielo."
+  ],
+  "consejos": [
+    "Funciona con casi cualquier té: verde, negro, frutales o hierbas como menta y cedrón.",
+    "No lo dejes más de 12 horas con las hebras: empieza a amargar.",
+    "Para endulzar, usá miel disuelta o almíbar: el azúcar cuesta disolverse en frío.",
+    "Tapado en la heladera, tomalo dentro de los 2 días."
   ],
   "productos": [
     "src/content/productos/infusor-mallado.json",

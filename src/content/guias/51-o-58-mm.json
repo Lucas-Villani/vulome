@@ -4,10 +4,18 @@
   "etiqueta": "Antes de comprar",
   "titulo": "¿51 o 58 mm?",
   "titulo_italica": "Medí tu portafiltro.",
+  "pregunta": "¿Mi portafiltro es de 51 o 58 mm? Cómo medirlo",
+  "descripcion_seo": "Cómo saber la medida de tu portafiltro antes de comprar un tamper, un distribuidor o un WDT: qué medir, con qué y cómo leer el resultado.",
+  "intro": "El tamper, el distribuidor y el WDT tienen que coincidir con el diámetro de la canasta de tu portafiltro: si son más chicos, quedan bordes sin compactar, y si son más grandes, no entran. Las dos medidas más comunes son 51 mm, en muchas cafeteras hogareñas, y 58 mm, en las de uso profesional.",
   "nota": "Muchas cafeteras hogareñas usan 51 mm y las de uso profesional, 58 mm. La medida también suele figurar en el manual de tu cafetera.",
   "pasos": [
     "Sacá el filtro del portafiltro: la canasta de metal donde va el café.",
     "Apoyá una regla sobre el borde y medí el diámetro de adentro, de lado a lado."
+  ],
+  "consejos": [
+    "Medí la canasta por dentro, no el borde de afuera del portafiltro.",
+    "Si tenés la caja o el manual de la cafetera, la medida suele figurar en las especificaciones.",
+    "Algunas cafeteras usan 53 o 54 mm: en ese caso escribinos y vemos qué te sirve."
   ],
   "tabla_titulo": "Buscá lo que te dio:",
   "tabla": [

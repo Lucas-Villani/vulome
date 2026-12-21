@@ -3,6 +3,7 @@ import sitio from "../data/sitio.json";
 import type { Producto } from "./productos";
 import { medidasConPrecio, urlProducto, resumenCorto } from "./productos";
 import { lineaDe } from "./categorias";
+import { type Guia, urlGuia, tituloGuia } from "./guias";
 import { img } from "./imagenes";
 
 export const SITIO = "https://vulome.com.ar";
@@ -108,6 +109,38 @@ export function datosProducto(p: Producto) {
           { "@type": "ListItem", position: 1, name: "Catálogo", item: `${SITIO}/` },
           ...(linea ? [{ "@type": "ListItem", position: 2, name: linea.nombre, item: `${SITIO}/#${linea.id}` }] : []),
           { "@type": "ListItem", position: linea ? 3 : 2, name: p.nombre },
+        ],
+      },
+    ],
+  };
+}
+
+/** Guía como artículo, con la ruta Catálogo › Guías › Guía. */
+export function datosGuia(g: Guia) {
+  const url = abs(urlGuia(g));
+  const foto = g.productos[0]?.imagenes[0];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#guia`,
+        headline: tituloGuia(g),
+        description: g.descripcionSeo || g.intro || undefined,
+        url,
+        mainEntityOfPage: url,
+        inLanguage: "es-AR",
+        image: foto ? [abs(img(foto, 1200))] : undefined,
+        author: { "@id": ID_TIENDA },
+        publisher: { "@id": ID_TIENDA },
+        about: g.productos.map((p) => ({ "@type": "Product", name: p.nombre, url: abs(urlProducto(p)) })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Catálogo", item: `${SITIO}/` },
+          { "@type": "ListItem", position: 2, name: "Guías", item: `${SITIO}/guias/` },
+          { "@type": "ListItem", position: 3, name: tituloGuia(g) },
         ],
       },
     ],
