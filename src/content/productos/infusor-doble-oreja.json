@@ -29,6 +29,32 @@
     "/images/productos/Infusor doble oreja - 05.png",
     "/images/productos/Infusor doble oreja - 06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Infusor doble oreja - 01.png",
+      "texto": "Infusor de té de malla fina de acero inoxidable con dos asas laterales para apoyar sobre la taza, junto a hebras de té."
+    },
+    {
+      "foto": "/images/productos/Infusor doble oreja - 02.png",
+      "texto": "Infusor doble oreja apoyado sobre una taza de vidrio con té caliente: acero inoxidable 304 apto alimenticio, aprobado por INAL."
+    },
+    {
+      "foto": "/images/productos/Infusor doble oreja - 03.png",
+      "texto": "Infusor doble oreja vacío sobre una mesada: sus microperforaciones evitan que pasen partículas."
+    },
+    {
+      "foto": "/images/productos/Infusor doble oreja - 04.png",
+      "texto": "Manos apoyando el infusor sobre una tetera de vidrio: sus orejas laterales lo mantienen estable en tazas, vasos y teteras."
+    },
+    {
+      "foto": "/images/productos/Infusor doble oreja - 05.png",
+      "texto": "Infusor doble oreja junto a una taza y una tetera: su canasto amplio da espacio a las hebras para hidratarse bien."
+    },
+    {
+      "foto": "/images/productos/Infusor doble oreja - 06.png",
+      "texto": "Medidas del infusor doble oreja: 10 cm de ancho total con las orejas y 7 cm de alto."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

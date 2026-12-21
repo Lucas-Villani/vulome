@@ -35,6 +35,32 @@
     "/images/productos/saquitos-te-05.png",
     "/images/productos/saquitos-te-06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/saquitos-te-01.png",
+      "texto": "Saquito de té de tela blanca con cordón para cerrar, cargado con hebras de té, sobre fondo claro."
+    },
+    {
+      "foto": "/images/productos/saquitos-te-02.png",
+      "texto": "Saquito de té con hilo sobre una mesada de cocina: tela no tejida de grado alimenticio, para té, hierbas, café y especias."
+    },
+    {
+      "foto": "/images/productos/saquitos-te-03.png",
+      "texto": "Mano sosteniendo una taza de vidrio con té y el saquito adentro: retiene hasta las hebras más finas."
+    },
+    {
+      "foto": "/images/productos/saquitos-te-04.png",
+      "texto": "Cómo usar el saquito en cuatro pasos: cargar hasta 5 g de hebras, acomodar el té en el interior, cerrar tirando del hilo e infusionar."
+    },
+    {
+      "foto": "/images/productos/saquitos-te-05.png",
+      "texto": "Mano sacando el saquito de una taza de té humeante: sirve en casa, en la oficina o de viaje."
+    },
+    {
+      "foto": "/images/productos/saquitos-te-06.png",
+      "texto": "Medidas del saquito con hilo: 7 cm de alto y 5 cm de ancho, para hasta 5 g de té."
+    }
+  ],
   "destacado": true,
   "agotado": false,
   "oculto": false

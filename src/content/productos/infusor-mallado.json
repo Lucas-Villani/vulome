@@ -34,6 +34,32 @@
     "/images/productos/infusor-mallado-05.png",
     "/images/productos/infusor-mallado-06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/infusor-mallado-01.png",
+      "texto": "Infusor de té esférico de malla de acero inoxidable con cadena y gancho, junto a hebras de té negro."
+    },
+    {
+      "foto": "/images/productos/infusor-mallado-02.png",
+      "texto": "Infusor mallado sobre una mesada de cocina: acero inoxidable 304 apto alimenticio, aprobado por INAL."
+    },
+    {
+      "foto": "/images/productos/infusor-mallado-03.png",
+      "texto": "Infusor mallado dentro de una taza de vidrio con té: la malla ultrafina retiene hasta las hebras más chicas."
+    },
+    {
+      "foto": "/images/productos/infusor-mallado-04.png",
+      "texto": "Cómo usar el infusor mallado en tres pasos: cargarlo con hebras, sumergirlo en la taza apoyando la cadena en el borde y retirarlo sin gotear."
+    },
+    {
+      "foto": "/images/productos/infusor-mallado-05.png",
+      "texto": "Infusor mallado en un plato junto a una taza de té, una tetera y galletitas: reutilizable, reemplaza los saquitos."
+    },
+    {
+      "foto": "/images/productos/infusor-mallado-06.png",
+      "texto": "Medidas del infusor mallado: 4,5 cm de diámetro y 4 cm de alto."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

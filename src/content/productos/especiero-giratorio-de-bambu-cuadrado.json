@@ -29,6 +29,32 @@
     "/images/productos/Especiero cuadrado - 05.png",
     "/images/productos/Especiero cuadrado - 06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Especiero cuadrado - 01.png",
+      "texto": "Especiero giratorio cuadrado de bambú con frascos de vidrio con especias y tapas de acero, sobre una mesada de mármol en la cocina."
+    },
+    {
+      "foto": "/images/productos/Especiero cuadrado - 02.png",
+      "texto": "Especiero cuadrado vacío con sus 12 frascos de vidrio alrededor: tapa de acero y 120 ml cada uno."
+    },
+    {
+      "foto": "/images/productos/Especiero cuadrado - 03.png",
+      "texto": "Mano sacando un frasco de especias del especiero cuadrado de bambú natural."
+    },
+    {
+      "foto": "/images/productos/Especiero cuadrado - 04.png",
+      "texto": "Especiero cuadrado acostado que muestra su base giratoria negra."
+    },
+    {
+      "foto": "/images/productos/Especiero cuadrado - 05.png",
+      "texto": "Primer plano de un frasco con tapa de acero encastrado en la estructura de bambú."
+    },
+    {
+      "foto": "/images/productos/Especiero cuadrado - 06.png",
+      "texto": "Medidas del especiero cuadrado: 23,5 cm de alto y 15,5 cm de ancho."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

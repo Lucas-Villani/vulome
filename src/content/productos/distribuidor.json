@@ -55,6 +55,40 @@
     "/images/productos/Distribuidor 51mm - 07.png",
     "/images/productos/Distribuidor 51mm - 06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 01.png",
+      "texto": "Distribuidor de café de acero inoxidable con aro negro, apoyado de costado entre granos de café."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 02.png",
+      "texto": "Distribuidor de café sobre una mesada con una cafetera espresso de fondo: sus tres aletas nivelan la molienda."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 03.png",
+      "texto": "Antes y después de usar el distribuidor: café molido desparejo en el portafiltro y luego una superficie plana y nivelada."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 04.png",
+      "texto": "Distribuidor con base de 51 mm de diámetro y altura regulable, compatible con la mayoría de los portafiltros de 51 mm."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 58mm - 04.png",
+      "texto": "Distribuidor con base de 58 mm de diámetro y altura regulable, compatible con la mayoría de los portafiltros de 58 mm."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 05.png",
+      "texto": "Mano girando el distribuidor sobre un portafiltro lleno de café para ajustar la profundidad."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 07.png",
+      "texto": "Cómo usar el distribuidor en 4 pasos: cargar el portafiltro con café, regular la altura y apoyarlo, girar en sentido horario hasta nivelar y prensar con el tamper."
+    },
+    {
+      "foto": "/images/productos/Distribuidor 51mm - 06.png",
+      "texto": "Distribuidor de acero inoxidable 304 junto a un portafiltro con mango de madera: base apta para alimentos, cuerpo de aluminio anodizado."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

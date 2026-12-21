@@ -42,6 +42,36 @@
     "/images/productos/Balanza barista - 06.png",
     "/images/productos/Balanza barista - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Balanza barista - 01.png",
+      "texto": "Balanza digital negra con pantalla verde y botones de modo, tara, temporizador y encendido, junto a dos pilas AAA."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 02.png",
+      "texto": "Café de filtro preparándose sobre la balanza mientras una mano toca la pantalla: precisión de 0,1 g y temporizador de hasta 99 minutos."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 03.png",
+      "texto": "Botones de la balanza señalados: Mode para cambiar de unidad, Tara para descontar el recipiente, Start/Stop para el temporizador y On/Off con apagado automático."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 04.png",
+      "texto": "Balanza sobre una mesada de mármol rodeada de granos de café: pesa hasta 3 kg, para recetas de café y para la cocina."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 05.png",
+      "texto": "Balanza con la pantalla verde retroiluminada encendida y pad antideslizante arriba, en una cocina con granos de café."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 06.png",
+      "texto": "Medidas de la balanza: 13 cm de ancho, 20 cm de largo y 3 cm de alto."
+    },
+    {
+      "foto": "/images/productos/Balanza barista - 07.png",
+      "texto": "Balanza con dos pilas AAA incluidas, lista para usar, con apagado automático y resistente al agua."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

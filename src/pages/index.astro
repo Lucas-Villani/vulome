@@ -1,4 +1,6 @@
 ---
+import { datosTienda, DESCRIPCION_TIENDA } from "../lib/seo";
+import sitio from "../data/sitio.json";
 import Layout from "../layouts/Layout.astro";
 import Linea from "../components/Linea.astro";
 import Mini from "../components/Mini.astro";
@@ -59,11 +61,11 @@ const marcas = [70, 80, 90, 100].map((v) => ({ v, l: ((v - ESC.min) / (ESC.max -
 const guiaTe = guias.find((g) => g.id === "te-en-hebras");
 ---
 
-<Layout>
+<Layout title={`${sitio.nombre} · Bazar & Barismo — Accesorios de café, té y cocina`} description={DESCRIPCION_TIENDA} ruta="/" datos={datosTienda()}>
   <section class="ink">
     <div class="wrap hero">
       <div class="row">
-        <h1><span>Catá</span><span><em>logo</em></span></h1>
+        <h1><span>Catá</span><span><em>logo</em></span><span class="vh"> de accesorios de café, té y cocina</span></h1>
         <div class="baj">
           <div class="eb">{total} piezas / {lineas.length} líneas</div>
           <p>Objetos honestos para el ritual del café, el té y la casa. Elegí una línea para empezar.</p>
@@ -71,12 +73,12 @@ const guiaTe = guias.find((g) => g.id === "te-en-hebras");
         </div>
       </div>
     </div>
-    <div class="wrap idx" role="list">
+    <nav class="wrap idx" aria-label="Líneas del catálogo">
       {lineas.map((l, i) => {
         const [a, ...b] = l.nombre.split(" ");
         const fotos = l.productos.filter((p) => !p.agotado && p.imagenes[0]).slice(0, 3);
         return (
-          <a class="ln" role="listitem" href={`#${l.id}`}>
+          <a class="ln" href={`#${l.id}`}>
             <span class="n">{String(i + 1).padStart(2, "0")}</span>
             <span><span class="nm">{a} <b>{b.join(" ")}</b></span><span class="sub" style="display:block">{l.descripcion}</span></span>
             <span class="th" aria-hidden="true">{fotos.map((p) => <i style={`background-image:url('${img(p.imagenes[0], 200)}')`}></i>)}</span>
@@ -84,7 +86,7 @@ const guiaTe = guias.find((g) => g.id === "te-en-hebras");
           </a>
         );
       })}
-    </div>
+    </nav>
     <div class="mq" aria-label="Líneas">
       <div class="tr">
         {marquesina.map((l) => <a href={`#${l.id}`}>{l.nombre}</a>)}
@@ -94,7 +96,8 @@ const guiaTe = guias.find((g) => g.id === "te-en-hebras");
   </section>
 
   {pasos.length > 0 && (
-    <section class="ink rit" id="ritual" aria-label={`El ritual del espresso en ${pasos.length} pasos`}>
+    <section class="ink rit" id="ritual" aria-labelledby="ritual-t">
+      <h2 class="vh" id="ritual-t">El ritual del espresso en {pasos.length} pasos</h2>
       <div class="wrap stage">
         <div class="side">El ritual · Barista Essentials</div>
         <div class="chaps">
@@ -109,10 +112,10 @@ const guiaTe = guias.find((g) => g.id === "te-en-hebras");
         </div>
         <div class="scene">
           <canvas id="cv" aria-hidden="true"></canvas>
-          {pasos.map((p, i) => p.video && <video class="sv" data-step={i} data-src={p.video} data-src-m={chico(p.video)} data-poster={foto(p.video)} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
+          {pasos.map((p, i) => p.video && <video aria-hidden="true" class="sv" data-step={i} data-src={p.video} data-src-m={chico(p.video)} data-poster={foto(p.video)} muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>)}
           <img class="ghost" id="ghost" src={img(pasos[0].prod!.imagenes[0], 640)} alt="" aria-hidden="true" />
         </div>
-        <div class="dots" role="tablist" aria-label="Pasos del ritual">
+        <div class="dots" role="group" aria-label="Pasos del ritual">
           {pasos.map((p, i) => <button class:list={{ on: i === 0 }} aria-label={`Paso ${i + 1}: ${p.paso}`} data-go={i}></button>)}
         </div>
         <div class="bar"><i id="bar"></i></div>

@@ -13,3 +13,14 @@
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Las direcciones de prueba de Cloudflare (vulome.pages.dev y sus vistas previas) no aparecen en Google:
+# la única dirección pública es vulome.com.ar.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600

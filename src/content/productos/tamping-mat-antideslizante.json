@@ -30,6 +30,36 @@
     "/images/productos/tamping-mat-06.png",
     "/images/productos/tamping-mat-07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/tamping-mat-01.png",
+      "texto": "Tamping mat de silicona negra con una esquina para apoyar el portafiltro y un círculo para el tamper, junto a granos de café."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-02.png",
+      "texto": "Mano prensando café con el tamper sobre el tamping mat al borde de la mesada: el portafiltro no se desliza."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-03.png",
+      "texto": "Tamping mat visto desde arriba junto a un tamper, un portafiltro, café molido y una taza de espresso."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-04.png",
+      "texto": "Primer plano del borde del tamping mat apoyado en la mesada: silicona resistente que no se raya ni se deforma."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-05.png",
+      "texto": "Barista prensando café sobre el tamping mat en una barra de cafetería."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-06.png",
+      "texto": "Tamping mat sobre una mesada de mármol: se limpia en segundos y es apto lavavajillas."
+    },
+    {
+      "foto": "/images/productos/tamping-mat-07.png",
+      "texto": "Medidas del tamping mat: 18 × 13 cm y 3 cm de alto."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

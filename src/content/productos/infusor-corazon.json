@@ -34,5 +34,31 @@
     "/images/productos/5-9.webp",
     "/images/productos/6-9.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/1-8.webp",
+      "texto": "Infusor de té de acero inoxidable con forma de corazón, cadena y gancho, entre hojas de té."
+    },
+    {
+      "foto": "/images/productos/2-8.webp",
+      "texto": "Infusor corazón sobre una mesada con hebras de té: acero inoxidable 304, resistente e higiénico."
+    },
+    {
+      "foto": "/images/productos/3-9.webp",
+      "texto": "Infusor corazón sumergido en una taza de vidrio con té: ideal para té en hebras, hierbas e infusiones sueltas."
+    },
+    {
+      "foto": "/images/productos/4-10.webp",
+      "texto": "Infusor corazón en un platito junto a una taza de té y galletitas: pensado para el uso diario y fácil de limpiar."
+    },
+    {
+      "foto": "/images/productos/5-9.webp",
+      "texto": "Tres pasos con el infusor corazón: abrirlo y cargarlo con hebras, sumergirlo en la taza y sacarlo por la cadena."
+    },
+    {
+      "foto": "/images/productos/6-9.webp",
+      "texto": "Medidas del infusor corazón: 4,5 cm de ancho y 4,5 cm de alto."
+    }
+  ],
   "destacado": false
 }

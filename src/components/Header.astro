@@ -15,7 +15,7 @@ const links = [
 
 <header class="hdr">
   <div class="wrap">
-    <a class="logo" href="/" aria-label={`${sitio.nombre}, inicio`}><span class="v">V</span><span class="d"></span><span class="w">VULOME</span></a>
+    <a class="logo" href="/"><span class="v" aria-hidden="true">V</span><span class="d" aria-hidden="true"></span><span class="w">VULOME</span><span class="vh">, ir al inicio</span></a>
     <nav class="nav" aria-label="Principal">
       {links.map((l) => <a class="l" href={l.href}>{l.texto}</a>)}
       <a class="btn light sm" href={wa} target="_blank" rel="noopener">WhatsApp</a>

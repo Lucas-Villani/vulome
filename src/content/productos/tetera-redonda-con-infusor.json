@@ -26,6 +26,36 @@
     "/images/productos/6-1.webp",
     "/images/productos/7-1.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/1-1.webp",
+      "texto": "Tetera de vidrio redonda con infusor de acero y tapa, llena de té, entre hojas de té."
+    },
+    {
+      "foto": "/images/productos/2-1.webp",
+      "texto": "Tetera redonda con té sobre una mesada de cocina: vidrio borosilicato liviano y más resistente al calor que un vidrio común."
+    },
+    {
+      "foto": "/images/productos/3-1.webp",
+      "texto": "Infusor de acero inoxidable 304 de la tetera, para preparar té en hebras sin que pasen residuos a la bebida."
+    },
+    {
+      "foto": "/images/productos/4-1.webp",
+      "texto": "Primer plano del pico vertedor de la tetera redonda, de 950 ml de capacidad."
+    },
+    {
+      "foto": "/images/productos/5-1.webp",
+      "texto": "Primer plano del asa de vidrio amplia de la tetera redonda, para un agarre firme al servir."
+    },
+    {
+      "foto": "/images/productos/6-1.webp",
+      "texto": "Pareja desayunando con la tetera redonda, tazas de té, frutas y medialunas."
+    },
+    {
+      "foto": "/images/productos/7-1.webp",
+      "texto": "Medidas de la tetera redonda: 14 cm de alto, 12 cm de ancho e infusor de 5 cm."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

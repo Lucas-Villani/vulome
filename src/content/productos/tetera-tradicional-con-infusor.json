@@ -26,6 +26,36 @@
     "/images/productos/6-2.webp",
     "/images/productos/7-2.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/1-2.webp",
+      "texto": "Tetera de vidrio tradicional con pico largo e infusor de acero, llena de té, entre hojas de té."
+    },
+    {
+      "foto": "/images/productos/2-2.webp",
+      "texto": "Tetera tradicional con té sobre una mesada de cocina: vidrio borosilicato liviano y más resistente al calor que un vidrio común."
+    },
+    {
+      "foto": "/images/productos/3-2.webp",
+      "texto": "Infusor de acero inoxidable 304 de la tetera, para preparar té en hebras sin que pasen residuos a la bebida."
+    },
+    {
+      "foto": "/images/productos/4-2.webp",
+      "texto": "Primer plano del pico vertedor largo de la tetera tradicional, de 800 ml de capacidad."
+    },
+    {
+      "foto": "/images/productos/5-2.webp",
+      "texto": "Primer plano del asa de vidrio amplia de la tetera tradicional, para un agarre firme al servir."
+    },
+    {
+      "foto": "/images/productos/6-2.webp",
+      "texto": "Dos personas tomando té con la tetera tradicional, una medialuna y frutas en la mesa."
+    },
+    {
+      "foto": "/images/productos/7-2.webp",
+      "texto": "Medidas de la tetera tradicional: 11 cm de alto y 20 cm de largo."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

@@ -1,6 +1,6 @@
 ---
 import type { Producto } from "../lib/productos";
-import { precioCorto, resumenCorto } from "../lib/productos";
+import { precioCorto, resumenCorto, urlProducto, textoFoto } from "../lib/productos";
 import { img } from "../lib/imagenes";
 
 interface Props {
@@ -11,9 +11,9 @@ const { producto: p, reveal = true } = Astro.props;
 const precio = precioCorto(p);
 ---
 
-<a class:list={["card", { rv: reveal, agot: p.agotado }]} data-t={p.grupo} href={`/producto/${p.slug}`}>
+<a class:list={["card", { rv: reveal, agot: p.agotado }]} data-t={p.grupo} href={urlProducto(p)}>
   <div class="ph">
-    {p.imagenes[0] && <img src={img(p.imagenes[0], 640)} srcset={`${img(p.imagenes[0], 200)} 200w, ${img(p.imagenes[0], 640)} 640w`} sizes="(max-width:760px) 46vw, (max-width:1080px) 45vw, 22vw" alt={p.nombre} loading="lazy" decoding="async" width="640" height="640" />}
+    {p.imagenes[0] && <img src={img(p.imagenes[0], 640)} srcset={`${img(p.imagenes[0], 200)} 200w, ${img(p.imagenes[0], 640)} 640w`} sizes="(max-width:760px) 46vw, (max-width:1080px) 45vw, 22vw" alt={textoFoto(p)} loading="lazy" decoding="async" width="640" height="640" />}
     {p.agotado && <span class="tg">Sin stock</span>}
   </div>
   <div class="bd">

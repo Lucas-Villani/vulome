@@ -55,6 +55,40 @@
     "/images/productos/WDT Giratorio 51mm - 06.png",
     "/images/productos/WDT Giratorio 51mm - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 01.png",
+      "texto": "WDT rotativo negro con agujas de acero que salen por la base, flotando sobre fondo claro."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 02.png",
+      "texto": "Primer plano de las agujas del WDT rotativo desarmando los grumos del café molido."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 03.png",
+      "texto": "Antes y después de usar el WDT rotativo: café molido con grumos y luego distribuido de forma pareja en el portafiltro."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 04.png",
+      "texto": "WDT rotativo para portafiltros de 51 mm: 11,5 cm de alto y 7,5 cm de ancho en la base."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 58mm - 04.png",
+      "texto": "WDT rotativo para portafiltros de 58 mm: 11,5 cm de alto y 7,5 cm de ancho en la base."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 05.png",
+      "texto": "Mano girando el WDT rotativo apoyado sobre el portafiltro."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 06.png",
+      "texto": "WDT rotativo de 51 mm sobre una mesada junto a una taza y un molinillo de café."
+    },
+    {
+      "foto": "/images/productos/WDT Giratorio 51mm - 07.png",
+      "texto": "Cómo usar el WDT rotativo en 6 pasos: cargar el café, ubicar el WDT sobre el portafiltro, girar suavemente, retirarlo en forma vertical, prensar con el tamper y preparar el espresso."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

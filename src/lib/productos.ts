@@ -27,6 +27,8 @@ export interface Producto {
   resumen: string;
   descripcion: string;
   imagenes: string[];
+  /** Descripción de cada foto (texto alternativo), por foto. */
+  textosFotos: Record<string, string>;
   destacado: boolean;
   agotado: boolean;
   oculto: boolean;
@@ -56,6 +58,11 @@ export const productos: Producto[] = Object.entries(modules)
       resumen: data.resumen ?? "",
       descripcion: data.descripcion ?? "",
       imagenes,
+      textosFotos: Object.fromEntries(
+        (Array.isArray(data.descripciones_fotos) ? data.descripciones_fotos : [])
+          .filter((x: any) => x && x.foto && x.texto)
+          .map((x: any) => [x.foto, String(x.texto).trim()])
+      ),
       destacado: data.destacado ?? false,
       agotado: data.agotado ?? false,
       oculto: data.oculto ?? false,
@@ -116,4 +123,20 @@ export function datosTecnicos(p: Producto): Dato[] {
   filas.push(...p.datos);
   if (p.incluye && !ya.has("incluye")) filas.push({ dato: "Incluye", valor: p.incluye });
   return filas;
+}
+
+/** Dirección de la ficha (con barra final, que es como la sirve Cloudflare). */
+export function urlProducto(p: Producto): string {
+  return `/producto/${p.slug}/`;
+}
+
+/**
+ * Descripción de una foto para lectores de pantalla y Google: la que se cargó en el CMS
+ * ("Descripción de cada foto") o, si falta, el nombre del producto y el número de foto.
+ */
+export function textoFoto(p: Producto, i = 0): string {
+  const src = p.imagenes[i];
+  const cargado = src ? p.textosFotos[src] : "";
+  if (cargado) return cargado;
+  return i === 0 ? p.nombre : `${p.nombre}, foto ${i + 1} de ${p.imagenes.length}`;
 }

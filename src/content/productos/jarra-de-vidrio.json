@@ -37,6 +37,40 @@
     "/images/productos/jarra-vidrio-07.png",
     "/images/productos/jarra-vidrio-08.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/jarra-vidrio-01.png",
+      "texto": "Jarra de vidrio de 1,5 litros con tapa de acero, llena de limonada con rodajas de limón, menta y hielo."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-02.png",
+      "texto": "Jarra de vidrio con limonada sobre la mesada de una cocina: capacidad de 1,5 litros."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-03.png",
+      "texto": "Mano sirviendo agua en un vaso con la jarra inclinada: la tapa servidora se usa para verter sin destapar."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-04.png",
+      "texto": "Primer plano de la tapa de acero inoxidable con sello de silicona de la jarra: cierre hermético sin filtraciones."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-05.png",
+      "texto": "Primer plano del vidrio transparente de la jarra con limonada."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-06.png",
+      "texto": "La jarra de vidrio con distintas bebidas: jugo, agua, leche y limonada."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-07.png",
+      "texto": "Jarra de vidrio guardada en la puerta de una heladera abierta: su formato alto y angosto entra fácil."
+    },
+    {
+      "foto": "/images/productos/jarra-vidrio-08.png",
+      "texto": "Medidas de la jarra de vidrio: 33 cm de alto y 10 cm de ancho, 1,5 litros de capacidad."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

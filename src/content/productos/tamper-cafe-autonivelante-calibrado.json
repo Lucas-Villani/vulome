@@ -58,6 +58,44 @@
     "/images/productos/Tamper 51mm - 07.png",
     "/images/productos/Tamper 51mm - 08.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Tamper 51mm - 01.png",
+      "texto": "Tamper calibrado con mango negro y base de acero inoxidable, uno parado y otro acostado entre granos de café."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 02.png",
+      "texto": "Ilustración del resorte interno calibrado del tamper: da una presión siempre igual, sin depender de la fuerza de la mano."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 03.png",
+      "texto": "Tamper con base de 51 mm de diámetro y 87 mm de alto."
+    },
+    {
+      "foto": "/images/productos/Tamper 58mm - 03.png",
+      "texto": "Tamper con base de 58 mm de diámetro y 87 mm de alto."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 04.png",
+      "texto": "Mano presionando el tamper sobre el café molido en el portafiltro, para un prensado parejo."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 05.png",
+      "texto": "Tamper de acero inoxidable 304 sobre una mesada: base apta para alimentos, certificada por ANMAT, cuerpo de aluminio anodizado."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 06.png",
+      "texto": "Tamper junto a un portafiltro lleno de café molido y una cafetera espresso: mango ergonómico."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 07.png",
+      "texto": "Tamper sobre un tamping mat en una barra de café, con un cappuccino de fondo."
+    },
+    {
+      "foto": "/images/productos/Tamper 51mm - 08.png",
+      "texto": "Cómo usar el tamper en 6 pasos: dosificar el café en el portafiltro, nivelar con un distribuidor, apoyar el tamper derecho, presionar firme y parejo, pulir con un giro suave, y retirar y revisar la superficie."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

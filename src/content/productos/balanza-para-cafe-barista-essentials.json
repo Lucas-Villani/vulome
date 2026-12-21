@@ -38,6 +38,36 @@
     "/images/productos/Balanza - 06.png",
     "/images/productos/Balanza - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Balanza - 01.png",
+      "texto": "Balanza digital negra y plana con la pantalla de luz blanca encendida en 0.0 g, vista en diagonal."
+    },
+    {
+      "foto": "/images/productos/Balanza - 02.png",
+      "texto": "Café de filtro goteando sobre la balanza, que muestra 150 g y 0:15 en el temporizador: mide cada gramo y cada segundo."
+    },
+    {
+      "foto": "/images/productos/Balanza - 03.png",
+      "texto": "Dedo tocando el botón táctil de tara de la balanza, con la pantalla en 0.0 g."
+    },
+    {
+      "foto": "/images/productos/Balanza - 04.png",
+      "texto": "Frasco de granos de café sobre la balanza en una barra de café con molinillo y Chemex: pesa hasta 3 kg."
+    },
+    {
+      "foto": "/images/productos/Balanza - 05.png",
+      "texto": "Base de la balanza vista desde abajo, con cuatro patas de goma antideslizantes."
+    },
+    {
+      "foto": "/images/productos/Balanza - 06.png",
+      "texto": "Medidas de la balanza: 12,5 cm de ancho y 14,5 cm de largo."
+    },
+    {
+      "foto": "/images/productos/Balanza - 07.png",
+      "texto": "Lista de funciones de la balanza: sensibilidad de 0,1 g, temporizador, tara, hasta 3 kg, base antideslizante, comandos táctiles, resistencia a salpicaduras, aviso de batería baja y de sobrepeso, y apagado automático."
+    }
+  ],
   "destacado": true,
   "agotado": false,
   "oculto": false

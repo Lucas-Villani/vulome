@@ -28,6 +28,28 @@
     "/images/productos/Infusor esfera - 04.png",
     "/images/productos/Infusor esfera - 05.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Infusor esfera - 01.png",
+      "texto": "Infusor de té ovalado de acero inoxidable perforado, con cadena y gancho, entre hojas de té."
+    },
+    {
+      "foto": "/images/productos/Infusor esfera - 02.png",
+      "texto": "Infusor ovalado sobre una mesada: acero inoxidable 304 apto alimenticio, aprobado por INAL."
+    },
+    {
+      "foto": "/images/productos/Infusor esfera - 03.png",
+      "texto": "Infusor ovalado dentro de una taza blanca con té: sus microperforaciones dejan circular el agua de forma pareja."
+    },
+    {
+      "foto": "/images/productos/Infusor esfera - 04.png",
+      "texto": "Infusor ovalado en un plato con galletitas y tostadas, junto a una tetera: se abre para cargar las hebras y cierra con encastre firme."
+    },
+    {
+      "foto": "/images/productos/Infusor esfera - 05.png",
+      "texto": "Medidas del infusor ovalado: 4,5 cm de ancho y 5 cm de alto."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

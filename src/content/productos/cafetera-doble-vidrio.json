@@ -48,6 +48,36 @@
     "/images/productos/Prensa francesa - 06.png",
     "/images/productos/Prensa francesa - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Prensa francesa - 01.png",
+      "texto": "Cafetera prensa francesa de vidrio doble con café recién hecho, émbolo y tapa de acero, con granos de café alrededor."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 02.png",
+      "texto": "Prensa francesa llena de café sobre una mesada de cocina: capacidad de 1 litro, hasta 4 tazas."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 03.png",
+      "texto": "Primer plano del pico vertedor de vidrio de la prensa francesa, para servir de forma prolija."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 04.png",
+      "texto": "Mano bajando el émbolo de la prensa francesa de doble pared, al lado de una taza de vidrio doble con café."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 05.png",
+      "texto": "Prensa francesa con la tapa y el filtro de acero desarmados al lado, para limpiarla fácil."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 06.png",
+      "texto": "Primer plano del asa de vidrio transparente de la prensa francesa."
+    },
+    {
+      "foto": "/images/productos/Prensa francesa - 07.png",
+      "texto": "Cómo usar la prensa francesa en 6 pasos: precalentar con agua caliente, agregar una cucharada de café molido grueso por taza, verter agua a 90–95 °C, tapar y esperar 4 minutos, bajar el émbolo y servir."
+    }
+  ],
   "destacado": true,
   "agotado": false,
   "oculto": false

@@ -22,6 +22,36 @@
     "/images/productos/8-1.webp",
     "/images/productos/9-1.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/3-4.webp",
+      "texto": "Vaso de vidrio doble con forma de osito: con café adentro se ven la cara y las patas del oso."
+    },
+    {
+      "foto": "/images/productos/4-5.webp",
+      "texto": "Vaso de oso con café sobre una mesada de cocina: vidrio borosilicato liviano y más resistente al calor."
+    },
+    {
+      "foto": "/images/productos/5-5.webp",
+      "texto": "Mano sosteniendo el vaso de oso con café frente a una notebook: cómodo al tacto incluso con bebidas calientes."
+    },
+    {
+      "foto": "/images/productos/6-5.webp",
+      "texto": "Vaso de oso con café con leche helado junto a un libro abierto: su doble pared térmica conserva la temperatura."
+    },
+    {
+      "foto": "/images/productos/7-5.webp",
+      "texto": "Dos vasos de oso con café sobre platitos en una cafetería: diseño de osito original y decorativo."
+    },
+    {
+      "foto": "/images/productos/8-1.webp",
+      "texto": "Vaso de oso con café junto a una notebook: apto microondas y lavavajillas."
+    },
+    {
+      "foto": "/images/productos/9-1.webp",
+      "texto": "Medidas del vaso de oso: 9 cm de alto, 8,5 cm de ancho arriba y 7 cm de base."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

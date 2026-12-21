@@ -40,5 +40,35 @@
     "/images/productos/6-21.webp",
     "/images/productos/7-16.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/1-20.webp",
+      "texto": "Jarra lechera de acero inoxidable mate con pico vertedor y asa, junto a granos de café."
+    },
+    {
+      "foto": "/images/productos/2-20.webp",
+      "texto": "Jarra lechera de acero inoxidable de 350 ml sobre una mesada con una cafetera espresso de fondo: resistente y para uso diario."
+    },
+    {
+      "foto": "/images/productos/3-21.webp",
+      "texto": "Primer plano del pico vertedor de la jarra lechera, para servir con más control."
+    },
+    {
+      "foto": "/images/productos/4-22.webp",
+      "texto": "Primer plano del asa amplia de la jarra lechera, que da un agarre firme y seguro."
+    },
+    {
+      "foto": "/images/productos/5-21.webp",
+      "texto": "Mano vertiendo leche texturizada con la jarra para hacer arte latte en un cappuccino."
+    },
+    {
+      "foto": "/images/productos/6-21.webp",
+      "texto": "Jarra lechera junto a un cappuccino con arte latte en una barra de café."
+    },
+    {
+      "foto": "/images/productos/7-16.webp",
+      "texto": "Medidas de la jarra lechera: 9,5 cm de alto y 7 cm de base."
+    }
+  ],
   "destacado": false
 }

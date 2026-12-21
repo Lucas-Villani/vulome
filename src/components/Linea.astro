@@ -3,7 +3,7 @@ import IconoWa from "./IconoWa.astro";
 import type { Linea } from "../lib/categorias";
 import Tarjeta from "./Tarjeta.astro";
 import sitio from "../data/sitio.json";
-import { precioCorto, resumenCorto, datosTecnicos, medidasConPrecio, buscarProducto } from "../lib/productos";
+import { precioCorto, resumenCorto, datosTecnicos, medidasConPrecio, buscarProducto, urlProducto, textoFoto } from "../lib/productos";
 import ritual from "../data/ritual.json";
 import { img } from "../lib/imagenes";
 import { linkWhatsapp } from "../lib/utils";
@@ -63,7 +63,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
     {d && destacado && esBarista && (
       <div class="mos2">
         <article class="feat rv">
-          <a class="ph" href={`/producto/${destacado.slug}`} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} srcset={`${img(destacado.imagenes[0], 640)} 640w, ${img(destacado.imagenes[0], 1200)} 1200w`} sizes="(max-width:760px) 92vw, 34vw" alt={destacado.nombre} loading="lazy" decoding="async" /></a>
+          <a class="ph" href={urlProducto(destacado)} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} srcset={`${img(destacado.imagenes[0], 640)} 640w, ${img(destacado.imagenes[0], 1200)} 1200w`} sizes="(max-width:760px) 92vw, 34vw" alt={textoFoto(destacado)} loading="lazy" decoding="async" /></a>
           <div class="in">
             <div class="eb" style="color:var(--ink)">★ Pieza de la semana</div>
             <h3>{d.a} <em>{d.b}</em></h3>
@@ -72,7 +72,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
             <div class="buy">
               <span class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</span>
               <span style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-                <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
+                <a href={urlProducto(destacado)} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
                 <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
               </span>
             </div>
@@ -92,7 +92,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
 
     {d && destacado && !esBarista && (
       <article class="hf rv">
-        <a class="ph" href={`/producto/${destacado.slug}`} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} srcset={`${img(destacado.imagenes[0], 640)} 640w, ${img(destacado.imagenes[0], 1200)} 1200w`} sizes="(max-width:760px) 92vw, 34vw" alt={destacado.nombre} loading="lazy" decoding="async" /></a>
+        <a class="ph" href={urlProducto(destacado)} aria-label={`Ver ${destacado.nombre}`}><img src={img(destacado.imagenes[0], 1200)} srcset={`${img(destacado.imagenes[0], 640)} 640w, ${img(destacado.imagenes[0], 1200)} 1200w`} sizes="(max-width:760px) 92vw, 34vw" alt={textoFoto(destacado)} loading="lazy" decoding="async" /></a>
         <div class="in">
           <div>
             <div class="eb" style="color:var(--ink)">Destacado en {primera}</div><h3>{d.a} <em>{d.b}</em></h3>
@@ -104,7 +104,7 @@ const kitWa = linkWhatsapp(sitio.whatsapp, `¡Hola ${sitio.nombre}! Quiero que m
             <div class:list={["pr", { q: d.precio.consultar }]}>{d.precio.texto}</div>
             <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
               <a class="btn dark wa" href={d.wa} target="_blank" rel="noopener"><IconoWa />Consultar por WhatsApp</a>
-              <a href={`/producto/${destacado.slug}`} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
+              <a href={urlProducto(destacado)} style="font:500 13px/1 var(--sans)">Ver ficha →</a>
             </div>
           </div>
         </div>

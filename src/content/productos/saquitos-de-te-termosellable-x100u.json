@@ -43,6 +43,32 @@
     "/images/productos/saquitos-termosellables-x300-05.png",
     "/images/productos/saquitos-termosellables-x300-06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-01.png",
+      "texto": "Saquito de té termosellable de papel blanco relleno de hebras de té, con hojas sueltas alrededor."
+    },
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-02.png",
+      "texto": "Saquito termosellable con té sobre una mesada de cocina: biodegradable, de pulpa de madera apta para uso alimenticio."
+    },
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-03.png",
+      "texto": "Taza de vidrio con té y el saquito termosellable adentro, sobre un plato: certificado por INAL, no transfiere olores ni sabores."
+    },
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-04.png",
+      "texto": "Cómo usar el saquito termosellable en cuatro pasos: cargar hasta 5 g de hebras, ubicar el borde en la selladora, sellar e infusionar."
+    },
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-05.png",
+      "texto": "Tetera sirviendo agua caliente en una taza con un saquito de té al lado."
+    },
+    {
+      "foto": "/images/productos/saquitos-termosellables-x300-06.png",
+      "texto": "Medidas del saquito termosellable: 8 cm de alto y 6 cm de ancho, para hasta 5 g de té."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

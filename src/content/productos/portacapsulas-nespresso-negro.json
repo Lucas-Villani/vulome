@@ -39,6 +39,40 @@
     "/images/productos/portacapsulas-negro-07.png",
     "/images/productos/portacapsulas-negro-08.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/portacapsulas-negro-01.png",
+      "texto": "Cajón portacápsulas negro abierto con cápsulas Nespresso de colores adentro y alrededor."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-02.png",
+      "texto": "Portacápsulas negro cerrado, de líneas simples y minimalistas."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-03.png",
+      "texto": "Mano abriendo el cajón del portacápsulas lleno de cápsulas Nespresso, sobre una mesada de mármol negro: se desliza suave."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-04.png",
+      "texto": "Cafetera Nespresso apoyada sobre el portacápsulas negro, con el cajón abierto lleno de cápsulas."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-05.png",
+      "texto": "Portacápsulas con el cajón abierto y cápsulas de colores: capacidad para 40 cápsulas Nespresso."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-06.png",
+      "texto": "Primer plano de la estructura metálica y las patas de goma antideslizantes del portacápsulas."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-07.png",
+      "texto": "Cajón con cápsulas Nespresso: compatible solo con cápsulas Nespresso, no con Tassimo, K-cup ni Dolce Gusto."
+    },
+    {
+      "foto": "/images/productos/portacapsulas-negro-08.png",
+      "texto": "Medidas del portacápsulas negro: 37,5 cm de largo, 17 cm de ancho y 5,5 cm de alto."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

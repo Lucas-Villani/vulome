@@ -67,3 +67,11 @@ Desde la raíz del proyecto:
 | `npm run dev`     | Levanta el servidor local en `localhost:4321`   |
 | `npm run build`   | Genera el sitio final en `./dist/`              |
 | `npm run preview` | Muestra localmente el sitio generado            |
+
+## SEO y accesibilidad
+
+- **Descripción de cada foto:** en cada producto, el campo "Descripción de cada foto" del CMS empareja cada foto con una oración que describe qué se ve. La leen los lectores de pantalla y Google. Van por foto, no por orden: reordenar las fotos no las mezcla. Si una foto no tiene descripción se usa "Nombre del producto, foto N".
+- **sitemap.xml** (`src/pages/sitemap.xml.ts`): se arma solo en cada publicación con el inicio, cada ficha y sus fotos. `public/robots.txt` lo anuncia.
+- **Dirección canónica:** cada página dice cuál es su dirección oficial en `vulome.com.ar` (las fichas terminan en `/`, como las sirve Cloudflare). Las direcciones `*.pages.dev` llevan `noindex` (ver `public/_headers`).
+- **Vista previa al compartir:** título, descripción e imagen para WhatsApp, Instagram, Facebook y X. El inicio usa `public/og-vulome.jpg`; cada ficha, un JPG de su foto principal que genera `scripts/optimizar-imagenes.mjs`.
+- **Datos para Google** (`src/lib/seo.ts`): la tienda (nombre, logo, teléfono, Instagram) en el inicio, y en cada ficha el producto con precio, stock y fotos, más la ruta Catálogo › Línea › Producto.

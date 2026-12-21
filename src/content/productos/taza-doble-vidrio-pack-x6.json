@@ -39,6 +39,36 @@
     "/images/productos/tazas-doble-vidrio-06.png",
     "/images/productos/tazas-doble-vidrio-07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-01.png",
+      "texto": "Seis tazas de vidrio doble con asa, llenas de café espresso con crema."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-02.png",
+      "texto": "Taza de vidrio doble con café caliente: la doble pared mantiene la temperatura y no genera condensación."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-03.png",
+      "texto": "Mano sirviendo leche en una taza de vidrio doble con café: el vidrio deja ver la crema y las capas."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-04.png",
+      "texto": "Mano tomando una taza de vidrio doble con café con leche humeante: no quema las manos."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-05.png",
+      "texto": "Taza de vidrio doble con matcha latte: sirve para café, té, matcha o postres."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-06.png",
+      "texto": "Taza de vidrio doble con café junto a una notebook: liviana, resistente, apta microondas y lavavajillas."
+    },
+    {
+      "foto": "/images/productos/tazas-doble-vidrio-07.png",
+      "texto": "Medidas de la taza: 11,5 cm de ancho con el asa y 7,5 cm de alto, 200 ml de capacidad."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

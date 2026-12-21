@@ -34,6 +34,36 @@
     "/images/productos/Bandejas bambu - 06.png",
     "/images/productos/Bandejas bambu - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Bandejas bambu - 01.png",
+      "texto": "Dos bandejas de bambú con asas de acero, una dentro de la otra."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 02.png",
+      "texto": "Set de dos bandejas de bambú de distinto tamaño sobre una mesada de cocina: se guardan una dentro de la otra."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 03.png",
+      "texto": "Bandejas de bambú natural, un material liviano, resistente y renovable."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 04.png",
+      "texto": "Primer plano del asa de acero de una bandeja de bambú."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 05.png",
+      "texto": "Bandeja de bambú con un desayuno: café, jugo de naranja, medialunas y frutillas."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 06.png",
+      "texto": "Medidas de las bandejas: grande 41 × 29 × 5 cm y chica 37 × 26 × 5 cm."
+    },
+    {
+      "foto": "/images/productos/Bandejas bambu - 07.png",
+      "texto": "Dos bandejas de bambú: se lavan a mano, no van al lavavajillas."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

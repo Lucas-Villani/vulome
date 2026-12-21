@@ -80,6 +80,18 @@ content:
         type: image
         options:
           multiple: true
+      - name: descripciones_fotos
+        label: Descripción de cada foto
+        description: La leen los lectores de pantalla (personas ciegas) y Google. Elegí la foto y escribí en una oración qué se ve. Si una foto no tiene, se usa el nombre del producto.
+        type: object
+        list: true
+        fields:
+          - name: foto
+            label: Foto
+            type: image
+          - name: texto
+            label: Qué se ve en la foto
+            type: string
       - name: destacado
         label: Destacado (aparece como pieza destacada al principio de su línea; usá uno por línea)
         type: boolean

@@ -26,6 +26,36 @@
     "/images/productos/6.webp",
     "/images/productos/7.webp"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/1.webp",
+      "texto": "Tetera de vidrio de base cuadrada con infusor de acero y tapa, llena de té, entre hojas de té."
+    },
+    {
+      "foto": "/images/productos/2.webp",
+      "texto": "Tetera cuadrada con té sobre una mesada de cocina: vidrio borosilicato liviano y más resistente al calor que un vidrio común."
+    },
+    {
+      "foto": "/images/productos/3.webp",
+      "texto": "Infusor de acero inoxidable 304 de la tetera, para preparar té en hebras sin que pasen residuos a la bebida."
+    },
+    {
+      "foto": "/images/productos/4.webp",
+      "texto": "Primer plano del pico vertedor de la tetera cuadrada, de 950 ml de capacidad."
+    },
+    {
+      "foto": "/images/productos/5.webp",
+      "texto": "Primer plano del asa de vidrio amplia de la tetera cuadrada, para un agarre firme al servir."
+    },
+    {
+      "foto": "/images/productos/6.webp",
+      "texto": "Dos personas desayunando con la tetera cuadrada, tazas de té y medialunas."
+    },
+    {
+      "foto": "/images/productos/7.webp",
+      "texto": "Medidas de la tetera cuadrada: 15 cm de alto, 10 cm de ancho e infusor de 5 cm."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

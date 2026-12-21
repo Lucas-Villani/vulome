@@ -45,6 +45,44 @@
     "/images/productos/vasos-doble-vidrio-06.png",
     "/images/productos/vasos-doble-vidrio-07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-01.png",
+      "texto": "Seis vasos de vidrio doble; adelante, uno con café con leche en capas."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-02.png",
+      "texto": "Vaso de vidrio doble con espresso sobre una mesada: vidrio borosilicato liviano, resistente y apto microondas."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-03.png",
+      "texto": "Mano sirviendo leche con arte latte en un vaso de vidrio doble con café."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-04.png",
+      "texto": "Mano sosteniendo un vaso de vidrio doble con café con leche: no quema y no forma condensación."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-05.png",
+      "texto": "Vaso de vidrio doble con café frío y hielo: sirve para espresso, macchiato, cappuccino, té o cold brew."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-06.png",
+      "texto": "Vaso de vidrio doble de 150 ml con café con leche, junto a un libro y una medialuna."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-150-07.png",
+      "texto": "Medidas del vaso de 150 ml: 8 cm de alto y 7 cm de ancho."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-06.png",
+      "texto": "Vaso de vidrio doble de 250 ml con café con leche, junto a un libro y una medialuna."
+    },
+    {
+      "foto": "/images/productos/vasos-doble-vidrio-07.png",
+      "texto": "Medidas del vaso de 250 ml: 9 cm de alto y 8 cm de ancho."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

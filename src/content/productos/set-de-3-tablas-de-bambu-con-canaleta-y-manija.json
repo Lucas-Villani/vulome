@@ -37,6 +37,32 @@
     "/images/productos/tablas-bambu-05.png",
     "/images/productos/tablas-bambu-06.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/tablas-bambu-01.png",
+      "texto": "Tres tablas de cortar de bambú de distintos tamaños apiladas, con canaleta para jugos."
+    },
+    {
+      "foto": "/images/productos/tablas-bambu-02.png",
+      "texto": "Set de tres tablas de bambú apiladas sobre una mesada de cocina: una para cada tipo de alimento."
+    },
+    {
+      "foto": "/images/productos/tablas-bambu-03.png",
+      "texto": "Bife cocido sobre una tabla de bambú: la canaleta contiene los jugos al cortar."
+    },
+    {
+      "foto": "/images/productos/tablas-bambu-04.png",
+      "texto": "Tabla de bambú con una picada de quesos, fiambres, frutas y pan: bambú natural libre de BPA."
+    },
+    {
+      "foto": "/images/productos/tablas-bambu-05.png",
+      "texto": "Las tres tablas de bambú paradas en la mesada: la manija integrada ayuda a tomarlas y guardarlas."
+    },
+    {
+      "foto": "/images/productos/tablas-bambu-06.png",
+      "texto": "Medidas de las tablas: grande 38,5 × 25,5 cm, mediana 26 × 20 cm y chica 23 × 15 cm."
+    }
+  ],
   "destacado": false,
   "agotado": true,
   "oculto": false

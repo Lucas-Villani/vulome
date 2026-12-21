@@ -44,6 +44,36 @@
     "/images/productos/Filtros Hario - 06.png",
     "/images/productos/Filtros Hario - 07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/Filtros Hario - 01.png",
+      "texto": "Paquete de 100 filtros de papel Hario V60 tamaño 02, para 1 a 4 tazas."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 02.png",
+      "texto": "Paquete de filtros Hario V60 02 sobre una mesada: tamaño 02, para drippers Hario V60 02."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 03.png",
+      "texto": "Dripper con café y filtro junto al paquete de filtros Hario, una balanza y un frasco de granos: rinden de 1 a 4 tazas."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 04.png",
+      "texto": "Mano sosteniendo un filtro de papel desplegado delante del paquete: 100 filtros por paquete."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 05.png",
+      "texto": "Paquete de filtros Hario hechos en Japón junto a un dripper de vidrio y una pila de filtros."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 06.png",
+      "texto": "Filtro de papel cónico con sus medidas: 13 × 12 cm."
+    },
+    {
+      "foto": "/images/productos/Filtros Hario - 07.png",
+      "texto": "Cómo usar los filtros en 4 pasos: doblar la costura, colocarlo en el dripper V60 02, agregar el café y verter el agua, y retirar el filtro."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false

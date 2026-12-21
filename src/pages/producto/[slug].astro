@@ -2,11 +2,12 @@
 import IconoWa from "../../components/IconoWa.astro";
 import Layout from "../../layouts/Layout.astro";
 import Tarjeta from "../../components/Tarjeta.astro";
-import { productos, medidasConPrecio, resumenCorto, datosTecnicos } from "../../lib/productos";
+import { productos, medidasConPrecio, resumenCorto, datosTecnicos, urlProducto, textoFoto, precioCorto } from "../../lib/productos";
+import { datosProducto } from "../../lib/seo";
 import { guiaDeCompra, anclaGuia } from "../../lib/guias";
 import { lineaDe } from "../../lib/categorias";
 import { formatearPrecio, linkWhatsapp } from "../../lib/utils";
-import { img } from "../../lib/imagenes";
+import { img, imgVistaPrevia } from "../../lib/imagenes";
 import sitio from "../../data/sitio.json";
 
 export function getStaticPaths() {
@@ -30,9 +31,17 @@ const parrafos = p.descripcion.split(/\n\s*\n/).map((t) => t.trim()).filter(Bool
 const datos = datosTecnicos(p);
 const relacionados = (linea?.productos ?? []).filter((x) => x.id !== p.id).slice(0, 4);
 const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
+// Título y descripción para Google y para compartir
+const medidasTitulo = medidas.length === 2 ? ` ${medidas[0].medida} o ${medidas[1].medida}` : "";
+const tituloSeo = `${p.nombre}${medidasTitulo}${linea ? ` · ${linea.nombre}` : ""} | ${sitio.nombre}`;
+const precioTxt = precioCorto(p);
+const descSeo = (p.agotado
+  ? `${resumenCorto(p)} Sin stock por ahora: consultanos por WhatsApp.`
+  : `${resumenCorto(p)}${precioTxt.consultar ? "" : ` ${precioTxt.texto}.`} Envíos a todo el país.`
+).replace(/\s+/g, " ").trim();
 ---
 
-<Layout title={`${p.nombre} — ${sitio.nombre}`} description={resumenCorto(p) || sitio.descripcion} image={fotos[0] ? img(fotos[0], 1200) : undefined}>
+<Layout title={tituloSeo} description={descSeo} ruta={urlProducto(p)} tipo="product" precio={precioIni || undefined} image={fotos[0] ? imgVistaPrevia(fotos[0]) : undefined} imageAlt={textoFoto(p)} imageSize={[1200, 1200]} datos={datosProducto(p)}>
   <section class="pv" aria-label="Producto">
     <div class="wrap">
       <nav class="crumbs" aria-label="Ubicación">
@@ -45,7 +54,7 @@ const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
           <div class="stage2">
             <div class="track" id="track" tabindex="0">
               {fotos.map((f, i) => (
-                <img src={img(f, 1200)} srcset={`${img(f, 640)} 640w, ${img(f, 1200)} 1200w`} sizes="(max-width:980px) 100vw, 55vw" alt={`${p.nombre}, foto ${i + 1} de ${fotos.length}`} loading={i > 0 ? "lazy" : "eager"} fetchpriority={i === 0 ? "high" : "auto"} decoding="async" draggable="false" width="1200" height="1200" />
+                <img src={img(f, 1200)} srcset={`${img(f, 640)} 640w, ${img(f, 1200)} 1200w`} sizes="(max-width:980px) 100vw, 55vw" alt={textoFoto(p, i)} loading={i > 0 ? "lazy" : "eager"} fetchpriority={i === 0 ? "high" : "auto"} decoding="async" draggable="false" width="1200" height="1200" />
               ))}
             </div>
             <button class="nav2 prev" id="prev" aria-label="Foto anterior" disabled>←</button>
@@ -54,7 +63,7 @@ const [lineaA, ...lineaB] = (linea?.nombre ?? p.categoria).split(" ");
           </div>
           {fotos.length > 1 && (
             <div class="thumbs" id="thumbs">
-              {fotos.map((f, i) => <button aria-label={`Ver foto ${i + 1}`} aria-current={i === 0 ? "true" : "false"}><img src={img(f, 200)} alt="" loading="lazy" decoding="async" /></button>)}
+              {fotos.map((f, i) => <button aria-label={`Ver foto ${i + 1}: ${textoFoto(p, i)}`} aria-current={i === 0 ? "true" : "false"}><img src={img(f, 200)} alt="" loading="lazy" decoding="async" /></button>)}
             </div>
           )}
         </div>

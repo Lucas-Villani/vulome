@@ -16,6 +16,36 @@
     "/images/productos/knockbox-06.png",
     "/images/productos/knockbox-07.png"
   ],
+  "descripciones_fotos": [
+    {
+      "foto": "/images/productos/knockbox-01.png",
+      "texto": "Knockbox negro para descartar la pastilla de café, con barra para golpear, al lado de café molido."
+    },
+    {
+      "foto": "/images/productos/knockbox-02.png",
+      "texto": "Knockbox sobre una mesada de cocina: su diseño compacto entra en la mesada o en la bandeja de goteo de la máquina."
+    },
+    {
+      "foto": "/images/productos/knockbox-03.png",
+      "texto": "Mano golpeando el portafiltro contra la barra del knockbox para descartar el café usado."
+    },
+    {
+      "foto": "/images/productos/knockbox-04.png",
+      "texto": "Primer plano de la barra desmontable del knockbox, que se saca para vaciarlo y lavarlo."
+    },
+    {
+      "foto": "/images/productos/knockbox-05.png",
+      "texto": "Knockbox volteado que muestra su base de silicona antideslizante, firme y silenciosa."
+    },
+    {
+      "foto": "/images/productos/knockbox-06.png",
+      "texto": "Knockbox junto a una cafetera espresso, una taza humeante y granos de café."
+    },
+    {
+      "foto": "/images/productos/knockbox-07.png",
+      "texto": "Medidas del knockbox: 12,8 cm de alto y 10 cm de ancho."
+    }
+  ],
   "destacado": false,
   "agotado": false,
   "oculto": false
